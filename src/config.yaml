@@ -11,7 +11,7 @@ metadata:
   title:
     default: Mouad Rouini — Senior Motion Designer & Visual Director
     template: '%s — Mouad Rouini'
-  description: 'Senior Motion Designer & Visual Director specialized in rhythm-driven motion design, broadcast identities, 3D CGI, and high-fidelity visual storytelling.'
+  description: 'Motion designer and filmmaker based in Algiers with 11 years of experience in motion graphics, commercial films, color grading, 3D and brand design.'
   robots:
     index: true
     follow: true
@@ -23,8 +23,6 @@ metadata:
         height: 628
     type: website
   twitter:
-    handle: '@mouadrouini'
-    site: '@mouadrouini'
     cardType: summary_large_image
 
 i18n:

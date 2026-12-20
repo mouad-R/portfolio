@@ -39,6 +39,12 @@ import { translations } from '~/utils/translations';
       }
     });
 
+    // 1b. Elements carrying their own Arabic text (e.g. project data): data-ar
+    document.querySelectorAll('[data-ar]').forEach((el) => {
+      if (el.dataset.en === undefined) el.dataset.en = el.textContent || '';
+      el.textContent = lang === 'ar' ? el.dataset.ar : el.dataset.en;
+    });
+
     // 2. Elements with data-i18n-placeholder
     document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
       const key = el.getAttribute('data-i18n-placeholder');

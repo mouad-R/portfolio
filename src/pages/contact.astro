@@ -2,22 +2,38 @@
 export const prerender = true;
 
 import Layout from '~/layouts/PageLayout.astro';
+import { contactEmail, socialLinks } from '~/data/site';
+import { translations } from '~/utils/translations';
+
+const t = translations.en;
 
 const metadata = {
-  title: 'Contact & Project Inquiry — Mouad Rouini',
-  description: 'Initiate a commercial commission, motion project, or creative direction inquiry with Mouad Rouini.',
+  title: 'Contact — Mouad Rouini',
+  description:
+    'Start a project with Mouad Rouini: motion graphics, commercial films, color grading, 3D or brand design.',
 };
 
-const serviceOptions = [
-  'Motion Design & Kinetic',
-  '3D Lookdev & CGI',
-  'Cinematography & Color',
-  'Full Creative Direction',
+// `value` is what arrives in the email (always English); `key` is the on-screen label (translated).
+const serviceOptions = [1, 2, 3, 4, 5].map((n) => ({
+  value: t[`contact.opt.service.${n}`],
+  key: `contact.opt.service.${n}`,
+}));
+
+const budgetOptions = [
+  { value: '< $2,000' },
+  { value: '$2,000 – $5,000' },
+  { value: '$5,000 – $10,000' },
+  { value: '$10,000+' },
+  { value: t['contact.opt.budget.5'], key: 'contact.opt.budget.5' },
 ];
 
-const budgetOptions = ['< $2,000', '$2,000 – $5,000', '$5,000 – $10,000', '$10,000+'];
+const timelineOptions = [1, 2, 3].map((n) => ({
+  value: t[`contact.opt.timeline.${n}`],
+  key: `contact.opt.timeline.${n}`,
+}));
 
-const timelineOptions = ['Urgent (< 2 Weeks)', '1 – 2 Months', 'Flexible Schedule'];
+const defaultBudget = budgetOptions.length - 1; // "Not sure yet"
+const defaultTimeline = 1;
 ---
 
 <Layout metadata={metadata}>
@@ -32,7 +48,7 @@ const timelineOptions = ['Urgent (< 2 Weeks)', '1 – 2 Months', 'Flexible Sched
           class="text-[11px] font-mono text-neutral-800 dark:text-neutral-300 uppercase tracking-widest font-medium"
           data-i18n="contact.badge"
         >
-          Commission Inquiries // 2026
+          {t['contact.badge']}
         </span>
       </div>
 
@@ -40,13 +56,13 @@ const timelineOptions = ['Urgent (< 2 Weeks)', '1 – 2 Months', 'Flexible Sched
         class="text-4xl sm:text-6xl font-bold tracking-tight text-neutral-900 dark:text-white mb-4 leading-tight"
         data-i18n="contact.title"
       >
-        Let's build something extraordinary.
+        {t['contact.title']}
       </h1>
       <p
         class="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal"
         data-i18n="contact.subtitle"
       >
-        Open for commercial commissions, broadcast titles, 3D product lookdev, and visual direction worldwide.
+        {t['contact.subtitle']}
       </p>
     </div>
 
@@ -57,9 +73,14 @@ const timelineOptions = ['Urgent (< 2 Weeks)', '1 – 2 Months', 'Flexible Sched
     >
       <div class="flex items-center gap-3">
         <span class="text-emerald-500 text-lg">✓</span>
-        <span>Thank you! Your project brief has been received. I'll get back to you within 24 hours.</span>
+        <span data-i18n="contact.sent">{t['contact.sent']}</span>
       </div>
-      <button type="button" id="close-banner" class="text-xs uppercase hover:underline opacity-70">Close</button>
+      <button
+        type="button"
+        id="close-banner"
+        class="text-xs uppercase hover:underline opacity-70"
+        data-i18n="contact.close">{t['contact.close']}</button
+      >
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-8 border-t border-neutral-200 dark:border-neutral-800">
@@ -70,16 +91,17 @@ const timelineOptions = ['Urgent (< 2 Weeks)', '1 – 2 Months', 'Flexible Sched
             class="text-xs font-mono uppercase text-sky-600 dark:text-sky-400 font-bold tracking-wider block mb-1"
             data-i18n="contact.directEmail"
           >
-            Direct Email
+            {t['contact.directEmail']}
           </span>
           <a
-            href="mailto:contact@mouadrouini.space"
+            href={`mailto:${contactEmail}`}
+            dir="ltr"
             class="text-base font-medium text-neutral-900 dark:text-white hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
           >
-            contact@mouadrouini.space
+            {contactEmail}
           </a>
           <p class="text-xs text-neutral-500 font-mono mt-1" data-i18n="contact.responseTime">
-            Typical response time: &lt; 24h
+            {t['contact.responseTime']}
           </p>
         </div>
 
@@ -88,13 +110,13 @@ const timelineOptions = ['Urgent (< 2 Weeks)', '1 – 2 Months', 'Flexible Sched
             class="text-xs font-mono uppercase text-neutral-500 dark:text-neutral-400 tracking-wider block mb-1"
             data-i18n="contact.location"
           >
-            Studio Location
+            {t['contact.location']}
           </span>
           <p class="text-sm text-neutral-800 dark:text-neutral-200 font-medium" data-i18n="contact.locationVal">
-            Algiers, Algeria (UTC+1)
+            {t['contact.locationVal']}
           </p>
           <p class="text-xs text-neutral-500 font-mono mt-0.5" data-i18n="contact.remoteVal">
-            Remote availability worldwide
+            {t['contact.remoteVal']}
           </p>
         </div>
 
@@ -103,41 +125,21 @@ const timelineOptions = ['Urgent (< 2 Weeks)', '1 – 2 Months', 'Flexible Sched
             class="text-xs font-mono uppercase text-neutral-500 dark:text-neutral-400 tracking-wider block mb-2 font-semibold"
             data-i18n="contact.networks"
           >
-            Follow & Networks
+            {t['contact.networks']}
           </span>
           <div class="flex flex-col space-y-2 text-xs font-mono">
-            <a
-              href="https://linkedin.com/in/mouadrouini"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-neutral-600 dark:text-neutral-400 hover:text-sky-600 dark:hover:text-white transition-colors"
-            >
-              ↗ LinkedIn
-            </a>
-            <a
-              href="https://instagram.com/mouadrouini"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-neutral-600 dark:text-neutral-400 hover:text-sky-600 dark:hover:text-white transition-colors"
-            >
-              ↗ Instagram
-            </a>
-            <a
-              href="https://behance.net/mouadrouini"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-neutral-600 dark:text-neutral-400 hover:text-sky-600 dark:hover:text-white transition-colors"
-            >
-              ↗ Behance
-            </a>
-            <a
-              href="https://vimeo.com/mouadrouini"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-neutral-600 dark:text-neutral-400 hover:text-sky-600 dark:hover:text-white transition-colors"
-            >
-              ↗ Vimeo
-            </a>
+            {
+              socialLinks.map((link) => (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-neutral-600 dark:text-neutral-400 hover:text-sky-600 dark:hover:text-white transition-colors"
+                >
+                  ↗ {link.name}
+                </a>
+              ))
+            }
           </div>
         </div>
       </div>
@@ -145,7 +147,7 @@ const timelineOptions = ['Urgent (< 2 Weeks)', '1 – 2 Months', 'Flexible Sched
       <!-- Interactive Inquiry Brief Form (Col 8) -->
       <div class="lg:col-span-8">
         <form
-          action="https://formsubmit.co/contact@mouadrouini.space"
+          action={`https://formsubmit.co/${contactEmail}`}
           method="POST"
           class="p-8 sm:p-10 rounded-3xl bg-white/80 dark:bg-neutral-900/60 backdrop-blur-xl border border-neutral-200/90 dark:border-white/10 shadow-xl space-y-8"
         >
@@ -153,11 +155,13 @@ const timelineOptions = ['Urgent (< 2 Weeks)', '1 – 2 Months', 'Flexible Sched
           <input type="text" name="_honey" style="display:none" />
           <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_next" value="https://mouadrouini.space/contact?sent=true" />
+          <input type="hidden" name="_subject" value="New project inquiry — mouadrouini.space" />
+          <input type="hidden" name="_template" value="table" />
 
           <!-- Hidden inputs populated by pill selectors -->
-          <input type="hidden" name="service" id="field-service" value={serviceOptions[0]} />
-          <input type="hidden" name="budget" id="field-budget" value={budgetOptions[1]} />
-          <input type="hidden" name="timeline" id="field-timeline" value={timelineOptions[1]} />
+          <input type="hidden" name="service" id="field-service" value={serviceOptions[0].value} />
+          <input type="hidden" name="budget" id="field-budget" value={budgetOptions[defaultBudget].value} />
+          <input type="hidden" name="timeline" id="field-timeline" value={timelineOptions[defaultTimeline].value} />
 
           <!-- 1. Service Selection Pills -->
           <div>
@@ -165,21 +169,22 @@ const timelineOptions = ['Urgent (< 2 Weeks)', '1 – 2 Months', 'Flexible Sched
               class="block text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 font-bold mb-3"
               data-i18n="contact.serviceLabel"
             >
-              01 // What service do you need?
+              {t['contact.serviceLabel']}
             </label>
             <div class="flex flex-wrap gap-2.5" id="pills-service">
               {
                 serviceOptions.map((opt, idx) => (
                   <button
                     type="button"
-                    data-value={opt}
+                    data-value={opt.value}
+                    data-i18n={opt.key}
                     class={`pill-btn px-4 py-2.5 rounded-full text-xs font-mono transition-all duration-200 cursor-pointer ${
                       idx === 0
                         ? 'bg-neutral-900 text-white dark:bg-white dark:text-black font-semibold shadow-sm'
                         : 'bg-neutral-100 dark:bg-white/5 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-white/10 hover:border-neutral-400'
                     }`}
                   >
-                    {opt}
+                    {opt.value}
                   </button>
                 ))
               }
@@ -192,21 +197,22 @@ const timelineOptions = ['Urgent (< 2 Weeks)', '1 – 2 Months', 'Flexible Sched
               class="block text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 font-bold mb-3"
               data-i18n="contact.budgetLabel"
             >
-              02 // Estimated Budget (USD)
+              {t['contact.budgetLabel']}
             </label>
             <div class="flex flex-wrap gap-2.5" id="pills-budget">
               {
                 budgetOptions.map((opt, idx) => (
                   <button
                     type="button"
-                    data-value={opt}
+                    data-value={opt.value}
+                    data-i18n={opt.key}
                     class={`pill-btn px-4 py-2.5 rounded-full text-xs font-mono transition-all duration-200 cursor-pointer ${
-                      idx === 1
+                      idx === defaultBudget
                         ? 'bg-neutral-900 text-white dark:bg-white dark:text-black font-semibold shadow-sm'
                         : 'bg-neutral-100 dark:bg-white/5 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-white/10 hover:border-neutral-400'
                     }`}
                   >
-                    {opt}
+                    {opt.value}
                   </button>
                 ))
               }
@@ -219,21 +225,22 @@ const timelineOptions = ['Urgent (< 2 Weeks)', '1 – 2 Months', 'Flexible Sched
               class="block text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 font-bold mb-3"
               data-i18n="contact.timelineLabel"
             >
-              03 // Expected Timeline
+              {t['contact.timelineLabel']}
             </label>
             <div class="flex flex-wrap gap-2.5" id="pills-timeline">
               {
                 timelineOptions.map((opt, idx) => (
                   <button
                     type="button"
-                    data-value={opt}
+                    data-value={opt.value}
+                    data-i18n={opt.key}
                     class={`pill-btn px-4 py-2.5 rounded-full text-xs font-mono transition-all duration-200 cursor-pointer ${
-                      idx === 1
+                      idx === defaultTimeline
                         ? 'bg-neutral-900 text-white dark:bg-white dark:text-black font-semibold shadow-sm'
                         : 'bg-neutral-100 dark:bg-white/5 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-white/10 hover:border-neutral-400'
                     }`}
                   >
-                    {opt}
+                    {opt.value}
                   </button>
                 ))
               }
@@ -248,7 +255,7 @@ const timelineOptions = ['Urgent (< 2 Weeks)', '1 – 2 Months', 'Flexible Sched
                 class="block text-xs font-mono uppercase text-neutral-500 dark:text-neutral-400 mb-2"
                 data-i18n="contact.nameLabel"
               >
-                Your Name / Brand *
+                {t['contact.nameLabel']}
               </label>
               <input
                 id="name"
@@ -267,7 +274,7 @@ const timelineOptions = ['Urgent (< 2 Weeks)', '1 – 2 Months', 'Flexible Sched
                 class="block text-xs font-mono uppercase text-neutral-500 dark:text-neutral-400 mb-2"
                 data-i18n="contact.emailLabel"
               >
-                Email Address *
+                {t['contact.emailLabel']}
               </label>
               <input
                 id="email"
@@ -288,14 +295,14 @@ const timelineOptions = ['Urgent (< 2 Weeks)', '1 – 2 Months', 'Flexible Sched
               class="block text-xs font-mono uppercase text-neutral-500 dark:text-neutral-400 mb-2"
               data-i18n="contact.detailsLabel"
             >
-              Project Vision & Details *
+              {t['contact.detailsLabel']}
             </label>
             <textarea
               id="message"
               name="message"
               required
               rows="4"
-              placeholder="Tell me about the campaign narrative, deliverables, reference links..."
+              placeholder={t['contact.detailsPlaceholder']}
               data-i18n-placeholder="contact.detailsPlaceholder"
               class="w-full bg-white dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 rounded-xl px-4 py-3 text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 text-sm transition-colors"
             ></textarea>
@@ -307,7 +314,7 @@ const timelineOptions = ['Urgent (< 2 Weeks)', '1 – 2 Months', 'Flexible Sched
             class="w-full py-4 px-6 rounded-xl bg-neutral-900 dark:bg-white text-white dark:text-black font-semibold text-xs font-mono uppercase tracking-wider hover:opacity-90 transition-all cursor-pointer shadow-lg"
             data-i18n="contact.submit"
           >
-            Submit Project Brief →
+            {t['contact.submit']}
           </button>
         </form>
       </div>

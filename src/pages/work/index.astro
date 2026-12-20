@@ -3,20 +3,23 @@ export const prerender = true;
 
 import Layout from '~/layouts/PageLayout.astro';
 import { projects } from '~/data/projects';
+import { projectsAr } from '~/data/projects-ar';
+import { translations } from '~/utils/translations';
+
+const t = translations.en;
 
 const metadata = {
-  title: 'Work — Selected Projects & Case Studies | Mouad Rouini',
-  description:
-    'Explore selected works in motion design, 3D CGI lookdev, cinematography, and brand systems by Mouad Rouini.',
+  title: 'Work — Mouad Rouini',
+  description: 'Selected work by Mouad Rouini: commercial films, motion graphics, color grading, 3D and brand design.',
 };
 
 const filterTabs = [
-  { key: 'all', label: 'All Works', i18nKey: 'work.filterAll' },
-  { key: 'motion', label: 'Motion Design', i18nKey: 'work.filterMotion' },
-  { key: '3d', label: '3D & Lookdev', i18nKey: 'work.filter3d' },
-  { key: 'cinematography', label: 'Cinematography', i18nKey: 'work.filterCinema' },
-  { key: 'brand', label: 'Brand & UI', i18nKey: 'work.filterBrand' },
-];
+  { key: 'all', i18nKey: 'work.filterAll' },
+  { key: 'motion', i18nKey: 'work.filterMotion' },
+  { key: '3d', i18nKey: 'work.filter3d' },
+  { key: 'cinematography', i18nKey: 'work.filterCinema' },
+  { key: 'brand', i18nKey: 'work.filterBrand' },
+].map((tab) => ({ ...tab, label: t[tab.i18nKey] }));
 ---
 
 <Layout metadata={metadata}>
@@ -31,7 +34,7 @@ const filterTabs = [
           class="text-[11px] font-mono text-neutral-800 dark:text-neutral-300 uppercase tracking-widest font-medium"
           data-i18n="work.archiveBadge"
         >
-          Selected Archive // 2024–2026
+          {t['work.archiveBadge']}
         </span>
       </div>
 
@@ -39,15 +42,14 @@ const filterTabs = [
         class="text-4xl sm:text-6xl font-bold text-neutral-900 dark:text-white tracking-tight leading-[1.08] mb-5"
         data-i18n="work.archiveTitle"
       >
-        Crafted with rhythm, light & precision.
+        {t['work.archiveTitle']}
       </h1>
 
       <p
         class="text-base md:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal"
         data-i18n="work.archiveSubtitle"
       >
-        A curated showcase of commercial title sequences, 3D lookdev simulations, kinetic brand systems, and cinematic
-        color grading passes.
+        {t['work.archiveSubtitle']}
       </p>
     </div>
 
@@ -61,6 +63,9 @@ const filterTabs = [
               : tab.key === 'brand'
                 ? projects.filter((p) => p.categoryKey === 'brand' || p.categoryKey === 'ui-ux').length
                 : projects.filter((p) => p.categoryKey === tab.key).length;
+
+          // Hide empty categories; they appear automatically once a project is added.
+          if (tab.key !== 'all' && count === 0) return null;
 
           return (
             <button
@@ -118,7 +123,10 @@ const filterTabs = [
 
               <div class="relative z-10 p-6 flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-white/15 text-white backdrop-blur-md border border-white/15 uppercase tracking-wider font-semibold">
+                  <span
+                    class="text-[10px] font-mono px-2.5 py-1 rounded bg-white/15 text-white backdrop-blur-md border border-white/15 uppercase tracking-wider font-semibold"
+                    data-ar={projectsAr[project.slug]?.category}
+                  >
                     {project.category}
                   </span>
                   <span class="text-[11px] font-mono text-neutral-300 hidden sm:inline-block">{project.year}</span>
@@ -130,12 +138,17 @@ const filterTabs = [
               </div>
 
               <div class="relative z-10 p-6 pt-0">
-                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-2 group-hover:text-sky-300 transition-colors duration-300">
+                <h2
+                  class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-2 group-hover:text-sky-300 transition-colors duration-300"
+                  data-ar={projectsAr[project.slug]?.title}
+                >
                   {project.title}
                 </h2>
                 <div class="flex items-center justify-between gap-4 text-xs font-mono text-neutral-300">
-                  <span>{project.role}</span>
-                  <span class="text-neutral-400 hidden sm:inline">{project.specs}</span>
+                  <span data-ar={projectsAr[project.slug]?.role}>{project.role}</span>
+                  <span class="text-neutral-400 hidden sm:inline" data-ar={projectsAr[project.slug]?.specs}>
+                    {project.specs}
+                  </span>
                 </div>
               </div>
             </article>
@@ -155,10 +168,10 @@ const filterTabs = [
           class="text-2xl md:text-3xl font-bold text-neutral-900 dark:text-white tracking-tight mb-2"
           data-i18n="cta.title"
         >
-          Have a project in mind? Let's craft something unforgettable.
+          {t['cta.title']}
         </h2>
         <p class="text-neutral-600 dark:text-neutral-300 text-sm" data-i18n="cta.subtitle">
-          Open for select commercial projects, broadcast identities, and creative collaborations.
+          {t['cta.subtitle']}
         </p>
       </div>
       <a
@@ -166,7 +179,7 @@ const filterTabs = [
         class="flex-shrink-0 px-7 py-3.5 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-black font-semibold text-xs tracking-wider uppercase hover:opacity-90 transition-all shadow-md"
         data-i18n="cta.button"
       >
-        Start a Project Brief →
+        {t['cta.button']}
       </a>
     </div>
   </section>

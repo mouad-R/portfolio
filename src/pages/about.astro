@@ -2,127 +2,34 @@
 export const prerender = true;
 
 import Layout from '~/layouts/PageLayout.astro';
+import { contactEmail } from '~/data/site';
+import { translations } from '~/utils/translations';
+
+const t = translations.en;
 
 const metadata = {
-  title: 'About & Capabilities — Mouad Rouini | Senior Motion Designer & Visual Director',
+  title: 'About & Services — Mouad Rouini',
   description:
-    'Learn about Mouad Rouini — creative philosophy, capabilities, production pipeline, tools, and career journey in motion design and visual direction.',
+    'Mouad Rouini — motion designer and filmmaker based in Algiers with 11 years of experience in motion graphics, commercial films, color grading, 3D and brand design.',
 };
 
-const capabilities = [
-  {
-    num: '01',
-    category: 'Motion Design',
-    title: 'Kinetic Branding & Broadcast Packages',
-    desc: 'Dynamic brand identities, kinetic typography, promotional teasers, and broadcast packages crafted with seamless pacing, musical rhythm, and high-energy impact.',
-    tags: ['2D/3D Kinetic Typography', 'Brand Identity in Motion', 'Commercial Campaigns', 'After Effects · 60 FPS'],
-  },
-  {
-    num: '02',
-    category: '3D & CGI',
-    title: 'Product Visualization & Lookdev',
-    desc: 'Photorealistic materials, studio lighting simulation, and cinematic camera choreography built for commercial packaging, spatial concepts, and luxury brand assets.',
-    tags: [
-      'Photorealistic Packaging',
-      'Procedural Shading',
-      'Studio Lighting Simulation',
-      'Cinema 4D · Octane / Redshift',
-    ],
-  },
-  {
-    num: '03',
-    category: 'Post-Production',
-    title: 'Cinematography & Color Suite',
-    desc: 'Precision montage editing and cinematic color grading utilizing custom film emulation transforms and strict delivery standards for broadcast and web.',
-    tags: ['Commercial Pacing & Montage', 'DaVinci Resolve Studio', 'ACES Color Science', 'Sound Synchronization'],
-  },
-  {
-    num: '04',
-    category: 'Creative Leadership',
-    title: 'Creative Direction & Supervision',
-    desc: 'Supervising media pipelines from initial pitch to final master, leveraging state-of-the-art visual workflows for rapid pre-visualization and flawless delivery.',
-    tags: ['Pipeline Supervision', 'Rapid Pre-Vis & Storyboarding', 'Styleframe Concepting', 'Technical Feasibility'],
-  },
+// Services: titles and descriptions are shared with the home page (services.0N.*),
+// the deliverables list lives under about.svc.N.*
+const services = [
+  { n: 1, step: '01' },
+  { n: 2, step: '02' },
+  { n: 3, step: '03' },
+  { n: 4, step: '04' },
 ];
 
-const pipelineStages = [
-  {
-    step: '01',
-    phase: 'Discovery & Creative Direction',
-    timeline: 'Phase 1 · Foundation',
-    desc: 'Deconstructing the brand narrative, target audience, and key visual objectives. We establish strict creative guardrails, reference reels, and cinematic moodboards before opening animation software.',
-    deliverables: ['Creative Brief Alignment', 'Moodboards & Reference Reels', 'Visual Tonality Guide'],
-    tools: ['Figma', 'Miro', 'Frame.io'],
-  },
-  {
-    step: '02',
-    phase: 'Lookdev & Styleframes',
-    timeline: 'Phase 2 · Concept Art',
-    desc: 'Translating concepts into high-resolution key styleframes. We define color palettes, typography anatomy, lighting schemes, and procedural material shaders to lock the visual identity early.',
-    deliverables: ['Production Styleframes', '3D Shading & Texture Tests', 'Kinetic Typography Specimens'],
-    tools: ['Cinema 4D', 'Octane / Redshift', 'Photoshop'],
-  },
-  {
-    step: '03',
-    phase: 'Choreography & Motion Production',
-    timeline: 'Phase 3 · Animation',
-    desc: 'Bringing styleframes to life at 60 FPS. Every frame is paced to audio rhythm, with strict attention to easing curves, secondary motion dynamics, camera depth of field, and procedural simulations.',
-    deliverables: ['Motion Animatic / Rough Cut', 'Full 3D / 2D Asset Simulation', 'Sound Sync Polish'],
-    tools: ['After Effects', 'Cinema 4D', 'Redshift'],
-  },
-  {
-    step: '04',
-    phase: 'Color Grade, Mastering & Delivery',
-    timeline: 'Phase 4 · Post-Production',
-    desc: 'The final cinematic polish. Applying ACES color transforms in DaVinci Resolve, clean grain structuring, audio mastering, and exporting broadcast-ready and multi-aspect web deliverables.',
-    deliverables: ['DaVinci Resolve ACES Suite', 'ProRes 4444 / 422 HQ Masters', 'Web & Social Cutdowns (16:9, 9:16)'],
-    tools: ['DaVinci Resolve Studio', 'Media Encoder'],
-  },
-];
+const steps = [1, 2, 3, 4];
 
-const principles = [
-  {
-    title: 'Rhythm Over Noise',
-    desc: 'Motion should feel musical and intentional. Every transition, bounce, and cut is timed to create subconscious visual satisfaction.',
-  },
-  {
-    title: 'Production Transparency',
-    desc: 'Regular review drops on Frame.io at every milestone ensure you are never surprised by the direction or final delivery.',
-  },
-  {
-    title: 'Precision Craftsmanship',
-    desc: 'Zero tolerance for sloppy easing, aliased edges, or clipped highlights. Delivered at standard 4K/UHD broadcast fidelity.',
-  },
-];
-
-const timeline = [
-  {
-    year: '2019',
-    title: 'Started Creative Journey',
-    desc: 'Began exploring motion design and video editing, building a foundation in After Effects and Premiere Pro.',
-  },
-  {
-    year: '2021',
-    title: 'First Commercial Projects',
-    desc: 'Delivered first broadcast packages and kinetic branding projects for regional agencies and clients.',
-  },
-  {
-    year: '2023',
-    title: 'Expanded into 3D & CGI',
-    desc: 'Integrated Cinema 4D, Octane Render, and Redshift into the pipeline — specializing in photorealistic product visualization.',
-  },
-  {
-    year: '2025–Now',
-    title: 'Full-Pipeline Visual Direction',
-    desc: 'Directing complete campaigns: concept → styleframes → 3D/motion production → color grading → master delivery.',
-  },
-];
-
+// Software actually installed and used on the workstation.
 const tools = [
-  { category: 'Motion & Animation', items: ['After Effects', 'Cinema 4D', 'Lottie / Bodymovin'] },
-  { category: '3D & Rendering', items: ['Octane Render', 'Redshift', 'Blender'] },
-  { category: 'Color & Edit', items: ['DaVinci Resolve Studio', 'ACES Pipeline', 'Premiere Pro'] },
-  { category: 'Design & Prototype', items: ['Figma', 'Illustrator', 'Photoshop'] },
+  { key: 'about.tools.motion', items: ['After Effects', 'Premiere Pro', 'Audition', 'Media Encoder'] },
+  { key: 'about.tools.color', items: ['DaVinci Resolve', 'Lightroom'] },
+  { key: 'about.tools.3d', items: ['Cinema 4D', 'Octane', 'Blender'] },
+  { key: 'about.tools.design', items: ['Illustrator', 'Photoshop', 'InDesign'] },
 ];
 ---
 
@@ -140,7 +47,7 @@ const tools = [
             class="text-[11px] font-mono text-neutral-800 dark:text-neutral-300 uppercase tracking-widest font-medium"
             data-i18n="about.badge"
           >
-            Senior Motion Designer & Visual Director
+            {t['about.badge']}
           </span>
         </div>
 
@@ -148,40 +55,29 @@ const tools = [
           class="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 dark:text-white tracking-tight leading-tight mb-6"
           data-i18n="about.title"
         >
-          Creative problem‑solver with a passion for motion & light.
+          {t['about.title']}
         </h1>
 
         <div class="space-y-4 text-neutral-600 dark:text-neutral-300 text-base leading-relaxed font-normal">
-          <p data-i18n="about.bio1">
-            I'm <strong class="text-neutral-900 dark:text-white font-semibold">Mouad Rouini</strong> — based in Algiers, Algeria.
-            I specialize in crafting rhythm‑driven motion graphics, commercial identities, and high‑fidelity CGI visuals that
-            bridge dynamic 2D/3D animation with cinematic post‑production.
-          </p>
-          <p data-i18n="about.bio2">
-            My work spans commercial title sequences, kinetic typography systems, photorealistic product renders, and
-            full‑pipeline color grading — always with an obsessive focus on pacing, musical rhythm, and visual
-            storytelling.
-          </p>
-          <p data-i18n="about.bio3">
-            I believe great motion design is more than movement — it is intention, emotion, and technical rigor working
-            together to make brands unforgettable.
-          </p>
+          <p data-i18n="about.bio1">{t['about.bio1']}</p>
+          <p data-i18n="about.bio2">{t['about.bio2']}</p>
+          <p data-i18n="about.bio3">{t['about.bio3']}</p>
         </div>
 
-        <div class="flex items-center gap-4 mt-8">
+        <div class="flex flex-wrap items-center gap-4 mt-8">
           <a
             href="/contact"
             class="px-6 py-3 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-black font-semibold text-xs tracking-wider uppercase hover:opacity-90 transition-all shadow-md"
             data-i18n="about.workWithMe"
           >
-            Work With Me →
+            {t['about.workWithMe']}
           </a>
           <a
             href="/work"
             class="px-6 py-3 rounded-xl border border-neutral-300/80 dark:border-white/15 text-neutral-900 dark:text-white font-medium text-xs tracking-wider uppercase hover:border-neutral-500 transition-all"
             data-i18n="about.exploreProjects"
           >
-            Explore Projects ↓
+            {t['about.exploreProjects']}
           </a>
         </div>
       </div>
@@ -199,44 +95,44 @@ const tools = [
             </div>
             <div>
               <h2 class="text-lg font-bold text-neutral-900 dark:text-white">Mouad Rouini</h2>
-              <p class="text-xs font-mono text-neutral-500 dark:text-neutral-400">
-                Algiers, Algeria · Remote Worldwide
+              <p class="text-xs font-mono text-neutral-500 dark:text-neutral-400" data-i18n="about.profileLocation">
+                {t['about.profileLocation']}
               </p>
             </div>
           </div>
 
           <div class="space-y-4 text-xs font-mono">
-            <div class="flex items-center justify-between py-1.5 border-b border-neutral-100 dark:border-white/5">
+            <div class="flex items-center justify-between gap-4 py-1.5 border-b border-neutral-100 dark:border-white/5">
               <span class="text-neutral-500 dark:text-neutral-400 uppercase" data-i18n="about.profileFocus"
-                >Primary Focus</span
+                >{t['about.profileFocus']}</span
               >
               <span class="text-neutral-900 dark:text-neutral-200 font-semibold" data-i18n="about.profileFocusVal"
-                >Motion & Visual Direction</span
+                >{t['about.profileFocusVal']}</span
               >
             </div>
-            <div class="flex items-center justify-between py-1.5 border-b border-neutral-100 dark:border-white/5">
+            <div class="flex items-center justify-between gap-4 py-1.5 border-b border-neutral-100 dark:border-white/5">
               <span class="text-neutral-500 dark:text-neutral-400 uppercase" data-i18n="about.profileExp"
-                >Experience</span
+                >{t['about.profileExp']}</span
               >
               <span class="text-neutral-900 dark:text-neutral-200 font-semibold" data-i18n="about.profileExpVal"
-                >6+ Years</span
+                >{t['about.profileExpVal']}</span
               >
             </div>
-            <div class="flex items-center justify-between py-1.5 border-b border-neutral-100 dark:border-white/5">
+            <div class="flex items-center justify-between gap-4 py-1.5 border-b border-neutral-100 dark:border-white/5">
               <span class="text-neutral-500 dark:text-neutral-400 uppercase" data-i18n="about.profileAvail"
-                >Availability</span
+                >{t['about.profileAvail']}</span
               >
-              <span class="text-emerald-500 font-semibold flex items-center gap-1.5" data-i18n="about.profileAvailVal">
+              <span class="text-emerald-500 font-semibold flex items-center gap-1.5">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                Open for Commissions
+                <span data-i18n="about.profileAvailVal">{t['about.profileAvailVal']}</span>
               </span>
             </div>
-            <div class="flex items-center justify-between py-1.5">
+            <div class="flex items-center justify-between gap-4 py-1.5">
               <span class="text-neutral-500 dark:text-neutral-400 uppercase" data-i18n="contact.directEmail"
-                >Direct Email</span
+                >{t['contact.directEmail']}</span
               >
-              <a href="mailto:contact@mouadrouini.space" class="text-sky-600 dark:text-sky-400 hover:underline">
-                contact@mouadrouini.space
+              <a href={`mailto:${contactEmail}`} class="text-sky-600 dark:text-sky-400 hover:underline" dir="ltr">
+                {contactEmail}
               </a>
             </div>
           </div>
@@ -245,40 +141,50 @@ const tools = [
     </div>
   </section>
 
-  <!-- Capabilities Section (Services) -->
+  <!-- Services -->
   <section id="services" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-neutral-200 dark:border-white/10">
     <div class="mb-12">
       <span
         class="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 block mb-2 font-bold"
-        data-i18n="about.disciplines"
+        data-i18n="about.servicesBadge"
       >
-        Disciplines
+        {t['about.servicesBadge']}
       </span>
       <h2
         class="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-white tracking-tight"
-        data-i18n="about.capabilitiesTitle"
+        data-i18n="about.servicesTitle"
       >
-        Core Capabilities & Deliverables
+        {t['about.servicesTitle']}
       </h2>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
       {
-        capabilities.map((srv) => (
+        services.map((srv) => (
           <div class="p-8 rounded-2xl bg-white/80 dark:bg-neutral-900/70 border border-neutral-200/90 dark:border-white/10 hover:border-sky-500/50 transition-all shadow-sm hover:shadow-lg flex flex-col justify-between">
             <div>
               <span class="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 font-bold block mb-3">
-                {srv.num} // {srv.category}
+                // {srv.step}
               </span>
-              <h3 class="text-2xl font-bold text-neutral-900 dark:text-white tracking-tight mb-4">{srv.title}</h3>
-              <p class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed mb-6 font-normal">{srv.desc}</p>
+              <h3
+                class="text-2xl font-bold text-neutral-900 dark:text-white tracking-tight mb-4"
+                data-i18n={`services.${srv.step}.title`}
+              >
+                {t[`services.${srv.step}.title`]}
+              </h3>
+              <p
+                class="text-neutral-600 dark:text-neutral-300 text-sm leading-relaxed mb-6 font-normal"
+                data-i18n={`services.${srv.step}.desc`}
+              >
+                {t[`services.${srv.step}.desc`]}
+              </p>
             </div>
 
             <ul class="text-xs text-neutral-700 dark:text-neutral-300 space-y-2 border-t border-neutral-200 dark:border-white/10 pt-4 font-mono">
-              {srv.tags.map((tag) => (
+              {[1, 2, 3, 4].map((i) => (
                 <li class="flex items-center gap-2">
                   <span class="text-sky-500 font-bold">+</span>
-                  <span>{tag}</span>
+                  <span data-i18n={`about.svc.${srv.n}.${i}`}>{t[`about.svc.${srv.n}.${i}`]}</span>
                 </li>
               ))}
             </ul>
@@ -288,120 +194,60 @@ const tools = [
     </div>
   </section>
 
-  <!-- Production Pipeline Section (Process) -->
+  <!-- How I work -->
   <section id="pipeline" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-neutral-200 dark:border-white/10">
     <div class="max-w-3xl mb-12">
       <span
         class="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 block mb-2 font-bold"
-        data-i18n="about.methodology"
+        data-i18n="about.processBadge"
       >
-        Methodology
+        {t['about.processBadge']}
       </span>
       <h2
-        class="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-white tracking-tight mb-4"
-        data-i18n="about.pipelineTitle"
+        class="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-white tracking-tight"
+        data-i18n="about.processTitle"
       >
-        Production Pipeline: Concept to Master
+        {t['about.processTitle']}
       </h2>
-      <p class="text-sm md:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal">
-        A structured, reliable four-stage production workflow designed for agencies, commercial studios, and ambitious
-        brands.
-      </p>
     </div>
 
-    <div class="space-y-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {
-        pipelineStages.map((stage) => (
-          <div class="group grid grid-cols-1 md:grid-cols-12 gap-8 items-start p-7 rounded-2xl bg-neutral-50/80 dark:bg-neutral-900/50 border border-neutral-200/80 dark:border-white/10 hover:border-sky-500/50 transition-all duration-300">
-            <div class="md:col-span-3">
-              <span class="text-3xl font-mono font-bold text-sky-600 dark:text-sky-400 block mb-1">//{stage.step}</span>
-              <span class="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                {stage.timeline}
-              </span>
-            </div>
-
-            <div class="md:col-span-9 space-y-5">
-              <div>
-                <h3 class="text-2xl font-bold text-neutral-900 dark:text-white tracking-tight mb-2">{stage.phase}</h3>
-                <p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">{stage.desc}</p>
-              </div>
-
-              <div class="pt-3 border-t border-neutral-200 dark:border-white/10">
-                <span class="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 block mb-2 font-semibold">
-                  Milestone Deliverables:
-                </span>
-                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono text-neutral-700 dark:text-neutral-300">
-                  {stage.deliverables.map((item) => (
-                    <li class="flex items-center gap-2">
-                      <span class="w-1.5 h-1.5 rounded-full bg-sky-500 flex-shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-2 pt-1">
-                <span class="text-[11px] font-mono text-neutral-400 uppercase mr-1">Tools:</span>
-                {stage.tools.map((tool) => (
-                  <span class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white dark:bg-white/5 border border-neutral-200 dark:border-white/10 text-neutral-800 dark:text-neutral-300">
-                    {tool}
-                  </span>
-                ))}
-              </div>
-            </div>
+        steps.map((n) => (
+          <div class="p-7 rounded-2xl bg-neutral-50/80 dark:bg-neutral-900/50 border border-neutral-200/80 dark:border-white/10 hover:border-sky-500/50 transition-all duration-300">
+            <span class="text-3xl font-mono font-bold text-sky-600 dark:text-sky-400 block mb-4">0{n}</span>
+            <h3
+              class="text-xl font-bold text-neutral-900 dark:text-white tracking-tight mb-2"
+              data-i18n={`about.step.${n}.title`}
+            >
+              {t[`about.step.${n}.title`]}
+            </h3>
+            <p
+              class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed"
+              data-i18n={`about.step.${n}.desc`}
+            >
+              {t[`about.step.${n}.desc`]}
+            </p>
           </div>
         ))
       }
     </div>
   </section>
 
-  <!-- Principles & Standards -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-neutral-200 dark:border-white/10">
-    <div class="mb-10">
-      <span
-        class="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 block mb-2 font-bold"
-        data-i18n="about.standards"
-      >
-        Standards
-      </span>
-      <h2
-        class="text-2xl md:text-3xl font-bold text-neutral-900 dark:text-white tracking-tight"
-        data-i18n="about.principlesTitle"
-      >
-        Core Production Principles
-      </h2>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {
-        principles.map((principle) => (
-          <div class="p-7 rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/80 dark:border-white/10 flex flex-col justify-between">
-            <div>
-              <h3 class="text-lg font-bold text-neutral-900 dark:text-white tracking-tight mb-2">{principle.title}</h3>
-              <p class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal">
-                {principle.desc}
-              </p>
-            </div>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- Tools & Technologies Stack -->
+  <!-- Tools -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-neutral-200 dark:border-white/10">
     <div class="mb-10">
       <span
         class="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 block mb-1.5 font-bold"
-        data-i18n="about.stack"
+        data-i18n="about.toolsBadge"
       >
-        Stack
+        {t['about.toolsBadge']}
       </span>
       <h2
         class="text-2xl md:text-3xl font-bold text-neutral-900 dark:text-white tracking-tight"
-        data-i18n="about.stackTitle"
+        data-i18n="about.toolsTitle"
       >
-        Software & Hardware Toolkit
+        {t['about.toolsTitle']}
       </h2>
     </div>
 
@@ -409,61 +255,20 @@ const tools = [
       {
         tools.map((group) => (
           <div class="p-6 rounded-2xl bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xl border border-neutral-200 dark:border-white/10">
-            <h3 class="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 font-bold mb-4">
-              {group.category}
+            <h3
+              class="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 font-bold mb-4"
+              data-i18n={group.key}
+            >
+              {t[group.key]}
             </h3>
-            <ul class="space-y-2">
+            <ul class="space-y-2" dir="ltr">
               {group.items.map((tool) => (
-                <li class="text-sm text-neutral-700 dark:text-neutral-300 font-medium">{tool}</li>
+                <li class="text-sm text-neutral-700 dark:text-neutral-300 font-medium rtl:text-right">{tool}</li>
               ))}
             </ul>
           </div>
         ))
       }
-    </div>
-  </section>
-
-  <!-- Career Timeline -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-neutral-200 dark:border-white/10">
-    <div class="mb-10">
-      <span
-        class="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 block mb-1.5 font-bold"
-        data-i18n="about.timelineBadge"
-      >
-        Timeline
-      </span>
-      <h2
-        class="text-2xl md:text-3xl font-bold text-neutral-900 dark:text-white tracking-tight"
-        data-i18n="about.timelineTitle"
-      >
-        Experience & Milestones
-      </h2>
-    </div>
-
-    <div class="relative max-w-3xl">
-      <div class="absolute left-[7px] top-2 bottom-2 w-px bg-neutral-200 dark:bg-neutral-800"></div>
-
-      <div class="space-y-8">
-        {
-          timeline.map((item, i) => (
-            <div class="relative pl-8">
-              <div
-                class:list={[
-                  'absolute left-0 top-1.5 w-[15px] h-[15px] rounded-full border-2',
-                  i === timeline.length - 1
-                    ? 'border-sky-500 bg-sky-500/20'
-                    : 'border-neutral-400 dark:border-neutral-600 bg-page',
-                ]}
-              />
-              <span class="text-xs font-mono text-sky-600 dark:text-sky-400 font-bold uppercase tracking-wider block mb-1">
-                {item.year}
-              </span>
-              <h3 class="text-lg font-bold text-neutral-900 dark:text-white mb-1">{item.title}</h3>
-              <p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">{item.desc}</p>
-            </div>
-          ))
-        }
-      </div>
     </div>
   </section>
 
@@ -477,10 +282,10 @@ const tools = [
           class="text-2xl md:text-3xl font-bold text-neutral-900 dark:text-white tracking-tight mb-2"
           data-i18n="cta.title"
         >
-          Have a project in mind? Let's craft something unforgettable.
+          {t['cta.title']}
         </h2>
         <p class="text-neutral-600 dark:text-neutral-300 text-sm" data-i18n="cta.subtitle">
-          Open for select commercial projects, broadcast identities, and creative collaborations.
+          {t['cta.subtitle']}
         </p>
       </div>
       <a
@@ -488,7 +293,7 @@ const tools = [
         class="flex-shrink-0 px-7 py-3.5 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-black font-semibold text-xs tracking-wider uppercase hover:opacity-90 transition-all shadow-md"
         data-i18n="cta.button"
       >
-        Start a Project Brief →
+        {t['cta.button']}
       </a>
     </div>
   </section>

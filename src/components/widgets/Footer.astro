@@ -3,16 +3,21 @@ import { Icon } from 'astro-icon/components';
 import { SITE } from 'astrowind:config';
 import { getHomePermalink } from '~/utils/permalinks';
 import Logo from '~/components/Logo.astro';
+import { projectsAr } from '~/data/projects-ar';
 
 interface Link {
   text?: string;
   href?: string;
   ariaLabel?: string;
   icon?: string;
+  i18nKey?: string;
+  slug?: string;
+  external?: boolean;
 }
 
 interface Links {
   title?: string;
+  i18nKey?: string;
   links: Array<Link>;
 }
 
@@ -61,26 +66,23 @@ const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme 
         </div>
       </div>
       {
-        links.map(({ title, links }) => (
+        links.map(({ title, i18nKey: titleKey, links }) => (
           <div class="col-span-6 md:col-span-3 lg:col-span-2">
-            <div
-              class="dark:text-gray-300 font-medium mb-2"
-              data-i18n={
-                title === 'Featured Works' ? 'footer.featured' : title === 'Navigation' ? 'footer.nav' : undefined
-              }
-            >
+            <div class="dark:text-gray-300 font-medium mb-2" data-i18n={titleKey}>
               {title}
             </div>
             {links && Array.isArray(links) && links.length > 0 && (
               <ul class="text-sm">
-                {links.map(({ text, href, ariaLabel }) => (
+                {links.map(({ text, href, ariaLabel, i18nKey, slug }) => (
                   <li class="mb-2">
                     <a
                       class="text-muted hover:text-gray-700 hover:underline dark:text-gray-400 transition duration-150 ease-in-out"
                       href={href}
                       aria-label={ariaLabel}
+                      data-i18n={i18nKey}
+                      data-ar={slug ? projectsAr[slug]?.title : undefined}
                     >
-                      <Fragment set:html={text} />
+                      {text}
                     </a>
                   </li>
                 ))}
@@ -94,12 +96,14 @@ const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme 
       {
         socialLinks?.length ? (
           <ul class="flex mb-4 md:order-1 -ml-2 md:ml-4 md:mb-0 rtl:ml-0 rtl:-mr-2 rtl:md:ml-0 rtl:md:mr-4">
-            {socialLinks.map(({ ariaLabel, href, text, icon }) => (
+            {socialLinks.map(({ ariaLabel, href, text, icon, external }) => (
               <li>
                 <a
                   class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
                   aria-label={ariaLabel}
                   href={href}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener noreferrer' : undefined}
                 >
                   {icon && <Icon name={icon} class="w-5 h-5" />}
                   <Fragment set:html={text} />

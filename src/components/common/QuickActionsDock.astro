@@ -51,6 +51,8 @@
 </div>
 
 <script>
+  import { contactEmail as CONTACT_EMAIL } from '~/data/site';
+
   function initQuickActionsDock() {
     const dock = document.getElementById('quick-actions-dock');
     const copyBtn = document.getElementById('dock-copy-email');
@@ -72,16 +74,17 @@
     // Copy email handler
     copyBtn.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText('contact@mouadrouini.space');
-        copyLabel.textContent = 'Copied! ✓';
+        await navigator.clipboard.writeText(CONTACT_EMAIL);
+        const isAr = document.documentElement.lang === 'ar';
+        copyLabel.textContent = isAr ? 'تم النسخ ✓' : 'Copied! ✓';
         copyLabel.classList.add('text-emerald-500');
 
         setTimeout(() => {
-          copyLabel.textContent = 'Copy Email';
+          copyLabel.textContent = document.documentElement.lang === 'ar' ? 'نسخ الإيميل' : 'Copy Email';
           copyLabel.classList.remove('text-emerald-500');
         }, 2200);
       } catch {
-        window.location.href = 'mailto:contact@mouadrouini.space';
+        window.location.href = `mailto:${CONTACT_EMAIL}`;
       }
     });
   }
