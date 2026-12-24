@@ -79,10 +79,6 @@ export const projects: Project[] = [
       },
       {
         type: 'image',
-        src: '/projects/smart-land/s8 copy.webp',
-      },
-      {
-        type: 'image',
         src: '/projects/smart-land/s9 copy.webp',
       },
     ],
