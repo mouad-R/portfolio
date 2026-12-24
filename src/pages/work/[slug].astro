@@ -7,15 +7,18 @@ import { projectsAr } from '~/data/projects-ar';
 import { getEmbedUrl } from '~/utils/media';
 
 export function getStaticPaths() {
-  return projects.map((project, index) => {
-    const prevProject = index > 0 ? projects[index - 1] : projects[projects.length - 1];
-    const nextProject = index < projects.length - 1 ? projects[index + 1] : projects[0];
+  // nuqta has a page of its own: src/pages/work/nuqta-app.astro
+  return projects
+    .map((project, index) => {
+      const prevProject = index > 0 ? projects[index - 1] : projects[projects.length - 1];
+      const nextProject = index < projects.length - 1 ? projects[index + 1] : projects[0];
 
-    return {
-      params: { slug: project.slug },
-      props: { project, prevProject, nextProject },
-    };
-  });
+      return {
+        params: { slug: project.slug },
+        props: { project, prevProject, nextProject },
+      };
+    })
+    .filter((page) => page.params.slug !== 'nuqta-app');
 }
 
 interface Props {

@@ -27,11 +27,13 @@
     "@astro-community/astro-embed-youtube": "^0.5.10",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.3",
+    "@dimforge/rapier3d-compat": "^0.14.0",
     "astro": "^7.3.1",
     "astro-icon": "^1.1.5",
     "astro-seo": "^1.2.0",
     "limax": "4.2.3",
     "lodash.merge": "^4.6.2",
+    "three": "^0.188.0",
     "unpic": "^4.2.2"
   },
   "devDependencies": {
@@ -47,6 +49,7 @@
     "@types/js-yaml": "^4.0.9",
     "@types/lodash.merge": "^4.6.9",
     "@types/mdx": "^2.0.14",
+    "@types/three": "^0.188.0",
     "@typescript-eslint/eslint-plugin": "^8.66.0",
     "@typescript-eslint/parser": "^8.66.0",
     "astro-compress": "^2.4.3",

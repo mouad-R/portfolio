@@ -95,7 +95,7 @@ const filterTabs = [
           return (
             <article
               data-category={filterCategory}
-              class="project-card group relative overflow-hidden rounded-2xl border border-neutral-200/80 dark:border-white/10 bg-neutral-950 flex flex-col justify-between transition-all duration-500 hover:border-sky-400/80 shadow-md hover:shadow-2xl aspect-[16/10]"
+              class="project-card md:last:odd:col-span-2 md:last:odd:aspect-[21/9] group relative overflow-hidden rounded-2xl border border-neutral-200/80 dark:border-white/10 bg-neutral-950 flex flex-col justify-between transition-all duration-500 hover:border-sky-400/80 shadow-md hover:shadow-2xl aspect-[16/10]"
             >
               <a href={`/work/${project.slug}`} class="absolute inset-0 z-20" aria-label={`View ${project.title}`} />
 

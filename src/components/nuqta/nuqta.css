@@ -1,0 +1,776 @@
+/* The nuqta project page. Its colours are the film's own sets: the ink stage, the stone and the clay under circle light, the pin field. */
+.nq {
+  --ink: #030405;
+  --stone: #d2cabe;
+  --clay: #cc8a6a;
+  --dot: #1fb84f;
+  --paper: #f4f2ed;
+  position: relative;
+  overflow-x: clip;
+  background: var(--ink);
+  color: var(--c-text);
+}
+.nq section {
+  position: relative;
+}
+.nq h2 {
+  max-width: 13em;
+}
+.nq .day {
+  color: #2b2723;
+}
+.nq .day .t-h1,
+.nq .day .t-h2,
+.nq .day .t-h3 {
+  color: #14110f;
+}
+.nq .day .t-lead,
+.nq .day .t-body {
+  color: #2b2723;
+}
+
+/* The full stop at the end of each heading: the place the dot comes to. Without scripts or motion it is simply there. */
+.nq .stop {
+  display: inline-block;
+  width: 0.215em;
+  height: 0.215em;
+  margin-inline-start: 0.07em;
+  border-radius: 50%;
+  background: var(--dot);
+  vertical-align: baseline;
+}
+.nq.is-live:not(.is-still) .stop {
+  background: transparent;
+}
+
+/* ───── The dot ───── */
+.nq-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 64px;
+  height: 64px;
+  transform-origin: 0 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.nq-dot::before {
+  content: '';
+  position: absolute;
+  inset: 8% -34% -42% -2%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(20 10 4 / 55%), rgb(20 10 4 / 0%));
+  opacity: 0;
+}
+.nq-dot.is-day::before {
+  opacity: 1;
+}
+.nq-dot img {
+  position: absolute;
+  inset: -3%;
+  width: 106%;
+  max-width: none;
+  height: 106%;
+}
+.nq-dot .d,
+.nq-dot.is-day .n {
+  opacity: 0;
+}
+.nq-dot.is-day .d {
+  opacity: 1;
+}
+.nq-dot.is-docked,
+.nq:not(.is-live) .nq-dot,
+.nq.is-still .nq-dot {
+  visibility: hidden;
+}
+
+/* ───── The stage ───── */
+.nq-hero {
+  height: 100svh;
+  min-height: 36rem;
+  overflow: hidden;
+  container-type: size;
+  background: radial-gradient(75% 60% at 46% 30%, #161d20, #07090b 70%, #030405);
+}
+/* The same camera as the live stage, cut wider on every side, so its letters sit exactly under the live ones. */
+.nq-hero .still {
+  position: absolute;
+  top: 41.5%;
+  left: 50%;
+  width: min(130cqw, 259.2cqh);
+  max-width: none;
+  height: auto;
+  translate: -50% -41.67%;
+}
+@media (max-aspect-ratio: 6/5) {
+  .nq-hero .still {
+    top: 43%;
+    width: 102.3cqw;
+    translate: -50% -43.09%;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .nq-hero .still {
+    width: 112cqw;
+  }
+}
+.nq-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+  transition: opacity 0.5s linear;
+}
+.nq-hero.is-ready .nq-stage {
+  opacity: 1;
+}
+/* It leaves only after the stage has come up over it: no blink. */
+.nq-hero.is-up .still {
+  opacity: 0;
+  transition: opacity 0.4s linear;
+}
+.nq-hero .words {
+  position: absolute;
+  inset-inline: 0;
+  bottom: clamp(1.75rem, 5svh, 3.5rem);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 1.25rem 2rem;
+  pointer-events: none;
+}
+.nq-hero .words > * {
+  pointer-events: auto;
+}
+.nq-hero .say {
+  max-width: 26em;
+  margin-top: 1rem;
+}
+.nq-hero button {
+  min-width: 11.5rem;
+}
+@media (max-width: 47.99rem) {
+  .nq-hero .words {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}
+
+/* ───── The film ───── */
+.nq-film {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 86svh;
+  margin-inline: auto;
+  background: #000;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.nq-film video {
+  width: 100%;
+  height: 100%;
+}
+/* The picture steps back a little, so the slide is the first thing seen. */
+.nq-film::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 25%, rgb(0 0 0 / 78%) 88%);
+  pointer-events: none;
+}
+.nq-film.is-on::after {
+  display: none;
+}
+.nq-pill {
+  z-index: 1;
+  --h: clamp(4.25rem, 6.6vw, 6rem);
+  position: absolute;
+  inset-inline: 0;
+  bottom: clamp(1rem, 7%, 4rem);
+  width: min(36rem, calc(100% - 2rem));
+  height: var(--h);
+  margin-inline: auto;
+  border-radius: 999px;
+  background: #e9e7e2;
+  box-shadow:
+    inset 0 3px 7px rgb(40 34 28 / 34%),
+    inset 0 -1px 0 #fff,
+    0 0 0 3px #2fd566,
+    0 0 70px rgb(47 213 102 / 45%),
+    0 18px 50px rgb(0 0 0 / 60%);
+  color: #17150f;
+  font-size: clamp(1.15rem, 1.8vw, 1.6rem);
+  font-weight: 600;
+  cursor: grab;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+.nq-pill:active {
+  cursor: grabbing;
+}
+.nq-pill .fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: calc(var(--h) + (100% - var(--h)) * var(--u, 0));
+  border-radius: 999px;
+  background: linear-gradient(#139a40, #22c057);
+  opacity: calc(var(--u, 0) * 12);
+}
+.nq-pill .label {
+  position: relative;
+  opacity: calc(1 - var(--u, 0) * 1.6);
+}
+.nq-pill .goal {
+  position: absolute;
+  inset-block: 6px;
+  inset-inline-end: 6px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #17150f;
+}
+html[dir='rtl'] .nq-pill .goal svg {
+  transform: scaleX(-1);
+}
+/* Three arrows light up one after the other, the way the ball has to go. */
+.nq-pill .way {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: calc(var(--h) + 0.4rem);
+  display: flex;
+  align-items: center;
+  color: #12913b;
+  opacity: calc(1 - var(--u, 0) * 3);
+}
+html[dir='rtl'] .nq-pill .way {
+  flex-direction: row-reverse;
+}
+.nq-pill .way svg {
+  width: clamp(0.8rem, 1.2vw, 1.1rem);
+  animation: nq-way 1.8s linear infinite;
+}
+html[dir='rtl'] .nq-pill .way svg {
+  transform: scaleX(-1);
+}
+.nq-pill .way svg:nth-child(2) {
+  animation-delay: 0.22s;
+}
+.nq-pill .way svg:nth-child(3) {
+  animation-delay: 0.44s;
+}
+@media (max-width: 39.99rem) {
+  .nq-pill {
+    --h: 3.6rem;
+    bottom: 1rem;
+    font-size: 1.1rem;
+  }
+  .nq-pill .way {
+    display: none;
+  }
+}
+@keyframes nq-way {
+  0%,
+  55%,
+  100% {
+    opacity: 0.22;
+  }
+  22% {
+    opacity: 1;
+  }
+}
+.nq-pill .goal svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 40%;
+  color: #fff;
+}
+.nq-pill .thumb {
+  position: absolute;
+  inset-block: 6px;
+  inset-inline-start: 6px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  /* The ball's seat, so the start of the slide is plain even while the ball is on its way. */
+  box-shadow: inset 0 0 0 3px #22a34c;
+  transform: translateX(var(--x, 0));
+}
+.nq-pill .thumb img,
+.nq-grip img {
+  position: absolute;
+  inset: -3%;
+  width: 106%;
+  max-width: none;
+  height: 106%;
+  filter: drop-shadow(0 4px 5px rgb(30 20 10 / 35%));
+  opacity: 0;
+}
+.nq-pill.has-dot .thumb img,
+.nq-grip.has-dot img,
+.nq.is-still .nq-pill .thumb img,
+.nq.is-still .nq-grip img,
+.nq:not(.is-live) .nq-pill .thumb img {
+  opacity: 1;
+}
+.nq-film.is-on .nq-pill {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s linear,
+    visibility 0s 0.25s;
+}
+
+/* ───── Stone: the drawings ───── */
+.nq-stone,
+.nq-clay {
+  background: var(--stone);
+}
+.nq-clay {
+  background: var(--clay);
+}
+/* The ground stays put while the words pass over it, and slides sideways with the drawings. */
+.nq-ground {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+.nq-ground img {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 150vw;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+.nq-clay .nq-ground img {
+  width: 100%;
+}
+.nq .calm {
+  position: relative;
+}
+.nq .calm::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -8rem;
+  background: radial-gradient(58% 50% at 26% 48%, var(--soft) 40%, transparent);
+}
+html[dir='rtl'] .nq .calm::before {
+  transform: scaleX(-1);
+}
+.nq-stone .calm {
+  --soft: #d2cabe;
+}
+.nq-clay .calm {
+  --soft: #d2977a;
+}
+.nq .calm > * {
+  position: relative;
+}
+.nq-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.nq-track {
+  --ph: min(52svh, 44vw);
+  position: absolute;
+  inset-block-start: calc((100svh - var(--ph)) / 2 - 1rem);
+  inset-inline-start: 0;
+  display: flex;
+  gap: clamp(2.5rem, 7vw, 7.5rem);
+  width: max-content;
+  padding-inline: 18vw 26vw;
+  will-change: transform;
+}
+.nq-panel {
+  position: relative;
+  flex: none;
+  width: calc(var(--ph) * 16 / 9 + 1.5rem);
+  margin-block-start: calc(var(--lift) * 1svh);
+  padding: 0.75rem;
+  height: max-content;
+  background: #fdfcfa;
+  box-shadow:
+    0 1px 0 #fff inset,
+    3px 5px 8px rgb(50 38 28 / 22%),
+    22px 34px 60px rgb(50 38 28 / 30%);
+}
+.nq-panel .art {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.nq-panel .art > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nq-panel video {
+  clip-path: circle(var(--cr, 0%) at var(--cx, 0%) 0%);
+}
+.nq-panel figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.15rem 0.1rem;
+  color: #2b2723;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.nq-panel time {
+  color: #6d655c;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-aspect-ratio: 1 / 1) {
+  .nq-track {
+    --ph: 46vw;
+    padding-inline: 12vw 20vw;
+  }
+  .nq-panel {
+    margin-block-start: calc(var(--lift) * 1.7svh);
+  }
+}
+.nq .if-still,
+.nq.is-still .if-live {
+  display: none;
+}
+.nq.is-still .if-still {
+  display: block;
+}
+.nq.is-still .nq-panel {
+  --cx: 100%;
+  --cr: 74%;
+}
+.nq:not(.is-live) .nq-pin,
+.nq.is-still .nq-pin {
+  position: static;
+  height: auto;
+  overflow-x: auto;
+  padding-block: 2rem 4rem;
+}
+.nq:not(.is-live) .nq-track,
+.nq.is-still .nq-track {
+  position: static;
+}
+
+/* ───── Pins: wire and finish ───── */
+.nq-pins {
+  background: #07090a;
+  overflow: hidden;
+}
+.nq-pins .field,
+.nq-pins .field::before,
+.nq-pins .field::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.nq-pins .field {
+  --cell: 18px;
+  background-image:
+    radial-gradient(circle at 42% 38%, #23282a 0 18%, #121617 30%, transparent 42%),
+    radial-gradient(circle at 42% 38%, #23282a 0 18%, #121617 30%, transparent 42%);
+  background-size: var(--cell) calc(var(--cell) * 1.732);
+  background-position:
+    0 0,
+    calc(var(--cell) / 2) calc(var(--cell) * 0.866);
+}
+.nq-pins .field::before,
+.nq-pins .field::after {
+  background-image:
+    radial-gradient(circle at 42% 38%, #b9ffcb 0 12%, #20c457 24%, #0a4a20 36%, transparent 44%),
+    radial-gradient(circle at 42% 38%, #b9ffcb 0 12%, #20c457 24%, #0a4a20 36%, transparent 44%);
+  background-size: inherit;
+  background-position: inherit;
+  -webkit-mask-image: radial-gradient(
+    circle 15rem at var(--bx, -50%) var(--by, -50%),
+    #000 0,
+    rgb(0 0 0 / 45%) 35%,
+    transparent
+  );
+  mask-image: radial-gradient(
+    circle 15rem at var(--bx, -50%) var(--by, -50%),
+    #000 0,
+    rgb(0 0 0 / 45%) 35%,
+    transparent
+  );
+}
+.nq-pins .field::after {
+  -webkit-mask-image: radial-gradient(circle 9rem at var(--px, -50%) var(--py, -50%), rgb(0 0 0 / 70%) 0, transparent);
+  mask-image: radial-gradient(circle 9rem at var(--px, -50%) var(--py, -50%), rgb(0 0 0 / 70%) 0, transparent);
+}
+.nq-pins .intro {
+  position: relative;
+  width: fit-content;
+}
+.nq-pins .intro::before {
+  content: '';
+  position: absolute;
+  inset: -7rem -14rem;
+  background: radial-gradient(
+    closest-side,
+    #07090a 30%,
+    rgb(7 9 10 / 88%) 48%,
+    rgb(7 9 10 / 45%) 72%,
+    rgb(7 9 10 / 12%) 90%,
+    transparent
+  );
+}
+.nq-pins .intro > * {
+  position: relative;
+}
+.nq-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #16181a;
+  border-radius: 6px;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  direction: ltr;
+  user-select: none;
+}
+.nq-screen canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.nq-screen .cut {
+  position: absolute;
+  inset-block: 0;
+  left: var(--split, 50%);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--paper);
+}
+.nq-grip {
+  position: absolute;
+  top: 50%;
+  left: var(--split, 50%);
+  width: clamp(2.75rem, 4.4vw, 3.75rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #1b1e20;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.nq-wave {
+  position: relative;
+  flex: 1;
+  height: 3.5rem;
+  direction: ltr;
+}
+.nq-wave svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.nq-wave .past {
+  clip-path: inset(0 calc(100% - var(--t, 0) * 100%) 0 0);
+}
+.nq-wave input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.nq-wave:focus-within {
+  outline: 2px solid var(--c-heading);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.nq-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 50%;
+  background: #0c0f10;
+  color: var(--paper);
+}
+.nq-toggle:hover {
+  border-color: var(--paper);
+}
+.nq-toggle svg {
+  width: 1.1rem;
+}
+.nq-toggle[aria-pressed='true'] .go,
+.nq-toggle[aria-pressed='false'] .halt {
+  display: none;
+}
+
+/* ───── Clay: Blender ───── */
+.nq-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #35ff7e;
+  stroke: #0a5a26;
+  stroke-width: 0.8;
+  pointer-events: none;
+}
+.nq.is-still .nq-trail {
+  display: none;
+}
+.nq-window {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #1d1d1d;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 60%),
+    10px 16px 30px rgb(60 24 8 / 35%),
+    40px 60px 120px rgb(60 24 8 / 45%);
+}
+.nq-window video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
+}
+.nq-window video.is-on {
+  visibility: visible;
+}
+/* A whole desktop window is unreadable on a phone, so a phone gets the view of the scene. */
+@media (max-width: 47.99rem) {
+  .nq-window {
+    aspect-ratio: 8 / 9;
+  }
+  .nq-window video {
+    object-position: 0 0;
+  }
+}
+/* The controls sit on a raised white card, like everything on the two phones. */
+.nq-card {
+  position: relative;
+  display: grid;
+  gap: 1rem 3rem;
+  margin-top: 1.5rem;
+  padding: 0.75rem;
+  border-radius: 1.75rem;
+  background: #efece6;
+  box-shadow:
+    inset 0 2px 0 #fff,
+    inset 0 -3px 5px rgb(90 60 40 / 14%),
+    8px 14px 26px rgb(60 24 8 / 34%);
+}
+.nq-sets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  align-items: start;
+}
+.nq-sets button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.9rem;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  color: #4a423b;
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.nq-sets button:hover {
+  color: #14110f;
+}
+.nq-sets button[aria-selected='true'] {
+  background: #dcd8d0;
+  box-shadow: inset 0 2px 4px rgb(60 44 30 / 28%);
+  color: #14110f;
+}
+.nq-sets button::before {
+  content: '';
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-inline-start: -0.25rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #b8f5c4 0 8%, #35c55c 22%, #17a043 62%, #0b7a30);
+  display: none;
+}
+.nq-sets button[aria-selected='true']::before {
+  display: block;
+}
+.nq-notes {
+  align-self: center;
+  padding: 0.25rem 1rem 0.75rem;
+}
+.nq-notes p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+html.lang-ar .nq-notes p {
+  line-height: 1.8;
+}
+@media (min-width: 64rem) {
+  .nq-card {
+    grid-template-columns: auto minmax(20rem, 1fr);
+  }
+  .nq-notes {
+    padding: 0.35rem 1.25rem 0.35rem 0;
+    min-height: 4.6rem;
+    display: grid;
+    align-items: center;
+  }
+  html[dir='rtl'] .nq-notes {
+    padding: 0.35rem 0 0.35rem 1.25rem;
+  }
+}
+.nq-clay :focus-visible,
+.nq-stone :focus-visible,
+.nq-pill:focus-visible {
+  outline-color: #14110f;
+}
+.nq-pill:focus-visible {
+  outline-color: var(--paper);
+}
+
+/* ───── The last frames ───── */
+.nq-end {
+  height: 260svh;
+  background: #000;
+}
+.nq-end canvas {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100svh;
+}
+.nq.is-still .nq-end {
+  height: 100svh;
+}
+.nq .next-link .t-h1 {
+  transition: color 0.2s ease;
+}
+.nq .next-link:hover .t-h1 {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}

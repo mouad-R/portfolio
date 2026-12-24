@@ -119,4 +119,20 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: 'nuqta-app',
+    title: 'nuqta',
+    category: 'App launch film, concept',
+    categoryKey: 'motion',
+    year: '2026',
+    role: 'Concept, 3D animation and sound',
+    specs: 'Blender, interface design, sound design',
+    description:
+      'A 30 second 3D film for nuqta, a fictional money app for the Gulf. The full stop of one nagging sentence drops off, becomes the send button, delivers the money and comes back to end the subject.',
+    featured: false,
+    thumbnail: '/projects/nuqta-app/thumb.webp',
+    videoPreview: '/projects/nuqta-app/preview.mp4',
+    mediaGap: 'md',
+    media: [],
+  },
 ];

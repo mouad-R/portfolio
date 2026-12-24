@@ -1,0 +1,328 @@
+---
+export const prerender = true;
+
+import Layout from '~/layouts/PageLayout.astro';
+import { projects } from '~/data/projects';
+import { projectsAr } from '~/data/projects-ar';
+import { panels, sets, wave } from '~/components/nuqta/content';
+import path from '~/components/nuqta/path.json';
+import '~/components/nuqta/base.css';
+import '~/components/nuqta/nuqta.css';
+
+const SLUG = 'nuqta-app';
+const BASE = `/projects/${SLUG}/`;
+const index = projects.findIndex((p) => p.slug === SLUG);
+const project = projects[index];
+const next = projects[(index + 1) % projects.length];
+const ar = projectsAr[SLUG];
+const film = { src: `${BASE}film.mp4`, poster: `${BASE}poster.jpg` };
+
+const metadata = {
+  title: `${project.title} · Mouad Rouini`,
+  description: project.description,
+  openGraph: { images: [{ url: film.poster }] },
+};
+const bars = wave.map((v, i) => `M${i * 4 + 2} ${50 - v * 0.46}V${50 + v * 0.46}`).join('');
+const facts = [
+  { key: 'work.role', en: 'Role', v: { en: project.role, ar: ar.role } },
+  { key: 'work.year', en: 'Year', v: { en: project.year, ar: project.year } },
+  {
+    ar: 'المدة',
+    en: 'Length',
+    v: { en: '30 seconds, one take', ar: '30 ثانية في لقطة واحدة' },
+  },
+  { ar: 'الأدوات', en: 'Made with', v: { en: 'Blender, Cycles, Python', ar: 'Blender وCycles وPython' } },
+];
+---
+
+<Layout metadata={metadata}>
+  <article class="nq" data-nuqta>
+    <div class="nq-dot is-docked" aria-hidden="true">
+      <img class="n" src={`${BASE}set/ball_dark.webp`} alt="" width="256" height="256" />
+      <img class="d" src={`${BASE}set/ball_day.webp`} alt="" width="256" height="256" />
+    </div>
+
+    <section class="nq-hero">
+      <picture>
+        <source media="(max-aspect-ratio: 6/5)" srcset={`${BASE}stage_tall.webp`} />
+        <img class="still" src={`${BASE}stage.webp`} alt="" fetchpriority="high" decoding="async" />
+      </picture>
+      <canvas class="nq-stage" aria-hidden="true"></canvas>
+      <div class="wrap words">
+        <div>
+          <h1 class="t-hero" data-ar={ar.title}>{project.title}</h1>
+          <p class="t-lead say" data-ar="فيلم من 30 ثانية عن حوالة واحدة، بطلته النقطة التي في آخر السطر.">
+            A 30 second film about one payment. The lead role goes to the full stop.
+          </p>
+        </div>
+        <button type="button" class="btn-line" data-knock>
+          <span data-ar="أسقط الجملة">Knock it over</span>
+          <span data-ar="أوقفها من جديد" hidden>Stand it back up</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="wrap pt-6 pb-24 md:pt-10 md:pb-36">
+      <div class="nq-film">
+        <video src={film.src} poster={film.poster} playsinline preload="none" aria-label="nuqta, the film"></video>
+        <button type="button" class="nq-pill">
+          <span class="fill"></span>
+          <span class="label" data-ar="اسحب لتشغيل الفيلم">Slide to play the film</span>
+          <span class="way" aria-hidden="true">
+            {
+              [0, 1, 2].map(() => (
+                <svg viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                  <path d="M3 3l6 5-6 5" />
+                </svg>
+              ))
+            }
+          </span>
+          <span class="goal">
+            <svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3.2 1.3v9.4l7.4-4.7z"></path></svg
+            >
+          </span>
+          <span class="thumb"><img src={`${BASE}set/ball_day.webp`} alt="" /></span>
+        </button>
+      </div>
+
+      <div class="mt-20 grid grid-cols-1 gap-12 md:mt-32 md:grid-cols-12 md:gap-6">
+        <div class="md:col-span-8">
+          <h2 class="t-h1">
+            <span data-ar="الاسم نقطة، والبطلة نقطة">The name means dot, so a dot plays it</span>{'\u2060'}<i
+              class="stop"
+              data-stop></i>
+          </h2>
+          <p
+            class="t-lead mt-8"
+            data-ar="نقطة تطبيق مالي خيالي ابتكرته لهذا الفيلم. و«ردّ فلوس عمر» من الجمل التي تبقى في الرأس أسبوعًا كاملًا. هنا تملّ نقطتها من الانتظار، فتقفز من آخر السطر، وتصير زر الإرسال في هاتف ليلى، وتوصل المبلغ إلى عمر، ثم تعود وتنهي الموضوع."
+          >
+            nuqta is a fictional money app, invented for this film. “Pay Omar back.” is the kind of sentence that sits
+            in your head for a week. Here its full stop gets tired of waiting. It drops off the end, becomes the send
+            button on Layla’s phone, carries the money to Omar, then comes back and closes the subject.
+          </p>
+        </div>
+        <dl class="grid grid-cols-2 content-start gap-x-6 gap-y-6 md:col-span-3 md:col-start-10 md:grid-cols-1">
+          {
+            facts.map((f) => (
+              <div>
+                <dt class="t-meta" data-i18n={f.key} data-ar={f.ar}>
+                  {f.en}
+                </dt>
+                <dd class="t-small mt-1 text-[var(--c-heading)]" data-ar={f.v.ar}>
+                  {f.v.en}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="nq-stone day">
+      <div class="nq-ground" aria-hidden="true"><img src={`${BASE}set/stone.webp`} alt="" loading="lazy" /></div>
+      <div class="calm">
+        <div class="wrap pt-24 pb-4 md:pt-36">
+          <h2 class="t-h1">
+            <span data-ar="عشر رسومات ونقطة واحدة">Ten drawings and one dot</span>{'\u2060'}<i class="stop" data-stop
+            ></i>
+          </h2>
+          <p class="t-lead if-live mt-6" data-ar="تابع التمرير. كل رسمة تصير لقطتها حين تصل إليها النقطة.">
+            Keep scrolling. Each drawing turns into its shot when the dot reaches it.
+          </p>
+          <p
+            class="t-lead if-still mt-6"
+            data-ar="كل رسمة وفوقها اللقطة التي صارت إليها. حرّك الشريط جانبًا لترى البقية."
+          >
+            Each drawing with the shot it became laid over it. Scroll the row sideways for the rest.
+          </p>
+        </div>
+      </div>
+      <div class="nq-strip">
+        <div class="nq-pin">
+          <ol class="nq-track">
+            {
+              panels.map((p, i) => {
+                const n = String(i + 1).padStart(2, '0');
+                return (
+                  <li class="nq-panel" style={`--lift:${p.lift}`}>
+                    <figure>
+                      <div class="art">
+                        <img src={`${BASE}board/${n}.webp`} alt="" loading="lazy" decoding="async" />
+                        <video src={`${BASE}shot/${n}.mp4`} muted loop playsinline preload="none" aria-hidden="true" />
+                      </div>
+                      <figcaption>
+                        <span data-ar={p.say.ar}>{p.say.en}</span>
+                        <time>{p.at}</time>
+                      </figcaption>
+                    </figure>
+                  </li>
+                );
+              })
+            }
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="nq-pins py-24 md:py-36">
+      <div class="field" aria-hidden="true"></div>
+      <div class="wrap relative">
+        <div class="intro">
+          <h2 class="t-h1">
+            <span data-ar="الفيلم نفسه قبل الطلاء">The same film, before the paint</span>{'\u2060'}<i
+              class="stop"
+              data-stop></i>
+          </h2>
+          <p
+            class="t-lead mt-6"
+            data-ar="كل كادر من الكوادر الـ900 مصيّر مرتين: هيكل عارٍ، ثم صورة كاملة. اسحب النقطة لترى ما تحت السطح."
+          >
+            All 900 frames were rendered twice, once as bare geometry and once finished. Drag the dot to look under the
+            surface.
+          </p>
+        </div>
+        <div class="nq-compare mt-12 md:mt-16">
+          <div class="nq-screen">
+            <canvas width="1120" height="630"></canvas>
+            <video class="hidden" muted loop playsinline preload="none"></video>
+            <span class="cut"></span>
+            <div
+              class="nq-grip"
+              role="slider"
+              tabindex="0"
+              aria-label="Wireframe against finished film"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="50"
+            >
+              <img src={`${BASE}set/ball_dark.webp`} alt="" draggable="false" />
+            </div>
+          </div>
+          <div class="mt-5 flex items-center gap-5">
+            <button type="button" class="nq-toggle" aria-pressed="true" aria-label="Play">
+              <svg class="go" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"
+                ><path d="M3 1.2v9.6l7.6-4.8z"></path></svg
+              >
+              <svg class="halt" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"
+                ><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z"></path></svg
+              >
+            </button>
+            <div class="nq-wave">
+              <svg viewBox={`0 0 ${wave.length * 4} 100`} preserveAspectRatio="none" aria-hidden="true">
+                <path d={bars} stroke="#5d625f" stroke-width="2"></path>
+              </svg>
+              <svg class="past" viewBox={`0 0 ${wave.length * 4} 100`} preserveAspectRatio="none" aria-hidden="true">
+                <path d={bars} stroke="#f4f2ed" stroke-width="2"></path>
+              </svg>
+              <input type="range" min="0" max="1000" value="0" aria-label="Position in the film" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="nq-clay day">
+      <div class="nq-ground" aria-hidden="true"><img src={`${BASE}set/clay.webp`} alt="" loading="lazy" /></div>
+      <svg class="nq-trail" aria-hidden="true"></svg>
+      <div class="calm">
+        <div class="wrap pt-24 md:pt-36">
+          <h2 class="t-h1">
+            <span data-ar="من داخل بلندر">Inside Blender</span>{'\u2060'}<i class="stop" data-stop></i>
+          </h2>
+          <p
+            class="t-lead mt-6"
+            data-ar="المشاهد الحقيقية كما هي على الشاشة. الخط الأخضر هو طريق النقطة، علامة لكل كادر."
+          >
+            The working scenes, recorded off the screen. The green line is the way the dot goes, one mark for every
+            frame.
+          </p>
+        </div>
+      </div>
+      <div class="wrap relative pt-16 pb-28 md:pt-24 md:pb-44">
+        <div class="nq-window" id="nq-window">
+          {
+            sets.map((s, i) => (
+              <video
+                class:list={[i === 0 && 'is-on']}
+                src={`${BASE}blender/${s.key}.mp4`}
+                data-poster={`${BASE}blender/${s.key}.webp`}
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-hidden="true"
+              />
+            ))
+          }
+        </div>
+        <div class="nq-card">
+          <div class="nq-sets" role="tablist" aria-label="Scenes">
+            {
+              sets.map((s, i) => (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-controls="nq-window"
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  data-ar={s.name.ar}
+                >
+                  {s.name.en}
+                </button>
+              ))
+            }
+          </div>
+          <div class="nq-notes">
+            {
+              sets.map((s, i) => (
+                <p class="t-body" data-ar={s.note.ar} hidden={i > 0}>
+                  {s.note.en}
+                </p>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="nq-end"
+      data-frames={path.length}
+      data-path={JSON.stringify(path)}
+      aria-label="The last shot of the film"
+    >
+      <canvas></canvas>
+    </section>
+
+    <section class="wrap pt-10 pb-24 md:pb-32">
+      <p
+        class="t-small muted max-w-[30rem]"
+        data-ar="مشروع مفاهيمي. فيلم أنجزته بمبادرة مني لعلامة تجارية خيالية، لأُظهر كيف أتعامل مع طلب من هذا النوع."
+      >
+        Concept project. A self-initiated film for a fictional brand, made to show how I would approach a brief like
+        this.
+      </p>
+      <nav class="mt-20 md:mt-28" aria-label="Next project">
+        <a href={`/work/${next.slug}`} class="next-link rule block pt-8">
+          <span class="t-meta" data-i18n="work.nextProject">Next project</span>
+          <span class="t-h1 mt-3 block" data-ar={projectsAr[next.slug]?.title}>{next.title}</span>
+        </a>
+      </nav>
+    </section>
+  </article>
+</Layout>
+
+<script>
+  import { start } from '~/scripts/nuqta/page';
+
+  let stop: (() => void) | null = null;
+  const boot = () => {
+    stop?.();
+    const root = document.querySelector<HTMLElement>('[data-nuqta]');
+    stop = root ? start(root) : null;
+  };
+  document.addEventListener('astro:page-load', boot);
+  document.addEventListener('astro:before-swap', () => {
+    stop?.();
+    stop = null;
+  });
+</script>
