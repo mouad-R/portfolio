@@ -1,10 +1,13 @@
 ---
 export const prerender = true;
 
+import '~/assets/styles/paper.css';
 import Layout from '~/layouts/PageLayout.astro';
-import WorkCard from '~/components/WorkCard.astro';
-import { projects } from '~/data/projects';
-import { socialLinks, contactEmail } from '~/data/site';
+import Outline from '~/components/home/Outline.astro';
+import PaperHeader from '~/components/home/PaperHeader.astro';
+import PaperFooter from '~/components/home/PaperFooter.astro';
+import { kinds, featured } from '~/data/home';
+import { socialLinks } from '~/data/site';
 import { translations } from '~/utils/translations';
 
 const t = translations.en;
@@ -15,30 +18,20 @@ const metadata = {
     'Motion designer and filmmaker based in Algiers with 11 years of experience in launch films, motion graphics, color grading, 3D and brand design.',
 };
 
-// Hero reel: a silent loop behind the name, and the full reel with sound in the player.
-const reel = {
-  loop: '/reel/reel-loop.mp4',
-  loopSmall: '/reel/reel-loop-720.mp4',
-  poster: '/reel/reel-poster.jpg',
-  full: '/reel/showreel.mp4',
-  duration: '0:21',
-};
-
-const featured = projects.filter((p) => p.featured !== false).slice(0, 7);
-// First card runs full width; so does the last one when the rest would leave it alone on its row.
-const isWide = (i: number) => i === 0 || (i === featured.length - 1 && (featured.length - 1) % 2 === 1);
-
-const services = [
-  { n: '01', tools: 'After Effects, Cinema 4D' },
-  { n: '02', tools: 'DaVinci Resolve, Premiere Pro' },
-  { n: '03', tools: 'Cinema 4D, Octane, Blender' },
-  { n: '04', tools: 'Illustrator, Photoshop, InDesign' },
-];
+const first = kinds[0].works[0];
+const steps = ['step1', 'step2', 'step3', 'step4', 'step5'] as const;
+const shots = [1, 2, 3, 4, 5, 6];
+// Row i, shot n: is it in colour, and is the drawing under it (then the colour is sprayed over the drawing)?
+const shot = (i: number, n: number) => ({
+  color: i === 1 ? n === 3 : i === 2 ? n < 4 : true,
+  before: i === 1 || (i === 2 && n !== 3) || (i === 3 && n > 3),
+});
 ---
 
-<Layout metadata={metadata}>
+<Layout metadata={metadata} theme="paper">
   <Fragment slot="head">
-    <link rel="preload" as="image" href={reel.poster} />
+    <link rel="preload" as="image" href="/home/scene.webp" media="(min-width: 1200px)" />
+    <link rel="preload" as="image" href="/home/mscene.webp" media="(max-width: 1199.98px)" />
     <script
       is:inline
       type="application/ld+json"
@@ -60,182 +53,222 @@ const services = [
     />
   </Fragment>
 
-  <!-- Hero: the reel plays behind the name -->
-  <section class="hero relative isolate flex min-h-[100svh] items-end overflow-hidden">
-    <video
-      id="hero-loop"
-      class="absolute inset-0 -z-20 h-full w-full object-cover"
-      poster={reel.poster}
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="auto"
-      aria-hidden="true"
-    >
-      <source src={reel.loopSmall} type="video/mp4" media="(max-width: 767px)" />
-      <source src={reel.loop} type="video/mp4" />
-    </video>
-    <div class="hero-shade absolute inset-0 -z-10" aria-hidden="true"></div>
+  <PaperHeader slot="header" />
 
-    <div class="wrap pb-12 pt-32 md:pb-16">
-      <p class="t-small mb-6 flex items-center gap-2.5 text-[var(--c-heading)]">
-        <span class="rec-dot" aria-hidden="true"></span>
-        <span data-i18n="hero.badge">{t['hero.badge']}</span>
-      </p>
-      <h1 class="t-hero" data-i18n="hero.name">Mouad Rouini</h1>
-      <div class="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-        <p class="t-lead text-[var(--c-heading)] md:max-w-[34rem]" data-i18n="hero.lead">{t['hero.lead']}</p>
-        <div class="flex flex-wrap items-center gap-3">
-          <button type="button" id="open-showreel-modal" class="btn-solid">
-            <svg class="h-3.5 w-3.5 rtl:-scale-x-100" viewBox="0 0 14 14" aria-hidden="true"
-              ><path d="M2 1.2v11.6L12.4 7z" fill="currentColor"></path></svg
-            >
-            <span data-i18n="hero.playReel">{t['hero.playReel']}</span>
-            <span class="opacity-55 tabular-nums">{reel.duration}</span>
-          </button>
-          <a href="/contact" class="btn-line" data-i18n="hero.initiateCollab">{t['hero.initiateCollab']}</a>
+  <div class="pp">
+    <!-- The reel: a pencil ball drops in from the edge of the paper and turns into film inside the frame -->
+    <section class="pp-hero">
+      <div class="pp-hero-text pp-wrap">
+        <h1><Outline id="h1" /></h1>
+        <p data-i18n="home.lead">{t['home.lead']}</p>
+        <a href="/contact" class="pp-btn" data-i18n="home.write">{t['home.write']}</a>
+      </div>
+
+      <div class="pp-world is-wide" data-world="wide" aria-hidden="true">
+        <img class="w-ground" src="/home/ground.webp" alt="" loading="lazy" />
+        <img class="w-arcs" src="/home/arcs.webp" alt="" loading="lazy" />
+        <i class="w-pencil"></i>
+        <div class="w-frame">
+          <img src="/home/scene.webp" alt="" loading="lazy" />
+          <img class="w-trail" src="/home/trail.webp" alt="" loading="lazy" />
+          <img class="w-ball" src="/home/ball.webp" alt="" loading="lazy" />
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Selected work -->
-  <section id="selected" class="wrap pt-24 md:pt-32">
-    <div class="mb-10 flex items-end justify-between gap-6 md:mb-14">
-      <h2 class="t-h1" data-i18n="selected.title">{t['selected.title']}</h2>
-      <a href="/work" class="link-u t-small mb-2 shrink-0" data-i18n="selected.viewAll">{t['selected.viewAll']}</a>
-    </div>
-    <div class="grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-2 md:gap-y-20">
-      {
-        featured.map((p, i) => (
-          <div class={isWide(i) ? 'md:col-span-2' : ''}>
-            <WorkCard project={p} wide={isWide(i)} eager={i < 3} />
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- What I do -->
-  <section id="services" class="wrap pt-28 md:pt-40">
-    <div class="mb-10 flex items-end justify-between gap-6 md:mb-14">
-      <h2 class="t-h1" data-i18n="services.title">{t['services.title']}</h2>
-      <a href="/about" class="link-u t-small mb-2 hidden shrink-0 sm:inline" data-i18n="services.viewAbout"
-        >{t['services.viewAbout']}</a
-      >
-    </div>
-    <ul>
-      {
-        services.map((s) => (
-          <li class="rule grid grid-cols-1 gap-3 py-8 md:grid-cols-12 md:gap-6 md:py-10">
-            <h3 class="t-h2 md:col-span-6" data-i18n={`services.${s.n}.title`}>
-              {t[`services.${s.n}.title`]}
-            </h3>
-            <p class="t-body md:col-span-4" data-i18n={`services.${s.n}.desc`}>
-              {t[`services.${s.n}.desc`]}
-            </p>
-            <p class="t-meta md:col-span-2 md:text-end" dir="ltr">
-              {s.tools}
-            </p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <!-- Contact -->
-  <section class="wrap pb-28 pt-28 md:pb-40 md:pt-40">
-    <div class="rule pt-14 md:pt-20">
-      <h2 class="t-h1 max-w-[16ch]" data-i18n="cta.title">{t['cta.title']}</h2>
-      <p class="t-lead mt-6 muted" data-i18n="cta.subtitle">{t['cta.subtitle']}</p>
-      <div class="mt-10 flex flex-col items-start gap-6 md:flex-row md:items-center md:gap-10">
-        <a href="/contact" class="btn-solid" data-i18n="cta.button">{t['cta.button']}</a>
-        <a href={`mailto:${contactEmail}`} class="link-u t-h3" dir="ltr">{contactEmail}</a>
+      <div class="pp-world is-tall" data-world="tall" aria-hidden="true">
+        <img class="w-arcs" src="/home/marc.webp" alt="" loading="lazy" />
+        <i class="w-pencil"></i>
+        <div class="w-frame">
+          <img src="/home/mscene.webp" alt="" loading="lazy" />
+          <img class="w-trail" src="/home/mtrail.webp" alt="" loading="lazy" />
+          <img class="w-ball" src="/home/ball.webp" alt="" loading="lazy" />
+        </div>
       </div>
-    </div>
-  </section>
+      <button type="button" class="pp-reel" id="reel-open">
+        <span class="pp-play">
+          <i aria-hidden="true"></i>
+          <span data-i18n="home.reel">{t['home.reel']}</span>
+        </span>
+      </button>
+      <script is:inline>
+        // Before the first paint: hide what the ball is about to draw.
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+          document.querySelectorAll('[data-world]').forEach((w) => w.classList.add('is-waiting'));
+      </script>
+    </section>
 
-  <!-- Reel player -->
-  <div
-    id="showreel-modal"
-    class="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 p-3 opacity-0 pointer-events-none transition-opacity duration-300 sm:p-8"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Showreel"
-  >
-    <button
-      id="close-showreel-modal"
-      type="button"
-      class="absolute end-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:bg-white hover:text-black sm:end-7 sm:top-7"
-      aria-label="Close"
-    >
-      <svg
-        class="h-5 w-5"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.6"
-        stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg
-      >
-    </button>
-    <video
-      id="showreel-video"
-      class="aspect-video w-full max-w-6xl bg-black"
-      data-src={reel.full}
-      controls
-      playsinline
-      preload="none"></video>
+    <!-- What do you want to make? -->
+    <section class="pp-wrap pp-want">
+      <h2><Outline id="want" /></h2>
+      <div class="pp-want-grid">
+        <ul class="pp-kinds">
+          {
+            kinds.map((k, i) => (
+              <li>
+                <button type="button" data-kind={k.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+                  <Outline id={k.id} />
+                  <svg viewBox="0 0 236 12" preserveAspectRatio="none" aria-hidden="true">
+                    <path pathLength="1" d="M233 5C180 2 120 8 60 5S10 4 4 7" />
+                    <path pathLength="1" d="M226 9C170 6 110 11 40 8" />
+                  </svg>
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+        <div>
+          <a class="pp-stage" id="stage" href={first.href} data-clips={JSON.stringify(first.clips)}>
+            <span class="pp-pic"><img src={first.still} alt="" /></span>
+            <span class="pp-cap">
+              <strong data-ar={first.ar?.title}>{first.title}</strong>
+              <span data-ar={first.ar?.category}>{first.category}</span>
+            </span>
+          </a>
+          <div class="pp-thumbs">
+            {
+              kinds.map((k, i) => (
+                <div data-group={k.id} hidden={i > 0} data-count={k.works.length}>
+                  {k.works.map((w, j) => (
+                    <button type="button" data-work={JSON.stringify(w)} aria-pressed={i + j === 0 ? 'true' : 'false'}>
+                      <img src={w.small} alt="" loading="lazy" />
+                      <span class="sr-only" data-ar={w.ar?.title}>
+                        {w.title}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured work -->
+    <section class="pp-wrap">
+      <h2><Outline id="featured" /></h2>
+      <div class="pp-featured">
+        {
+          featured.map((w, i) => (
+            <a href={w.href} data-clips={JSON.stringify(w.clips)}>
+              <span class="pp-pic">
+                <img src={i ? w.still : w.wide} alt="" loading="lazy" />
+              </span>
+              <span class="pp-cap">
+                <strong data-ar={w.ar?.title}>{w.title}</strong>
+                <span data-ar={w.ar?.category}>{w.category}</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+      <a href="/work" class="pp-all" data-i18n="home.all">{t['home.all']}</a>
+    </section>
+
+    <!-- How we work together: the same six shots, from written lines to the delivered film -->
+    <section class="pp-wrap">
+      <h2><Outline id="how" /></h2>
+      <ol class="pp-steps">
+        {
+          steps.map((s, i) => (
+            <li data-step={i + 1}>
+              <div class="pp-step-text">
+                <h3>
+                  <Outline id={s} />
+                </h3>
+                <p data-i18n={`home.${s}.d`}>{t[`home.${s}.d`]}</p>
+              </div>
+              {i === 0 ? (
+                <div class="pp-six is-script">
+                  {shots.map((n) => (
+                    <p style={`--n:${n - 1}`} data-i18n={`home.s${n}`}>
+                      {t[`home.s${n}`]}
+                    </p>
+                  ))}
+                </div>
+              ) : (
+                <div class:list={['pp-six', { 'is-film': i > 2 }]} aria-hidden="true">
+                  {shots.map((n) => {
+                    const { color, before } = shot(i, n);
+                    return (
+                      <div class="pp-shot" style={`--n:${n - 1}`}>
+                        {before && <img class="is-draw" src={`/home/draw${n}.webp`} alt="" loading="lazy" />}
+                        {color && (
+                          <img
+                            class="is-color"
+                            data-fill={before ? '' : undefined}
+                            src={`/home/film${n}.webp`}
+                            alt=""
+                            loading="lazy"
+                          />
+                        )}
+                        {i === 4 && n === 4 && (
+                          <span class="pp-new">
+                            <img class="is-color" src="/home/film4b.webp" alt="" loading="lazy" />
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+              {i === 4 && (
+                <div class="pp-talk">
+                  <div class="pp-slot">
+                    <div class="pp-message">
+                      <svg class="pp-face" viewBox="0 0 40 40" aria-hidden="true">
+                        <circle cx="20" cy="15.5" r="6.2" />
+                        <path d="M7.5 34c1.4-7.4 6.4-10.6 12.5-10.6S31.1 26.6 32.5 34" />
+                      </svg>
+                      <p>
+                        <span class="pp-from">
+                          <b data-i18n="home.client">{t['home.client']}</b>
+                          <small data-i18n="home.now">{t['home.now']}</small>
+                        </span>
+                        <span data-i18n="home.note">{t['home.note']}</span>
+                      </p>
+                      <img src="/home/film4.webp" alt="" loading="lazy" />
+                    </div>
+                  </div>
+                  <div class="pp-slot is-reply">
+                    <p class="pp-reply" data-i18n="home.reply">
+                      {t['home.reply']}
+                    </p>
+                  </div>
+                </div>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- Who I am -->
+    <section class="pp-who">
+      <img class="pp-night" src="/home/night.webp" alt="" loading="lazy" />
+      <div class="pp-wrap">
+        <img class="pp-photo" src="/home/mouad.webp" width="750" height="900" alt="Mouad Rouini" loading="lazy" />
+        <div>
+          <h2><Outline id="who" /></h2>
+          <p data-i18n="home.bio">{t['home.bio']}</p>
+        </div>
+        <a href="/contact" class="pp-btn is-light" data-i18n="home.write">{t['home.write']}</a>
+      </div>
+    </section>
+
+    <dialog class="pp-player" id="reel-player" aria-label="Reel">
+      <video data-src="/reel/showreel.mp4" controls playsinline preload="none"></video>
+      <form method="dialog">
+        <button aria-label="Close" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </form>
+    </dialog>
   </div>
+
+  <PaperFooter slot="footer" />
 </Layout>
 
-<style>
-  #hero-loop {
-    filter: brightness(0.64) saturate(0.92);
-  }
-  .hero-shade {
-    background: linear-gradient(
-      to top,
-      rgb(26 27 29 / 97%) 0%,
-      rgb(26 27 29 / 78%) 30%,
-      rgb(26 27 29 / 30%) 62%,
-      rgb(26 27 29 / 50%) 100%
-    );
-  }
-</style>
-
 <script>
-  function initShowreelModal() {
-    const openBtn = document.getElementById('open-showreel-modal');
-    const modal = document.getElementById('showreel-modal');
-    const closeBtn = document.getElementById('close-showreel-modal');
-    const video = document.getElementById('showreel-video') as HTMLVideoElement | null;
-    const loop = document.getElementById('hero-loop') as HTMLVideoElement | null;
-    if (!openBtn || !modal || !closeBtn || !video) return;
-
-    if (loop && window.matchMedia('(prefers-reduced-motion: reduce)').matches) loop.pause();
-
-    const open = () => {
-      if (!video.src) video.src = video.dataset.src || '';
-      modal.classList.remove('opacity-0', 'pointer-events-none');
-      document.body.style.overflow = 'hidden';
-      video.currentTime = 0;
-      video.play().catch(() => {});
-      closeBtn.focus();
-    };
-    const close = () => {
-      video.pause();
-      modal.classList.add('opacity-0', 'pointer-events-none');
-      document.body.style.overflow = '';
-      openBtn.focus();
-    };
-    openBtn.onclick = open;
-    closeBtn.onclick = close;
-    modal.onclick = (e) => e.target === modal && close();
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('pointer-events-none')) close();
-    });
-  }
-  initShowreelModal();
-  document.addEventListener('astro:page-load', initShowreelModal);
+  import { initHome } from '~/scripts/home';
+  document.addEventListener('astro:page-load', initHome);
 </script>

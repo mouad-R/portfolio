@@ -1,0 +1,35 @@
+---
+// Header of the light pages: part of the page, not fixed over it.
+import { Image } from 'astro:assets';
+import logo from '~/assets/icons/logo.svg';
+import Outline from './Outline.astro';
+import { translations } from '~/utils/translations';
+
+const t = translations.en;
+const links = [
+  { href: '/work', key: 'nav.work' },
+  { href: '/about', key: 'nav.about' },
+  { href: '/contact', key: 'home.contact' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="pp-header pp-wrap">
+  <a href="/" class="pp-brand">
+    <Image src={logo} alt="" height={34} width={28} loading="eager" />
+    <Outline id="brand" />
+  </a>
+  <nav class="pp-nav" aria-label="Main">
+    {
+      links.map((l) => (
+        <a href={l.href} data-i18n={l.key} aria-current={path === l.href ? 'page' : undefined}>
+          {t[l.key]}
+        </a>
+      ))
+    }
+    <button type="button" class="lang-toggle-btn">
+      <span class="lang-label-ar" lang="ar">العربية</span>
+      <span class="lang-label-en hidden" lang="en">English</span>
+    </button>
+  </nav>
+</header>

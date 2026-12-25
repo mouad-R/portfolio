@@ -3,6 +3,11 @@ import { translations } from '~/utils/translations';
 ---
 
 <!-- Early execution to prevent RTL/LTR layout flash -->
+<style is:inline>
+  .lang-wait :is([data-i18n], [data-ar]) {
+    visibility: hidden;
+  }
+</style>
 <script is:inline>
   (function () {
     const lang = localStorage.getItem('portfolio_lang') || 'en';
@@ -10,6 +15,8 @@ import { translations } from '~/utils/translations';
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     if (lang === 'ar') {
       document.documentElement.classList.add('lang-ar');
+      // The HTML is written in English: hold those words back until they are Arabic, so English never flashes by.
+      if (document.readyState === 'loading') document.documentElement.classList.add('lang-wait');
     } else {
       document.documentElement.classList.remove('lang-ar');
     }
@@ -76,6 +83,15 @@ import { translations } from '~/utils/translations';
 
   // Initialize on load and after Astro View Transitions
   initLanguage();
+  // As soon as the whole page is read, before any other script or picture has arrived
+  document.addEventListener(
+    'readystatechange',
+    () => {
+      initLanguage();
+      document.documentElement.classList.remove('lang-wait');
+    },
+    { once: true }
+  );
   document.addEventListener('astro:page-load', initLanguage);
   document.addEventListener('astro:after-swap', () => {
     const lang = localStorage.getItem('portfolio_lang') || 'en';

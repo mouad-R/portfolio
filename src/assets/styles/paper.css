@@ -1,0 +1,1001 @@
+/* The light look: white paper, and the films are the only colour on it.
+   Everything is scoped to html[data-theme='paper'] or to .pp-*, so the project pages keep their own style. */
+
+html[data-theme='paper'] {
+  --c-bg: #f5f6f5;
+  --c-text: #16181e;
+  --c-heading: #16181e;
+  --c-muted: #5b606b;
+  --c-line: #d5d9dc;
+  --pp-blue: #2368b0;
+  --pp-round: 9px;
+  --pp-ease: cubic-bezier(0.62, 0.02, 0.16, 1);
+  --u: min(1px, 100vw / 1440);
+  color-scheme: light;
+  font-size: 16px;
+}
+html[data-theme='paper'] body {
+  background-image: radial-gradient(90vw 760px at 82% 0, rgb(255 255 255 / 75%), transparent), url('/home/paper.webp');
+  background-size: auto, 220px;
+  font:
+    400 16px/1.7 'Archivo',
+    'IBM Plex Sans Arabic',
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+}
+html[data-theme='paper'].lang-ar body {
+  font-family: 'IBM Plex Sans Arabic', 'Archivo', ui-sans-serif, sans-serif;
+}
+html[data-theme='paper'] .film-grain {
+  display: none;
+}
+html[data-theme='paper'] ::selection {
+  background: #cfe0f2;
+  color: #16181e;
+}
+html[data-theme='paper'] :focus-visible {
+  outline: 2px solid var(--pp-blue);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.pp-wrap {
+  width: min(1296px, 100% - 2 * clamp(20px, 5vw, 72px));
+  margin-inline: auto;
+}
+html[data-theme='paper'],
+.pp {
+  overflow-x: clip;
+}
+.pp {
+  color: var(--c-text);
+}
+.pp h2 {
+  font-size: 30px;
+  margin-bottom: 26px;
+}
+
+/* Outlined headings */
+.ol,
+.ol > span,
+.ol svg {
+  display: block;
+}
+.ol svg {
+  height: auto;
+  max-width: 100%;
+  overflow: visible;
+  fill: currentColor;
+}
+.ol-en svg + svg {
+  margin-top: -0.14em;
+}
+.lang-ar .ol-en,
+html:not(.lang-ar) .ol-ar {
+  display: none;
+}
+
+/* ---------- header, buttons, footer */
+.pp-header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 92px;
+}
+.pp-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 19px;
+}
+.pp-brand img {
+  width: auto;
+  height: 34px;
+}
+.pp-nav {
+  display: flex;
+  gap: 32px;
+}
+.pp-nav > * {
+  padding-block: 9px;
+  cursor: pointer;
+}
+.pp-nav a:hover,
+.pp-nav button:hover,
+.pp-footer a:hover {
+  color: var(--pp-blue);
+}
+.pp-btn {
+  display: inline-block;
+  padding-inline: 24px;
+  border-radius: 3px;
+  background: var(--c-text);
+  color: #fff;
+  line-height: 44px;
+  transition: background-color 0.2s ease;
+}
+.pp-btn:hover {
+  background: var(--pp-blue);
+}
+.pp-btn.is-light {
+  background: #fff;
+  color: #16181e;
+}
+.pp-btn.is-light:hover {
+  background: #d9e4f5;
+}
+.pp-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 40px;
+  padding-block: 30px;
+  color: var(--c-muted);
+}
+.pp-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+.pp-footer a {
+  display: inline-block;
+  padding-block: 6px;
+}
+
+/* ---------- first screen. The art is drawn right to left; in English the whole sheet is mirrored. */
+.pp-hero {
+  position: relative;
+}
+.pp-hero h1 {
+  font-size: calc(38 * var(--u));
+}
+.pp-hero-text {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+.pp-hero-text > a {
+  pointer-events: auto;
+}
+.pp-hero-text p {
+  margin: 12px 0 22px;
+  color: var(--c-muted);
+}
+.pp-world {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+html:not(.lang-ar) .pp-world {
+  transform: scaleX(-1);
+}
+.pp-world > *,
+.w-frame > * {
+  position: absolute;
+  max-width: none;
+}
+.w-frame {
+  overflow: hidden;
+  border-radius: var(--pp-round);
+  background: #4b1833;
+}
+.w-frame > img,
+.w-frame > canvas {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.w-pencil {
+  background: url('/home/pencilball.webp') calc(var(--f, 0) * 50%) 0 / 300% 100% no-repeat;
+}
+.w-pencil,
+.w-frame > .w-ball {
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+/* the live film draws its own ball */
+.is-live .w-trail,
+.is-live .w-ball {
+  display: none;
+}
+.is-waiting .w-arcs,
+.is-waiting .w-pencil,
+.is-waiting .w-trail,
+.is-waiting .w-ball {
+  visibility: hidden;
+}
+
+.is-wide {
+  --x: 430;
+  --y: 447;
+  --s: 1;
+  top: calc(-92px);
+  left: calc(50% - 720 * var(--u));
+  width: calc(1440 * var(--u));
+  height: calc(640 * var(--u));
+}
+.is-wide .w-ground {
+  top: calc(380 * var(--u));
+  left: calc(-540 * var(--u));
+  width: calc(2520 * var(--u));
+  height: calc(140 * var(--u));
+}
+.is-wide .w-arcs {
+  top: calc(340 * var(--u));
+  left: calc(832 * var(--u));
+  width: calc(648 * var(--u));
+  height: calc(200 * var(--u));
+  clip-path: inset(0 0 0 calc((var(--x) - 832) * var(--u)));
+}
+.is-wide .w-frame {
+  top: calc(106 * var(--u));
+  left: calc(72 * var(--u));
+  width: calc(760 * var(--u));
+  height: calc(428 * var(--u));
+}
+.is-wide .w-trail {
+  clip-path: inset(0 0 0 calc((var(--x) - 72) * var(--u)));
+}
+.is-wide .w-pencil {
+  width: calc(70 * var(--u));
+  height: calc(70 * var(--u));
+  transform: translate(calc((var(--x) - 35) * var(--u)), calc((var(--y) - 35) * var(--u)))
+    scale(var(--sx, 1), var(--sy, 1));
+}
+.is-wide .w-frame > .w-ball {
+  width: calc(76 * var(--u));
+  height: calc(76 * var(--u));
+  transform: translate(calc((var(--x) - 110) * var(--u)), calc((var(--y) - 144) * var(--u))) scale(var(--s));
+}
+.is-tall {
+  display: none;
+}
+
+.pp-reel {
+  position: absolute;
+  z-index: 2;
+  top: calc(106 * var(--u) - 92px);
+  inset-inline-end: calc(50% - 648 * var(--u));
+  width: calc(760 * var(--u));
+  height: calc(428 * var(--u));
+  cursor: pointer;
+}
+.pp-play {
+  position: absolute;
+  bottom: 20px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+}
+html:not(.lang-ar) .pp-play {
+  right: auto;
+  left: 22px;
+}
+.pp-play i {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.45s var(--pp-ease);
+}
+.pp-play i::after {
+  content: '';
+  margin-left: 3px;
+  border-block: 7px solid transparent;
+  border-left: 11px solid #16181e;
+}
+.pp-reel:hover .pp-play i {
+  transform: scale(1.14);
+}
+
+@media (min-width: 1200px) {
+  .pp-hero {
+    height: calc(534 * var(--u) - 92px);
+  }
+  .pp-hero-text {
+    padding-top: calc(126 * var(--u) - 92px);
+  }
+  .pp-hero-text > * {
+    max-width: calc(478 * var(--u));
+  }
+  .pp-hero-text p {
+    font-size: max(14px, 16 * var(--u));
+  }
+  html:not(.lang-ar) .pp-hero-text {
+    padding-top: calc(104 * var(--u) - 92px);
+  }
+  html:not(.lang-ar) .pp-hero h1 {
+    font-size: calc(35 * var(--u));
+  }
+  html:not(.lang-ar) .pp-hero-text p {
+    margin: 8px 0 18px;
+  }
+}
+
+/* ---------- pictures of works */
+.pp > section:not(.pp-hero):not(.pp-who) {
+  padding-top: 88px;
+}
+.pp-pic {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--pp-round);
+  background: #e3e6e7;
+}
+.pp-pic > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pp-pic video {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.pp-pic video.is-on {
+  opacity: 1;
+}
+.pp-cap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 24px;
+  margin-top: 10px;
+}
+.pp-cap strong {
+  font-weight: 600;
+}
+.pp-cap > span {
+  color: var(--c-muted);
+}
+
+/* ---------- what do you want to make */
+.pp-want-grid {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 56px;
+}
+.pp-kinds {
+  margin-top: -8px;
+}
+.pp-kinds button {
+  position: relative;
+  display: block;
+  padding-block: 9px;
+  color: var(--c-muted);
+  font-size: 22px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.pp-kinds button:hover,
+.pp-kinds [aria-pressed='true'] {
+  color: var(--c-text);
+}
+.pp-kinds button > svg {
+  position: absolute;
+  inset-inline: -4px -14px;
+  bottom: 3px;
+  width: calc(100% + 18px);
+  height: 11px;
+  overflow: visible;
+}
+html:not(.lang-ar) .pp-kinds button > svg {
+  transform: scaleX(-1);
+}
+.pp-kinds button > svg path {
+  fill: none;
+  stroke: var(--pp-blue);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1.02;
+  stroke-dashoffset: 1.02;
+}
+.pp-kinds button > svg path + path {
+  stroke-width: 1.3;
+  opacity: 0.6;
+}
+.pp-kinds [aria-pressed='true'] > svg path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.55s var(--pp-ease);
+}
+.pp-kinds [aria-pressed='true'] > svg path + path {
+  transition-delay: 0.18s;
+}
+.pp-stage {
+  display: block;
+}
+.pp-stage .pp-pic {
+  aspect-ratio: 910 / 440;
+}
+.pp-thumbs {
+  min-height: 99px;
+  margin-top: 18px;
+}
+.pp-thumbs > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.pp-thumbs > [hidden],
+.pp-thumbs > [data-count='1'] {
+  display: none;
+}
+.pp-thumbs button {
+  width: 176px;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.pp-thumbs img {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.pp-thumbs button[aria-pressed='true'] {
+  outline: 2px solid var(--pp-blue);
+  outline-offset: 3px;
+}
+
+/* ---------- featured */
+.pp-featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px 24px;
+}
+.pp-featured > a:first-child {
+  grid-column: span 2;
+}
+.pp-featured .pp-pic {
+  aspect-ratio: 636 / 356;
+}
+.pp-featured > a:first-child .pp-pic {
+  aspect-ratio: 1296 / 480;
+}
+.pp-featured > a:first-child .pp-pic > * {
+  object-position: 50% 75%;
+}
+.pp-all {
+  display: inline-block;
+  margin-top: 26px;
+  padding-top: 8px;
+  border-bottom: 1.5px solid currentColor;
+  line-height: 1.6;
+}
+.pp-all:hover {
+  color: var(--pp-blue);
+}
+
+/* ---------- how we work together */
+.pp-steps > li {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 0 26px;
+  align-items: center;
+  margin-bottom: 30px;
+}
+.pp-steps h3 {
+  font-size: 21px;
+}
+.pp-step-text p {
+  color: var(--c-muted);
+  line-height: 1.6;
+}
+.pp-six {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+.is-script {
+  align-items: center;
+  min-height: 84px;
+}
+.is-script p {
+  padding-inline-end: 12px;
+  line-height: 1.6;
+}
+.pp-shot {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+.pp-shot > img,
+.pp-shot > canvas,
+.pp-new,
+.pp-new > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+}
+.is-film {
+  gap: 0;
+}
+.is-film .pp-shot > * {
+  border-radius: 0;
+}
+.is-film .pp-shot:first-child > * {
+  border-start-start-radius: var(--pp-round);
+  border-end-start-radius: var(--pp-round);
+}
+.is-film .pp-shot:last-child > * {
+  border-start-end-radius: var(--pp-round);
+  border-end-end-radius: var(--pp-round);
+}
+.is-film .pp-shot {
+  transition: transform 0.9s var(--pp-ease);
+}
+[data-step='5'] {
+  row-gap: 26px;
+  margin-top: 62px;
+}
+[data-step='5'] .pp-shot:nth-child(4) {
+  z-index: 1;
+}
+.is-film .pp-shot > .pp-new {
+  overflow: hidden;
+  border-radius: var(--pp-round);
+  box-shadow: 0 0 0 4px var(--c-bg);
+  transform: scale(1.39);
+}
+/* the client's message drops out from under the film, then the shot changes, then my answer */
+.pp-talk {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  align-items: start;
+  margin-top: 4px;
+}
+.pp-slot {
+  clip-path: inset(0 -40px -40px);
+}
+.pp-message,
+.pp-reply {
+  width: fit-content;
+}
+.pp-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-inline-start: auto;
+  margin-inline-end: 26px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(22 24 30 / 7%),
+    0 10px 26px -10px rgb(22 24 30 / 26%);
+  line-height: 1.5;
+}
+.pp-face {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #dfe6ee;
+  fill: none;
+  stroke: #46576f;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.pp-message p > span {
+  display: block;
+}
+.pp-message .pp-from {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+}
+.pp-from b {
+  font-weight: 600;
+}
+.pp-from small {
+  color: var(--c-muted);
+  font-size: 13px;
+}
+.pp-message > img {
+  flex: none;
+  width: 74px;
+  aspect-ratio: 16 / 10;
+  margin-inline-start: 8px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.pp-slot.is-reply {
+  padding-top: 26px;
+}
+.pp-reply {
+  margin-inline-start: 9%;
+  padding: 7px 16px;
+  border-radius: 14px;
+  background: var(--c-text);
+  color: #fff;
+}
+
+/* waiting states: only set by the script, so without it the finished page shows */
+.pp-steps .is-pre .is-script p,
+.pp-steps .is-pre .is-draw,
+.pp-steps .is-pre .is-color:not([data-fill]) {
+  clip-path: inset(-10% -4% -10% 104%);
+}
+html:not(.lang-ar) .pp-steps .is-pre .is-script p,
+html:not(.lang-ar) .pp-steps .is-pre .is-draw,
+html:not(.lang-ar) .pp-steps .is-pre .is-color:not([data-fill]) {
+  clip-path: inset(-10% 104% -10% -4%);
+}
+.pp-steps .is-script p,
+.pp-steps .is-draw,
+.pp-steps .is-color:not([data-fill]) {
+  clip-path: inset(-10% -4%);
+}
+.is-running .is-script p,
+.is-running .is-draw,
+.is-running .is-color:not([data-fill]) {
+  transition: clip-path 0.7s var(--pp-ease) calc(var(--n) * 0.13s);
+}
+.is-running .pp-message,
+.is-running .pp-reply {
+  transition: transform 0.85s cubic-bezier(0.16, 0.84, 0.3, 1);
+}
+.is-running .pp-reply {
+  transition-delay: 0.5s;
+}
+.is-running .pp-new {
+  transition: transform 0.9s var(--pp-ease);
+}
+.no-message .pp-message,
+.no-answer .pp-reply {
+  transform: translateY(calc(-100% - 44px));
+}
+.no-answer .pp-shot > .pp-new {
+  transform: none;
+}
+.is-pre [data-fill],
+.is-pre .pp-new,
+.is-dry [data-fill],
+.is-dry .pp-new {
+  visibility: hidden;
+}
+/* step 4: six separate shots close up into one film */
+[data-step='4'].is-apart .pp-shot {
+  transform: scale(0.93);
+}
+
+/* ---------- who I am */
+.pp-who {
+  position: relative;
+  margin-top: 96px;
+  overflow: hidden;
+  background: #14213f;
+  color: #fff;
+}
+.pp-night {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+html:not(.lang-ar) .pp-night {
+  transform: scaleX(-1);
+}
+.pp-who > .pp-wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 560px) minmax(max-content, 1fr);
+  gap: 44px;
+  align-items: center;
+  min-height: 400px;
+}
+.pp-who h2 {
+  margin-bottom: 8px;
+}
+.pp-who p {
+  font-size: 17px;
+  line-height: 1.8;
+}
+.pp-who .pp-btn {
+  justify-self: end;
+  white-space: nowrap;
+}
+.pp-photo {
+  width: 100%;
+  height: auto;
+  border-radius: var(--pp-round);
+}
+
+/* ---------- reel player */
+.pp-player {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: clamp(12px, 5vw, 72px);
+  background: #101116;
+}
+.pp-player[open] {
+  display: grid;
+  place-items: center;
+}
+.pp-player video {
+  border-radius: var(--pp-round);
+  width: min(1120px, 100%);
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.pp-player form {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 16px;
+}
+.pp-player button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+.pp-player svg {
+  width: 20px;
+  fill: none;
+  stroke: #16181e;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* ---------- below 1200 px: text first, then the reel with the ball falling into it from above */
+@media (max-width: 1199.98px) {
+  .pp-hero {
+    --m: min(100vw / 390, 1.97px);
+    padding-bottom: calc(364 * var(--m));
+  }
+  .pp-hero-text {
+    padding-top: 18px;
+  }
+  .pp-hero h1 {
+    font-size: min(38px, (100vw - 40px) / 9.7);
+  }
+  html:not(.lang-ar) .pp-hero h1 {
+    font-size: min(36px, (100vw - 40px) / 12.2);
+  }
+  .is-wide {
+    display: none;
+  }
+  .is-tall {
+    --x: 65;
+    --y: 297;
+    --s: 1;
+    display: block;
+    bottom: 0;
+    inset-inline-start: 0;
+    width: calc(390 * var(--m));
+    height: calc(356 * var(--m));
+  }
+  .is-tall .w-arcs {
+    top: 0;
+    left: 0;
+    width: calc(390 * var(--m));
+    height: calc(118 * var(--m));
+    clip-path: inset(0 0 0 calc(var(--x) * var(--m)));
+  }
+  .is-tall .w-frame {
+    top: calc(118 * var(--m));
+    left: calc(16 * var(--m));
+    width: calc(358 * var(--m));
+    height: calc(238 * var(--m));
+  }
+  .is-tall .w-trail {
+    clip-path: inset(0 0 0 calc((var(--x) - 16) * var(--m)));
+  }
+  .is-tall .w-pencil {
+    width: calc(52 * var(--m));
+    height: calc(52 * var(--m));
+    transform: translate(calc((var(--x) - 26) * var(--m)), calc((var(--y) - 26) * var(--m)));
+  }
+  .is-tall .w-frame > .w-ball {
+    width: calc(45 * var(--m));
+    height: calc(45 * var(--m));
+    transform: translate(calc((var(--x) - 38.5) * var(--m)), calc((var(--y) - 140.5) * var(--m)))
+      scale(var(--sx, 1), var(--sy, 1));
+  }
+  .pp-reel {
+    top: auto;
+    bottom: 0;
+    inset-inline: calc(16 * var(--m)) auto;
+    width: calc(358 * var(--m));
+    height: calc(238 * var(--m));
+  }
+  .pp-play {
+    right: 16px;
+    bottom: 14px;
+    left: auto;
+  }
+  .lang-ar .pp-play {
+    right: 16px;
+    left: auto;
+  }
+  html:not(.lang-ar) .pp-play {
+    right: auto;
+    left: 16px;
+  }
+  .pp-want-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .pp-steps > li {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+  .pp-talk {
+    grid-template-columns: 54% 1fr;
+    grid-column: 1;
+  }
+  [data-step='5'] .pp-six {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .pp-header {
+    height: 76px;
+  }
+  .pp-brand {
+    gap: 9px;
+    font-size: 17px;
+  }
+  .pp-brand img {
+    height: 30px;
+  }
+  .pp-nav {
+    gap: clamp(12px, 4.2vw, 20px);
+    font-size: 15px;
+  }
+  .pp h2 {
+    margin-bottom: 18px;
+    font-size: 27px;
+  }
+  .pp > section:not(.pp-hero):not(.pp-who) {
+    padding-top: 64px;
+  }
+  .pp-kinds button {
+    font-size: 20px;
+  }
+  .pp-stage .pp-pic,
+  .pp-featured .pp-pic,
+  .pp-featured > a:first-child .pp-pic {
+    aspect-ratio: 16 / 9;
+  }
+  .pp-featured > a:first-child .pp-pic > * {
+    object-position: 50%;
+  }
+  .pp-thumbs {
+    min-height: 0;
+  }
+  .pp-thumbs button {
+    width: 116px;
+  }
+  .pp-featured {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .pp-featured > a:first-child {
+    grid-column: auto;
+  }
+  .pp-six {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+  }
+  .is-script {
+    align-items: start;
+    gap: 14px 9px;
+  }
+  .is-script p {
+    padding: 0;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .is-film {
+    gap: 0;
+  }
+  .is-film .pp-shot:first-child > *,
+  .is-film .pp-shot:last-child > * {
+    border-radius: 0;
+  }
+  .is-film .pp-shot:first-child > * {
+    border-start-start-radius: var(--pp-round);
+  }
+  .is-film .pp-shot:nth-child(3) > * {
+    border-start-end-radius: var(--pp-round);
+  }
+  .is-film .pp-shot:nth-child(4) > img {
+    border-end-start-radius: var(--pp-round);
+  }
+  .is-film .pp-shot:last-child > * {
+    border-end-end-radius: var(--pp-round);
+  }
+  [data-step='5'] {
+    margin-top: 0;
+  }
+  /* shot 4 sits at the edge of the screen here, so it grows inwards */
+  .is-film .pp-shot > .pp-new {
+    transform: scale(1.22);
+    transform-origin: 0 50%;
+  }
+  .lang-ar .is-film .pp-shot > .pp-new {
+    transform-origin: 100% 50%;
+  }
+  .pp-talk {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .pp-message {
+    width: 100%;
+    margin-inline: 0;
+  }
+  .pp-message > img {
+    margin-inline-start: auto;
+  }
+  .pp-reply {
+    margin-inline-start: auto;
+  }
+  .pp-slot.is-reply {
+    padding-top: 6px;
+  }
+  .pp-who {
+    margin-top: 72px;
+  }
+  .pp-who > .pp-wrap {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-block: 44px;
+  }
+  .pp-photo {
+    width: 190px;
+  }
+  .pp-who .pp-btn {
+    justify-self: start;
+  }
+  .pp-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* no room for the name beside the menu: the mark alone, the name stays readable to screen readers */
+@media (max-width: 439.98px) {
+  html:not(.lang-ar) .pp-brand .ol {
+    display: none;
+  }
+}
+@media (max-width: 349.98px) {
+  .pp-brand .ol {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp *,
+  .pp *::before,
+  .pp *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

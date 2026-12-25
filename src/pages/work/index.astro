@@ -1,9 +1,14 @@
 ---
 export const prerender = true;
 
+import '~/assets/styles/paper.css';
+import '~/assets/styles/paper-pages.css';
 import Layout from '~/layouts/PageLayout.astro';
-import WorkCard from '~/components/WorkCard.astro';
-import { projects } from '~/data/projects';
+import Outline from '~/components/home/Outline.astro';
+import Underline from '~/components/home/Underline.astro';
+import PaperHeader from '~/components/home/PaperHeader.astro';
+import PaperFooter from '~/components/home/PaperFooter.astro';
+import { kinds, works } from '~/data/home';
 import { translations } from '~/utils/translations';
 
 const t = translations.en;
@@ -13,94 +18,71 @@ const metadata = {
   description: 'Work by Mouad Rouini: brand films, motion graphics, color grading, 3D and brand design.',
 };
 
-// With an odd number of projects the first one runs full width, so no row is left half empty.
-const isWide = (i: number) => i === 0 && projects.length % 2 === 1;
-
-const filterTabs = [
-  { key: 'all', i18nKey: 'work.filterAll' },
-  { key: 'motion', i18nKey: 'work.filterMotion' },
-  { key: 'cinematography', i18nKey: 'work.filterCinema' },
-  { key: '3d', i18nKey: 'work.filter3d' },
-  { key: 'brand', i18nKey: 'work.filterBrand' },
-]
-  .map((tab) => ({
-    ...tab,
-    label: t[tab.i18nKey],
-    count: tab.key === 'all' ? projects.length : projects.filter((p) => p.categoryKey === tab.key).length,
-  }))
-  .filter((tab) => tab.key === 'all' || tab.count > 0);
+const filters = ['every' as const, ...kinds.map((k) => k.id)];
 ---
 
-<Layout metadata={metadata}>
-  <section class="wrap pt-36 md:pt-48">
-    <h1 class="t-hero" data-i18n="work.archiveTitle">{t['work.archiveTitle']}</h1>
-    <p class="t-lead muted mt-8" data-i18n="work.archiveSubtitle">{t['work.archiveSubtitle']}</p>
+<Layout metadata={metadata} theme="paper">
+  <PaperHeader slot="header" />
 
-    <div
-      class="mt-14 flex flex-wrap gap-x-7 gap-y-3 rule pt-6"
-      id="work-filters"
-      role="group"
-      aria-label="Filter projects"
-    >
-      {
-        filterTabs.map((tab, i) => (
-          <button
-            type="button"
-            class="filter-btn t-small"
-            data-filter={tab.key}
-            aria-pressed={i === 0 ? 'true' : 'false'}
-          >
-            <span data-i18n={tab.i18nKey}>{tab.label}</span>
-            <sup class="ms-1 tabular-nums">{tab.count}</sup>
-          </button>
-        ))
-      }
-    </div>
-  </section>
+  <div class="pp" data-page="work">
+    <section class="pp-wrap pp-top">
+      <h1><Outline id="works" /></h1>
+      <p class="pp-lead" data-i18n="home.works.d">{t['home.works.d']}</p>
+      <div class="pp-filter" role="group" aria-labelledby="filter-name">
+        <span class="sr-only" id="filter-name" data-i18n="home.kind">{t['home.kind']}</span>
+        {
+          filters.map((id, i) => (
+            <button type="button" class="pp-pick" data-filter={id} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <Outline id={id} />
+              <Underline />
+            </button>
+          ))
+        }
+      </div>
 
-  <section class="wrap pb-28 pt-12 md:pb-40">
-    <div class="grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-2 md:gap-y-20" id="work-grid">
-      {
-        projects.map((p, i) => (
-          <div class:list={['project-card', isWide(i) && 'md:col-span-2']} data-category={p.categoryKey}>
-            <WorkCard project={p} wide={isWide(i)} />
-          </div>
-        ))
-      }
-    </div>
-  </section>
+      {/* An odd number of works opens with a wide one, so no row is left half empty; the script keeps this true. */}
+      <div class:list={['pp-works', works.length % 2 && 'is-odd']} data-works>
+        {
+          works.map((w, i) => (
+            <a
+              href={w.href}
+              class:list={[{ 'is-first': i === 0 }]}
+              data-of={w.kind}
+              data-clips={JSON.stringify(w.clips)}
+              style={w.focus && `--focus:${w.focus}`}
+            >
+              <span class="pp-pic">
+                <img src={w.still} alt="" loading={i < 3 ? 'eager' : 'lazy'} />
+              </span>
+              <span class="pp-cap">
+                <strong data-ar={w.ar?.title}>{w.title}</strong>
+                <span data-ar={w.ar?.category}>{w.category}</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- The next film: a drawing that takes colour when the visitor reaches it -->
+    <section class="pp-wrap pp-next">
+      <div>
+        <h2><Outline id="next" /></h2>
+        <p class="pp-lead" data-i18n="home.next.d">{t['home.next.d']}</p>
+        <a href="/contact" class="pp-btn" data-i18n="home.write">{t['home.write']}</a>
+      </div>
+      <div class="pp-frame" data-colour aria-hidden="true">
+        <img src="/home/nextdraw.webp" alt="" loading="lazy" />
+        <img class="is-film" src="/home/nextfilm.webp" alt="" loading="lazy" />
+      </div>
+    </section>
+  </div>
+
+  <PaperFooter slot="footer" />
 </Layout>
 
-<style>
-  .filter-btn {
-    color: var(--c-muted);
-    transition: color 0.2s ease;
-  }
-  .filter-btn:hover,
-  .filter-btn[aria-pressed='true'] {
-    color: var(--c-heading);
-  }
-  .filter-btn[aria-pressed='true'] span {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.45em;
-  }
-</style>
-
 <script>
-  function initWorkFilter() {
-    const wrap = document.getElementById('work-filters');
-    if (!wrap) return;
-    const buttons = wrap.querySelectorAll<HTMLButtonElement>('.filter-btn');
-    const cards = document.querySelectorAll<HTMLElement>('.project-card');
-    buttons.forEach((btn) => {
-      btn.onclick = () => {
-        const key = btn.dataset.filter || 'all';
-        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        cards.forEach((c) => (c.hidden = key !== 'all' && c.dataset.category !== key));
-      };
-    });
-  }
-  initWorkFilter();
-  document.addEventListener('astro:page-load', initWorkFilter);
+  import { initPages } from '~/scripts/pages';
+  initPages();
+  document.addEventListener('astro:page-load', initPages);
 </script>

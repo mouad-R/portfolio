@@ -1,0 +1,40 @@
+---
+// A heading drawn as vector outlines (see scripts/home/type.swift). The real text sits beside it for search and screen readers.
+import type from '~/data/home/type.json';
+import { translations } from '~/utils/translations';
+
+interface Props {
+  id: keyof typeof type;
+  /** Decorative only: the text is already announced elsewhere. */
+  silent?: boolean;
+}
+const { id, silent = false } = Astro.props;
+const { ar, en } = type[id];
+const text = (l: { t: string }[]) => l.map((x) => x.t).join(' ');
+const key = `home.${id}`;
+if (translations.en[key] !== text(en) || translations.ar[key] !== text(ar))
+  throw new Error(`Heading "${id}": translations.ts and type.json differ. Run scripts/home/type.swift again.`);
+---
+
+<span class="ol" aria-hidden="true"
+  >{
+    [
+      { lang: 'ar', lines: ar },
+      { lang: 'en', lines: en },
+    ].map(({ lang, lines }) => (
+      <span class={`ol-${lang}`}>
+        {lines.map((l) => (
+          <svg viewBox={`0 0 ${l.w} 710`} style={`width:${l.w / 500}em`}>
+            <path d={l.d} />
+          </svg>
+        ))}
+      </span>
+    ))
+  }</span
+>{
+  !silent && (
+    <span class="sr-only" data-i18n={key}>
+      {text(en)}
+    </span>
+  )
+}

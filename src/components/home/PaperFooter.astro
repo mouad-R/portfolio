@@ -1,0 +1,29 @@
+---
+import { contactEmail, socialLinks } from '~/data/site';
+
+const year = new Date().getFullYear();
+// The contact page already gives the email and the accounts, so there the footer keeps only the name.
+const { bare = false } = Astro.props as { bare?: boolean };
+---
+
+<footer class="pp-footer pp-wrap">
+  {
+    !bare && (
+      <>
+        <a href={`mailto:${contactEmail}`} dir="ltr">
+          {contactEmail}
+        </a>
+        <ul>
+          {socialLinks.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener noreferrer">
+                {s.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+  <span dir="ltr">© {year} Mouad Rouini</span>
+</footer>

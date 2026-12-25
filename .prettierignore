@@ -5,3 +5,6 @@ node_modules
 films
 .astro
 public/projects/radd/live.js
+src/data/home/type.json
+scripts/home/art.html
+scripts/home/art.js

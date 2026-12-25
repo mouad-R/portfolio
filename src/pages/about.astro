@@ -1,8 +1,13 @@
 ---
 export const prerender = true;
 
+import '~/assets/styles/paper.css';
+import '~/assets/styles/paper-pages.css';
 import Layout from '~/layouts/PageLayout.astro';
-import { contactEmail } from '~/data/site';
+import Outline from '~/components/home/Outline.astro';
+import PaperHeader from '~/components/home/PaperHeader.astro';
+import PaperFooter from '~/components/home/PaperFooter.astro';
+import { workOf } from '~/data/home';
 import { translations } from '~/utils/translations';
 
 const t = translations.en;
@@ -13,131 +18,109 @@ const metadata = {
     'Mouad Rouini, motion designer and filmmaker based in Algiers with 11 years of experience in motion graphics, brand films, color grading, 3D and brand design.',
 };
 
-// Service titles and descriptions are shared with the home page (services.0N.*);
-// the deliverables live under about.svc.N.*
-const services = [1, 2, 3, 4];
-// The process really is a sequence, so its steps keep their numbers.
-const steps = [1, 2, 3, 4];
-
-// Software actually installed and used on the workstation.
-const tools = [
-  { key: 'about.tools.motion', items: ['After Effects', 'Premiere Pro', 'Audition', 'Media Encoder'] },
-  { key: 'about.tools.color', items: ['DaVinci Resolve', 'Lightroom'] },
-  { key: 'about.tools.3d', items: ['Cinema 4D', 'Octane', 'Blender'] },
-  { key: 'about.tools.design', items: ['Illustrator', 'Photoshop', 'InDesign'] },
-];
-
-const facts = [
-  { k: 'about.profileExp', v: 'about.profileExpVal' },
-  { k: 'about.profileFocus', v: 'about.profileFocusVal' },
-  { k: 'contact.location', v: 'about.profileLocation' },
-  { k: 'about.profileAvail', v: 'about.profileAvailVal' },
-];
+// Each service is shown by a work that proves it. `n` points to its four lines in about.svc.N.*
+// Tools: the software actually installed and used on the workstation.
+const offers = [
+  { id: 'motion', n: 1, work: workOf('other-line'), tools: 'After Effects, Premiere Pro, Audition' },
+  { id: 'film', n: 2, work: workOf('saad'), tools: 'DaVinci Resolve, Lightroom' },
+  { id: 'space', n: 3, work: workOf('nuqta-app'), tools: 'Blender, Cinema 4D, Octane' },
+  { id: 'design', n: 4, work: workOf('smart-land'), tools: 'Illustrator, Photoshop, InDesign' },
+] as const;
+const steps = ['step1', 'step2', 'step3', 'step4', 'step5'] as const;
+const facts = ['home.remote', 'about.profileAvailVal'];
 ---
 
-<Layout metadata={metadata}>
-  <section class="wrap pt-36 md:pt-48">
-    <h1 class="t-hero max-w-[14ch]" data-i18n="about.title">{t['about.title']}</h1>
+<Layout metadata={metadata} theme="paper">
+  <PaperHeader slot="header" />
 
-    <div class="mt-14 grid grid-cols-1 gap-10 md:mt-20 lg:grid-cols-12 lg:gap-6">
-      <div class="space-y-5 lg:col-span-7">
-        <p class="t-lead text-[var(--c-heading)]" data-i18n="about.bio1">{t['about.bio1']}</p>
-        <p class="t-body" data-i18n="about.bio2">{t['about.bio2']}</p>
-        <p class="t-body" data-i18n="about.bio3">{t['about.bio3']}</p>
-        <div class="flex flex-wrap items-center gap-3 pt-5">
-          <a href="/contact" class="btn-solid" data-i18n="about.workWithMe">{t['about.workWithMe']}</a>
-          <a href="/work" class="btn-line" data-i18n="about.exploreProjects">{t['about.exploreProjects']}</a>
-        </div>
+  <div class="pp" data-page="about">
+    <section class="pp-wrap pp-me">
+      <div>
+        <h1><Outline id="about" /></h1>
+        <p class="is-big" data-i18n="about.bio1">{t['about.bio1']}</p>
+        <p data-i18n="about.bio2">{t['about.bio2']}</p>
+        <ul class="pp-facts">
+          {facts.map((k) => <li data-i18n={k}>{t[k]}</li>)}
+        </ul>
+        <a href="/contact" class="pp-btn" data-i18n="home.write">{t['home.write']}</a>
       </div>
-      <dl class="lg:col-span-4 lg:col-start-9">
+      <div class="pp-portrait">
+        <img src="/home/mouad-l.webp" width="1000" height="1200" alt="Mouad Rouini" fetchpriority="high" />
+      </div>
+      <script is:inline>
+        // Before the first paint: the photo waits to be sprayed on. If the page script never comes, it shows by itself.
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+          document.querySelectorAll('.pp-portrait').forEach((p) => {
+            p.classList.add('is-dry');
+            setTimeout(() => p.classList.remove('is-dry'), 5000);
+          });
+      </script>
+    </section>
+
+    <section class="pp-wrap">
+      <h2><Outline id="offer" /></h2>
+      <div class="pp-offers">
         {
-          facts.map((f) => (
-            <div class="rule flex items-baseline justify-between gap-6 py-4">
-              <dt class="t-meta" data-i18n={f.k}>
-                {t[f.k]}
-              </dt>
-              <dd class="t-small text-end text-[var(--c-heading)]" data-i18n={f.v}>
-                {t[f.v]}
-              </dd>
-            </div>
+          offers.map((o) => (
+            <article>
+              <a href={o.work.href} class="pp-offer-pic" data-clips={JSON.stringify(o.work.clips.slice(-1))}>
+                <span class="pp-pic">
+                  <img src={o.work.still} alt="" loading="lazy" />
+                </span>
+                <span class="sr-only" data-ar={o.work.ar?.title}>
+                  {o.work.title}
+                </span>
+              </a>
+              <div>
+                <h3>
+                  <Outline id={o.id} />
+                </h3>
+                <ul>
+                  {[1, 2, 3, 4].map((i) => (
+                    <li data-i18n={`about.svc.${o.n}.${i}`}>{t[`about.svc.${o.n}.${i}`]}</li>
+                  ))}
+                </ul>
+                <p class="pp-tools" dir="ltr">
+                  {o.tools}
+                </p>
+              </div>
+            </article>
           ))
         }
-        <div class="rule flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4">
-          <dt class="t-meta" data-i18n="contact.directEmail">{t['contact.directEmail']}</dt>
-          <dd class="t-small"><a href={`mailto:${contactEmail}`} class="link-u" dir="ltr">{contactEmail}</a></dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-
-  <section id="services" class="wrap pt-28 md:pt-40">
-    <h2 class="t-h1 mb-10 md:mb-14" data-i18n="about.servicesTitle">{t['about.servicesTitle']}</h2>
-    {
-      services.map((n) => (
-        <div class="rule grid grid-cols-1 gap-4 py-10 md:grid-cols-12 md:gap-6">
-          <h3 class="t-h2 md:col-span-5" data-i18n={`services.0${n}.title`}>
-            {t[`services.0${n}.title`]}
-          </h3>
-          <p class="t-body md:col-span-4" data-i18n={`services.0${n}.desc`}>
-            {t[`services.0${n}.desc`]}
-          </p>
-          <ul class="t-small muted space-y-1.5 md:col-span-3">
-            {[1, 2, 3, 4].map((i) => (
-              <li data-i18n={`about.svc.${n}.${i}`}>{t[`about.svc.${n}.${i}`]}</li>
-            ))}
-          </ul>
-        </div>
-      ))
-    }
-  </section>
-
-  <section id="pipeline" class="wrap pt-28 md:pt-40">
-    <h2 class="t-h1 mb-10 md:mb-14" data-i18n="about.processTitle">{t['about.processTitle']}</h2>
-    <ol class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        steps.map((n) => (
-          <li class="rule pt-6">
-            <span class="t-meta tabular-nums">{n}</span>
-            <h3 class="t-h3 mt-3" data-i18n={`about.step.${n}.title`}>
-              {t[`about.step.${n}.title`]}
-            </h3>
-            <p class="t-small muted mt-3" data-i18n={`about.step.${n}.desc`}>
-              {t[`about.step.${n}.desc`]}
-            </p>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
-  <section class="wrap pt-28 md:pt-40">
-    <h2 class="t-h1 mb-10 md:mb-14" data-i18n="about.toolsTitle">{t['about.toolsTitle']}</h2>
-    <div class="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
-      {
-        tools.map((group) => (
-          <div class="rule pt-6">
-            <h3 class="t-meta" data-i18n={group.key}>
-              {t[group.key]}
-            </h3>
-            <ul class="t-small mt-3 space-y-1.5 text-[var(--c-heading)]" dir="ltr">
-              {group.items.map((tool) => (
-                <li class="rtl:text-right">{tool}</li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="wrap pb-28 pt-28 md:pb-40 md:pt-40">
-    <div class="rule pt-14 md:pt-20">
-      <h2 class="t-h1 max-w-[16ch]" data-i18n="cta.title">{t['cta.title']}</h2>
-      <p class="t-lead muted mt-6" data-i18n="cta.subtitle">{t['cta.subtitle']}</p>
-      <div class="mt-10 flex flex-col items-start gap-6 md:flex-row md:items-center md:gap-10">
-        <a href="/contact" class="btn-solid" data-i18n="cta.button">{t['cta.button']}</a>
-        <a href={`mailto:${contactEmail}`} class="link-u t-h3" dir="ltr">{contactEmail}</a>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- The five stages as a drawn staircase: the ball comes down it and takes colour at the last step -->
+    <section class="pp-wrap">
+      <h2><Outline id="mine" /></h2>
+      <ol class="pp-stairs" data-stairs>
+        {
+          steps.map((s, i) => (
+            <li style={`--i:${i}`}>
+              <h3>
+                <Outline id={s} />
+              </h3>
+              <p data-i18n={`home.${s}.d`}>{t[`home.${s}.d`]}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="pp-who is-end">
+      <img class="pp-night" src="/home/night.webp" alt="" loading="lazy" />
+      <div class="pp-wrap">
+        <h2><Outline id="tell" /></h2>
+        <a href="/contact" class="pp-btn is-light" data-i18n="home.write">{t['home.write']}</a>
+      </div>
+    </section>
+  </div>
+
+  <PaperFooter slot="footer" />
 </Layout>
+
+<script>
+  import { initPages } from '~/scripts/pages';
+  initPages();
+  document.addEventListener('astro:page-load', initPages);
+</script>

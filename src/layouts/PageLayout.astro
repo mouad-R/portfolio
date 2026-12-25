@@ -9,14 +9,15 @@ import type { MetaData } from '~/types';
 
 export interface Props {
   metadata?: MetaData;
+  theme?: 'paper';
 }
 
-const { metadata } = Astro.props;
+const { metadata, theme } = Astro.props;
 
 import CinematicOverlay from '~/components/CinematicOverlay.astro';
 ---
 
-<Layout metadata={metadata}>
+<Layout metadata={metadata} theme={theme}>
   <slot name="head" slot="head" />
   {
     /*

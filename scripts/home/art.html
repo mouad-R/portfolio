@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><script src="art.js"></script><script>
+// Every picture of the home page's small film. export.mjs calls these one by one and saves them.
+const G=[[-560,452],[-330,410],[-40,404],[72,410],[230,452],[400,486],[560,480],[700,462],[832,468],[960,492],[1130,500],[1300,486],[1480,452],[1680,424],[2000,470]];
+const line=curve(G,40),gy=x=>{for(let i=1;i<line.length;i++)if(line[i][0]>=x){const a=line[i-1],b=line[i];return b[1]+(a[1]-b[1])*(b[0]-x)/(b[0]-a[0]||1)}return line[line.length-1][1]};
+const FX=72,FY=106,R=27,blue='#4a93d6',ink='#2b2f38';
+// layer(x,y,w,h): a transparent canvas whose drawing coordinates are the hero's own
+const layer=(x,y,w,h,S=2)=>{const c=make(Math.round(w*S),Math.round(h*S)),t=c.getContext('2d',{willReadFrequently:true});t.setTransform(S,0,0,S,0,0);const m=p=>p.map(([a,b])=>[a-x,b-y]);return{c,x:t,S,p:(q,...a)=>pencil(t,S,m(q),...a),s:(q,k,lx,ly,...a)=>spray(t,S,m(q),k,lx-x,ly-y,...a),h:(a,b,...r)=>hatch(t,S,a-x,b-y,...r)}};
+const hop=(x0,x1,top)=>t=>{const b0=gy(x0)-R,b1=gy(x1)-R;return[x0+(x1-x0)*t,b0+(b1-b0)*t-((b0+b1)/2-top)*4*t*(1-t)]};
+const h0=t=>[1462-194*t,378+(gy(1268)-R-378)*t*t],h1=hop(1268,1010,392),h2=hop(1010,846,424),h3=hop(846,705,420);
+const arc=(f,n=50)=>Array.from({length:n+1},(_,i)=>f(i/n)),squash=p=>circle(...p,R).map(([u,v])=>[p[0]+(u-p[0])*1.14,p[1]+4+(v-p[1])*.86]);
+// the ball's trail: no white in it, or it turns grey over the dark dunes
+const GHOST=['#ffb765','#ff7d38','#c43a3a'];
+const ART={
+ ground(){seed=21;const L=layer(-540,380,2520,140);L.p(line,ink,1.5,1,1.3,3);L.p(line.map(([a,b])=>[a,b+3]),blue,1,.5,2.4,2);return L.c},
+ arcs(){seed=22;const L=layer(832,340,648,200);for(const[a,n]of[[985,9],[1243,9]])L.h(a,gy(a)+17,n,15,6.4,ink,.6);[h0,h1,h2].forEach(f=>L.p(arc(f),blue,1.2,.95,.6,2));
+  const g=(f,ts,a)=>ts.forEach(t=>L.p(circle(...f(t),R),blue,1.1,a,1,2));g(h0,[.42,.74],.7);g(h1,[.18,.34,.46,.55,.65,.8],.65);g(h2,[.25,.45,.62],.65);
+  for(const p of[h0(1),h1(1)]){L.p(squash(p),ink,1.5,1,1,3);L.h(p[0]-20,p[1]+17,5,11,5)}{const p=h1(.5);L.p(circle(...p,R),ink,1.5,1,1,3);L.h(p[0]-20,p[1]+16,5,11,5)}return L.c},
+ pencilball(){const c=make(3*140,140);for(let i=0;i<3;i++){seed=60+i*9;const L=layer(0,0,70,70);L.x.fillStyle='#f9faf9';L.x.fill(path(circle(35,35,R)));L.p(circle(35,35,R),blue,1.1,.8,1.6,2);L.p(circle(35,35,R),ink,1.7,1,1.1,3);L.h(15,51,5,11,5);c.getContext('2d').drawImage(L.c,i*140,0)}return c},
+ ball(){seed=70;const L=layer(0,0,76,76,2.5);L.s(circle(38,38,34),P.ball,52,21,62,.5);return L.c},
+ scene(){seed=33;const L=layer(0,0,760,428),H=430;L.s([[0,0],[760,0],[760,H],[0,H]],P.sky,560,250,620,.5);L.s(circle(560,238,112),P.sun,600,190,215,.42);L.s(ground([[0,262],[120,214],[210,240],[330,176],[455,262],[560,286],[660,250],[760,276]],H),P.far,640,160,560,.6);L.s(ground([[0,330],[150,300],[300,322],[470,300],[620,322],[760,300]],H),['#8f2f42','#4b1833','#1e0c22'],700,210,620,.6);L.s([...line.filter(([a])=>a>60&&a<850).map(([a,b])=>[a-FX,b-FY]),[790,H],[-20,H]],P.near,760,300,640,.62);return L.c},
+ trail(){seed=34;const L=layer(FX,FY,760,428);[.25,.5,.75].forEach((t,i)=>{const[u,v]=h3(t);L.s(circle(u,v,R+i*.7),GHOST,u+12,v-16,54,.5,.14+.05*i)});[[634,30,.3],[561,32,.38],[503,33,.47],[462,34,.58]].forEach(([u,r,a])=>L.s(circle(u,gy(u)-r,r),GHOST,u+14,gy(u)-r-18,r*1.9,.5,a));return L.c},
+ // phone: one throw, from the paper above the frame down into it. 390 wide, frame at 16,118 358x238
+ marc(){seed=41;const L=layer(0,0,390,118,3),f=t=>[404-212*t,34+34*(-1.6*t+3.1*t*t)*1.9];L.p(arc(f),blue,1.2,.95,.6,2);[.08,.24,.38,.5,.63].forEach(t=>L.p(circle(...f(t),20),blue,1.1,.65,1,2));{const p=f(.31);L.p(circle(...p,20),ink,1.5,1,1,3);L.h(p[0]-15,p[1]+12,5,9,4)}return L.c},
+ mscene(){seed=42;const L=layer(0,0,358,238,3),H=240;L.s([[0,0],[358,0],[358,H],[0,H]],P.sky,262,128,330,.5);L.s(circle(262,122,58),P.sun,284,98,112,.42);L.s(ground([[0,138],[56,112],[100,126],[156,92],[216,138],[262,152],[312,132],[358,146]],H),P.far,300,90,290,.6);L.s(ground([[0,172],[80,158],[170,172],[260,160],[358,166]],H),['#8f2f42','#4b1833','#1e0c22'],330,120,320,.6);L.s(ground([[-40,175],[0,188],[45,202],[80,207],[112,208.5],[160,204.5],[270,195],[358,187],[400,184]],H),P.near,358,170,330,.62);return L.c},
+ mtrail(){seed=43;const L=layer(16,118,358,238,3);[[1.02,.2],[1.14,.28],[1.25,.36],[1.35,.44]].map(([t,a])=>[404-212*t,34+64.6*(-1.6*t+3.1*t*t),a]).forEach(([u,v,a])=>L.s(circle(u,v,20),GHOST,u+9,v-11,38,.5,a));return L.c},
+ night(){seed=11;const S=1.5,L=layer(0,0,1600,460,S);L.s([[0,0],[1600,0],[1600,460],[0,460]],['#46608f','#22345c','#0f182e'],370,50,1250,.42);L.s(circle(370,142,50),N.sun,392,120,100,.4);L.s(ground([[0,280],[190,234],[330,268],[520,214],[730,296],[1000,340],[1290,304],[1600,340]],460),['#3a5282','#1c2c50','#0f182e'],370,170,1000,.6);L.s(ground([[0,374],[290,344],[580,384],[910,398],[1240,374],[1600,408]],460),['#22335c','#111b34','#0a1020'],370,300,1000,.6);return L.c}};
+for(let i=0;i<6;i++){ART['film'+(i+1)]=()=>{const c=make(480,300);shot(c,i,'film');return c};ART['draw'+(i+1)]=()=>{const c=make(480,300);shot(c,i,'pencil');return c}}
+ART.nextdraw=()=>{fine=.4;const c=make(1120,700);shot(c,6,'pencil');fine=1;return c};ART.nextfilm=()=>{const c=make(1120,700);shot(c,6,'film');return c};
+ART.telldraw=()=>{fine=.4;const c=make(1120,700);shot(c,7,'pencil');fine=1;return c};ART.tellfilm=()=>{const c=make(1120,700);shot(c,7,'film');return c};
+// Paper for the page background: a seamless tile, fine tooth lit from the upper right, only a few grey levels deep.
+ART.paper=()=>{seed=515;const n=440,c=make(n,n),x=c.getContext('2d'),h=new Float32Array(n*n);
+ for(const[g,a]of[[220,.5],[110,.8],[44,.55]]){const v=Float32Array.from({length:g*g},rnd),k=g/n;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const u=i*k,w=j*k,u0=u|0,w0=w|0,fu=sm(u-u0),fw=sm(w-w0),q=(p,r)=>v[(r%g)*g+p%g];h[j*n+i]+=a*((q(u0,w0)*(1-fu)+q(u0+1,w0)*fu)*(1-fw)+(q(u0,w0+1)*(1-fu)+q(u0+1,w0+1)*fu)*fw)}}
+ for(let f=0;f<150;f++){let a=rnd()*n,b=rnd()*n,t=rnd()*6.28;const l=14+rnd()*34,e=.3+rnd()*.35;for(let s=0;s<l;s+=.7){t+=(rnd()-.5)*.12;a+=Math.cos(t)*.7;b+=Math.sin(t)*.7;h[((b|0)%n+n)%n*n+((a|0)%n+n)%n]+=e*Math.sin(s/l*3.14)}}
+ const im=x.createImageData(n,n),d=im.data;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const s=h[j*n+i]-h[((j-1+n)%n)*n+(i+1)%n],v=Math.round(cl(.5+s*.62)*6)/6,o=(j*n+i)*4,g=(v-.5)*17;d[o]=246+g;d[o+1]=247+g;d[o+2]=246+g;d[o+3]=255}
+ x.putImageData(im,0,0);return c};
+// shot 4 after the client's note: the same place, but a calm sunset. Low sun, soft hills, rose and plum instead of orange.
+ART.film4b=()=>{seed=314;const c=make(708,442),S=c.width/160,x=c.getContext('2d',{willReadFrequently:true}),H=101;x.setTransform(S,0,0,S,0,0);
+ spray(x,S,[[0,0],[160,0],[160,H],[0,H]],['#ffd394','#e07f86','#5d3f86'],68,58,112,.34);
+ spray(x,S,circle(68,54,20),['#fff6de','#ffd793','#f7a06c'],73,44,42,.34);
+ spray(x,S,ground([[0,63],[28,57],[60,61],[98,53],[132,59],[160,55]],H),['#b5627f','#74437c','#40295f'],70,50,104,.4);
+ spray(x,S,ground([[0,80],[44,75],[96,79],[160,72]],H),['#5a386f','#33224f','#1a1230'],150,64,140,.42);return c};
+</script>

@@ -1,0 +1,600 @@
+/* The works, about and contact pages, in the light look of paper.css. */
+
+.pp-nav [aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-color: var(--pp-blue);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 9px;
+}
+.pp h1 {
+  font-size: 40px;
+}
+.pp h3 {
+  font-size: 21px;
+}
+.pp-lead {
+  margin-top: 6px;
+  color: var(--c-muted);
+}
+.pp[data-page] > section.pp-wrap.pp-top,
+.pp[data-page] > section.pp-wrap.pp-me,
+.pp[data-page] > section.pp-wrap.pp-tell {
+  padding-top: 26px;
+}
+
+/* ---------- a choice of words, the chosen one underlined in blue pencil */
+.pp-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 34px;
+}
+.pp-pick {
+  position: relative;
+  display: block;
+  padding-block: 10px;
+  color: var(--c-muted);
+  font-size: 19px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.pp-pick:hover,
+.pp-pick[aria-pressed='true'],
+.pp-pick:has(:checked) {
+  color: var(--c-text);
+}
+.pp-pick:has(:focus-visible) {
+  outline: 2px solid var(--pp-blue);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.pp-line {
+  position: absolute;
+  inset-inline: -4px -8px;
+  bottom: 2px;
+  width: calc(100% + 12px);
+  height: 10px;
+  overflow: visible;
+}
+html:not(.lang-ar) .pp-line {
+  transform: scaleX(-1);
+}
+.pp-line path {
+  fill: none;
+  stroke: var(--pp-blue);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 1.02;
+  stroke-dashoffset: 1.02;
+}
+.pp-line path + path {
+  stroke-width: 1.2;
+  opacity: 0.6;
+}
+[aria-pressed='true'] > .pp-line path,
+:checked ~ .pp-line path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.5s var(--pp-ease);
+}
+[aria-pressed='true'] > .pp-line path + path,
+:checked ~ .pp-line path + path {
+  transition-delay: 0.16s;
+}
+
+/* ---------- works */
+.pp-top .pp-filter {
+  margin-top: 20px;
+}
+.pp-works {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px 24px;
+  align-items: start;
+  align-content: start;
+  margin-top: 22px;
+}
+.pp-works > [hidden] {
+  display: none;
+}
+.pp-works .pp-pic {
+  aspect-ratio: 636 / 356;
+}
+.pp-works .pp-pic > * {
+  object-position: var(--focus, 50%);
+}
+.pp-works.is-odd > .is-first {
+  grid-column: span 2;
+}
+.pp-works.is-odd > .is-first .pp-pic {
+  aspect-ratio: 1296 / 500;
+}
+.pp-works.is-one > .is-first {
+  width: min(910px, 100%);
+}
+.pp-works.is-one > .is-first .pp-pic {
+  aspect-ratio: 16 / 9;
+}
+.is-grain .pp-pic {
+  background: none;
+}
+.is-grain .pp-pic img,
+.is-grain .pp-pic video {
+  visibility: hidden;
+}
+.pp-works .pp-cap {
+  transition: clip-path 0.6s var(--pp-ease);
+  clip-path: inset(-10% -2%);
+}
+.is-grain .pp-cap {
+  clip-path: inset(-10% -2% -10% 102%);
+}
+html:not(.lang-ar) .is-grain .pp-cap {
+  clip-path: inset(-10% 102% -10% -2%);
+}
+
+.pp-works > a {
+  position: relative;
+  z-index: 1;
+}
+.pp-works > .is-leaving {
+  position: absolute;
+  z-index: 0;
+}
+.pp-works.pp-works > .is-leaving .pp-pic {
+  height: var(--h);
+  aspect-ratio: auto;
+}
+.is-leaving .pp-cap {
+  visibility: hidden;
+}
+
+/* ---------- a drawn frame, and the film over it */
+.pp-frame {
+  position: relative;
+  aspect-ratio: 1120 / 700;
+}
+.pp-frame > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pp-frame > .is-film,
+.pp-frame > canvas {
+  border-radius: var(--pp-round);
+}
+.is-dry > .is-film,
+.pp-portrait.is-dry > img {
+  visibility: hidden;
+}
+html:not(.lang-ar) .pp-frame {
+  transform: scaleX(-1);
+}
+.pp-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  gap: 40px;
+  align-items: center;
+}
+.pp[data-page] > section.pp-wrap.pp-next {
+  padding-block: 104px 92px;
+}
+.pp-next h2 {
+  margin-bottom: 0;
+  font-size: 36px;
+}
+.pp-next .pp-btn {
+  margin-top: 24px;
+}
+
+/* ---------- about */
+.pp-me {
+  display: grid;
+  grid-template-columns: minmax(0, 620px) 420px;
+  gap: 48px;
+  align-items: center;
+  justify-content: space-between;
+}
+.pp-me p {
+  margin-top: 16px;
+  color: var(--c-muted);
+  font-size: 17px;
+  line-height: 1.85;
+}
+.pp-me .is-big {
+  margin-top: 24px;
+  text-wrap: balance;
+  color: var(--c-text);
+  font-size: 19px;
+}
+.pp-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 34px;
+  margin-block: 24px 28px;
+}
+.pp-portrait {
+  position: relative;
+}
+.pp-portrait > * {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--pp-round);
+}
+.pp-portrait > canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.pp-offers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 24px;
+}
+.pp-offer-pic {
+  display: block;
+}
+.pp-offers .pp-pic {
+  aspect-ratio: 16 / 10;
+}
+.pp-offers h3 {
+  margin-block: 18px 6px;
+}
+.pp-offers li {
+  color: var(--c-muted);
+}
+.pp-tools {
+  margin-top: 10px;
+  font-size: 14px;
+  text-align: start;
+}
+html.lang-ar .pp-tools {
+  text-align: right;
+}
+
+/* the staircase: a plain line over each step until the script draws the real one */
+.pp-stairs {
+  --drop: 46px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  padding-top: 78px;
+}
+.pp-stairs > li {
+  margin-top: calc(var(--i) * var(--drop));
+  padding-block-start: 16px;
+  padding-inline-end: 22px;
+  border-top: 1.5px solid #2b2f38;
+}
+.pp-stairs.is-drawn > li {
+  border-color: transparent;
+}
+.pp-stairs h3 {
+  margin-bottom: 2px;
+  font-size: 19px;
+}
+.pp-stairs p {
+  color: var(--c-muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.pp-stairs > canvas {
+  position: absolute;
+  top: 0;
+  max-width: none;
+  height: 100%;
+  pointer-events: none;
+}
+.pp-stairs > .s-arcs {
+  top: -40px;
+  height: calc(100% + 40px);
+}
+.s-ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  visibility: hidden;
+  will-change: transform;
+}
+.s-ball.is-on {
+  visibility: visible;
+}
+.s-ball::before,
+.s-ball canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+}
+.s-ball::before {
+  width: calc(var(--r) * 70 / 27);
+  height: calc(var(--r) * 70 / 27);
+  background: url('/home/pencilball.webp') calc(var(--f, 0) * 50%) 0 / 300% 100% no-repeat;
+  content: '';
+}
+.s-ball canvas {
+  width: calc(var(--r) * 76 / 34);
+  max-width: none;
+  height: calc(var(--r) * 76 / 34);
+}
+.s-ball.is-film::before {
+  display: none;
+}
+.pp-who.is-end > .pp-wrap {
+  grid-template-columns: 1fr auto;
+  min-height: 250px;
+}
+.pp-who.is-end h2 {
+  margin: 0;
+  font-size: 34px;
+}
+
+/* ---------- contact */
+.pp-tell {
+  display: grid;
+  grid-template-columns: minmax(0, 600px) minmax(0, 560px);
+  gap: 64px;
+  align-items: start;
+  justify-content: space-between;
+  padding-bottom: 84px;
+}
+.pp-tell form {
+  margin-top: 30px;
+}
+.pp-field {
+  display: block;
+  margin-bottom: 26px;
+}
+.pp-field > span,
+.pp-tell legend {
+  display: block;
+  color: var(--c-muted);
+  font-size: 15px;
+}
+.pp-field input,
+.pp-field textarea {
+  display: block;
+  width: 100%;
+  padding: 6px 0 8px;
+  border: 0;
+  border-bottom: 1.5px solid #8d929b;
+  border-radius: 0;
+  background: linear-gradient(var(--pp-blue), var(--pp-blue)) 100% 100% / 0 2px no-repeat;
+  box-shadow: none;
+  color: var(--c-text);
+  font-size: 18px;
+  line-height: 1.6;
+  transition: background-size 0.5s var(--pp-ease);
+}
+html:not(.lang-ar) .pp-field input,
+html:not(.lang-ar) .pp-field textarea,
+.pp-field [dir='ltr'] {
+  background-position: 0 100%;
+}
+html.lang-ar .pp-field [dir='ltr'] {
+  background-position: 100% 100%;
+  text-align: right;
+}
+.pp-field textarea {
+  resize: vertical;
+}
+.pp-field ::placeholder {
+  color: #767c87;
+  font-size: 16px;
+}
+.pp-field input:focus,
+.pp-field textarea:focus {
+  border-bottom-color: var(--pp-blue);
+  outline: 0;
+  background-size: 100% 2px;
+  box-shadow: none;
+}
+.pp-tell fieldset {
+  margin-bottom: 24px;
+}
+.pp-tell .pp-filter {
+  gap: 0 28px;
+}
+.pp-tell .pp-pick {
+  font-size: 18px;
+}
+.pp-tell .pp-btn {
+  min-width: 132px;
+  cursor: pointer;
+}
+.pp .pp-direct h2 {
+  margin: 30px 0 2px;
+  color: var(--c-muted);
+  font-size: 15px;
+}
+.pp-direct .is-mail {
+  font-size: 20px;
+}
+.pp-direct ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 26px;
+  margin-top: 6px;
+}
+html.lang-ar .pp-direct ul {
+  justify-content: flex-end;
+}
+.pp-direct a {
+  display: inline-block;
+  padding-block: 5px;
+}
+.pp-direct a:hover {
+  color: var(--pp-blue);
+}
+.pp-sent {
+  margin: 22px -40px -14px;
+  padding: 0 40px 40px;
+  clip-path: inset(0);
+}
+.pp-sent[hidden] {
+  display: none;
+}
+.pp-sent .pp-message {
+  margin: 4px 0 0;
+  transition: transform 0.85s cubic-bezier(0.16, 0.84, 0.3, 1);
+}
+.pp-sent.is-up .pp-message {
+  transform: translateY(calc(-100% - 24px));
+}
+.pp-sent .pp-message > .is-face {
+  width: 46px;
+  margin: 0;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+
+/* ---------- smaller screens */
+@media (max-width: 1199.98px) {
+  .pp-me {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 38%);
+    align-items: start;
+  }
+  .pp-offers {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pp-stairs {
+    display: block;
+    max-width: 620px;
+    padding-top: 54px;
+  }
+  .pp-stairs > li {
+    width: calc(100% - (4 - var(--i)) * 34px - 12px);
+    min-height: 106px;
+    margin-top: 0;
+    padding-block: 12px 14px;
+    padding-inline-end: 44px;
+  }
+  .pp-tell {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+    gap: 40px;
+  }
+}
+@media (max-width: 767.98px) {
+  .pp h1 {
+    font-size: 32px;
+  }
+  .pp[data-page] > section.pp-wrap.pp-top,
+  .pp[data-page] > section.pp-wrap.pp-me,
+  .pp[data-page] > section.pp-wrap.pp-tell {
+    padding-top: 14px;
+  }
+  .pp-pick,
+  .pp-tell .pp-pick {
+    font-size: 17px;
+  }
+  .pp-filter,
+  .pp-tell .pp-filter {
+    gap: 0 24px;
+  }
+  .pp-works,
+  .pp-works.is-odd {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .pp-works.is-odd > .is-first {
+    grid-column: auto;
+  }
+  .pp-works .pp-pic,
+  .pp-works.is-odd > .is-first .pp-pic {
+    aspect-ratio: 16 / 9;
+  }
+  .pp-next {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .pp[data-page] > section.pp-wrap.pp-next {
+    padding-block: 72px 60px;
+  }
+  .pp-next h2 {
+    font-size: 30px;
+  }
+  .pp-me {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .pp-me > div:first-child,
+  .pp-tell > * {
+    display: contents;
+  }
+  .pp-me h1 {
+    order: -2;
+  }
+  .pp-portrait {
+    order: -1;
+    margin-top: 20px;
+  }
+  .pp-me .is-big {
+    font-size: 18px;
+  }
+  .pp-me .pp-btn {
+    align-self: flex-start;
+  }
+  .pp-offers {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .pp-offers article {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    gap: 16px;
+  }
+  .pp-offers .pp-pic {
+    aspect-ratio: 1;
+  }
+  .pp-offers h3 {
+    margin-block: 0 4px;
+    font-size: 19px;
+  }
+  .pp-offers li,
+  .pp-tools {
+    font-size: 14px;
+  }
+  .pp-who.is-end > .pp-wrap {
+    grid-template-columns: 1fr;
+    align-content: center;
+  }
+  .pp-who.is-end h2 {
+    font-size: 30px;
+  }
+  .pp-tell {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-bottom: 48px;
+  }
+  .pp-tell h1 {
+    order: 1;
+  }
+  .pp-sent {
+    order: 2;
+  }
+  .pp-tell .pp-frame {
+    order: 3;
+    height: 168px;
+    margin-top: 20px;
+    aspect-ratio: auto;
+  }
+  .pp-tell .pp-frame > * {
+    object-fit: cover;
+    object-position: 50% 62%;
+  }
+  .pp-tell form {
+    order: 4;
+    margin-top: 24px;
+  }
+  .pp-direct {
+    order: 5;
+  }
+}
