@@ -32,4 +32,12 @@ export const caseStudies: Record<string, CaseStudy> = {
     sections: [],
     stills: [],
   },
+  // radd too: src/pages/work/radd.astro
+  radd: {
+    concept: true,
+    client: { en: 'radd, a fictional customer inbox', ar: 'ردّ، منصة خيالية لرسائل العملاء' },
+    film: film('radd', '0:44'),
+    sections: [],
+    stills: [],
+  },
 };

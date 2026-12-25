@@ -8,13 +8,13 @@ import { caseStudies } from '~/data/case-studies';
 import { getEmbedUrl } from '~/utils/media';
 
 export function getStaticPaths() {
-  // nuqta has a page of its own: src/pages/work/nuqta-app.astro
+  // nuqta and radd have pages of their own: src/pages/work/nuqta-app.astro and radd.astro
   return projects
     .map((project, index) => ({
       params: { slug: project.slug },
       props: { project, nextProject: projects[(index + 1) % projects.length] },
     }))
-    .filter((page) => page.params.slug !== 'nuqta-app');
+    .filter((page) => !['nuqta-app', 'radd'].includes(page.params.slug));
 }
 
 interface Props {

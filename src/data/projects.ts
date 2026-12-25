@@ -80,6 +80,22 @@ export const projects: Project[] = [
     media: [],
   },
   {
+    slug: 'radd',
+    title: 'radd',
+    category: 'SaaS launch film, concept',
+    categoryKey: 'motion',
+    year: '2026',
+    role: 'Concept, design and animation',
+    specs: '2D motion design, interface design, animation in code',
+    description:
+      'A 44 second launch film for radd, a fictional inbox that answers customers in their own language. One message becomes thousands, and one reply brings the count back to zero.',
+    featured: true,
+    thumbnail: '/projects/radd/thumb.webp',
+    videoPreview: '/projects/radd/preview.mp4',
+    mediaGap: 'md',
+    media: [],
+  },
+  {
     slug: 'smart-land',
     title: 'Smart Land Group',
     category: 'Company profile and brand design',
