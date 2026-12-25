@@ -548,7 +548,7 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
     const l1 = straight + PI * r + (big ? 0 : back());
     const L = mix(l0, l1, e);
     const pts: P2[] = [];
-    const n = 90;
+    const n = Math.round(clamp(L / 24, 90, 260)); // a longer rope takes more pieces to stay round in the bends
     let x = a;
     let yy = y;
     const h = L / n;
@@ -566,6 +566,12 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
       : big
         ? [60 - a, 360 - a, 660 - a, straight, straight + PI * 145, l1]
         : [60 - a, 360 - a, 660 - a, straight, l1 - 310, l1];
+    // a wide floor has more posts, out to the edge of the screen; on the lower ropes they gather at the loose end
+    for (let i = 1; (far ? -335 - 395 * i : 60 - 300 * i) > xMin - 60; i++) {
+      if (far && u >= 1) break;
+      s0.push(far ? 1975 + 395 * i : -335 - 395 * i - a);
+      s1.push(far ? l1 : 60 - 300 * i - a);
+    }
     const posts = s0.map((v, i) => {
       const s = clamp(mix(v, s1[i], e) / h, 0, n);
       const j = Math.min(n - 1, Math.floor(s));
@@ -929,20 +935,25 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
       const n = Math.ceil(LEN() / 148) + 1;
       const pool = [...crowd];
       let late = 0; // those who come in from outside, one behind the other
-      for (let i = 0; i < n; i++) {
-        const s = place(i);
-        const [x, y, a] = snake(s);
-        let p: Person;
-        if (i === 3) p = hero;
-        else {
+      // everyone takes the nearest place; whoever is left over moves back along the top until the line is full
+      const spots = Array.from({ length: n }, (_, i) => snake(place(i)));
+      const who: (Person | undefined)[] = spots.map(() => undefined);
+      who[3] = hero;
+      for (const reach of [900, 1e9])
+        spots.forEach(([x, y], i) => {
+          if (who[i]) return;
           let best = -1;
-          let far = 900;
+          let far = reach;
           pool.forEach((q, j) => {
             const d = Math.hypot(q.x - x, q.y - y);
             if (d < far) [best, far] = [j, d];
           });
-          p = best >= 0 ? pool.splice(best, 1)[0] : person(Math.min(xMin - 100 - 130 * late++, x - 900), 200);
-        }
+          if (best >= 0) who[i] = pool.splice(best, 1)[0];
+        });
+      for (let i = 0; i < n; i++) {
+        const s = place(i);
+        const [x, y, a] = spots[i];
+        const p = who[i] ?? person(Math.min(xMin - 100 - 130 * late++, x - 900), 200);
         p.s = s;
         p.v = 0;
         p.way = undefined;
@@ -955,7 +966,7 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
           drop(p);
         });
       }
-      pool.forEach((p) => walk(p, xMin - 200, 200, PI, 1.9, () => drop(p)));
+      pool.forEach((p) => walk(p, xMin - 200, 200, PI, Math.max(1.9, 0.7 + (p.x - xMin + 200) / 900), () => drop(p)));
       cart.on = true;
       cartWay = {
         path: cartIn(),
@@ -1005,8 +1016,8 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
     xMin = tall ? 1920 - ph / k : 1920 - pw / k;
     // a long floor holds more people, an upright one fewer and a shorter single line
     const long = Math.max(0, -xMin);
-    full = tall ? 4 : 5 + Math.round(long / 360);
-    most = tall ? 7 : 9 + Math.round(long / 260);
+    full = tall ? 4 : 5 + Math.min(2, Math.round(long / 500));
+    most = tall ? 7 : 9 + Math.min(3, Math.round(long / 500));
     door = tall ? xMin + 330 : 430 - long * 0.55;
     bow = tall ? 630 : 330;
     if (kind === 'one' && !bending) line.forEach((p, i) => (p.s = place(i)));

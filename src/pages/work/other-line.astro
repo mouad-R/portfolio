@@ -115,36 +115,40 @@ const exits = [
         <h2 data-ar={text.pick.ar}>{text.pick.en}</h2>
         <p data-tip data-ar={text.pickSay.ar}>{text.pickSay.en}</p>
       </div>
-      <div class="ol-lanes">
-        <picture>
-          <source media="(max-width: 48rem)" srcset={`${BASE}lanes_tall.webp`} />
-          <img src={`${BASE}lanes.webp`} alt="" loading="lazy" />
-        </picture>
-        <canvas aria-hidden="true"></canvas>
-        {
-          [1, 2, 3].map((n) => (
-            <button type="button" class="lane" data-lane={n - 1} style={`--n:${n - 1}`}>
-              <span class="sr-only" data-ar={`الطابور ${n}`}>{`Line ${n}`}</span>
-            </button>
-          ))
-        }
-      </div>
-      <div class="wrap deck">
-        <div data-when="three">
-          <div class="n" role="status">
-            <span class="d" data-dots aria-hidden="true"></span>
-            <span data-label data-ar={say.start.ar}>{say.start.en}</span>
-            <b data-count></b>
-          </div>
-          <button type="button" class="ol-btn" data-one data-ar={text.toOne.ar}>{text.toOne.en}</button>
+      <div class="stage">
+        <div class="ol-lanes">
+          <picture>
+            <source media="(max-width: 48rem)" srcset={`${BASE}lanes_tall.webp`} />
+            <img src={`${BASE}lanes.webp`} alt="" loading="lazy" />
+          </picture>
+          <canvas aria-hidden="true"></canvas>
+          {
+            [1, 2, 3].map((n) => (
+              <button type="button" class="lane" data-lane={n - 1} style={`--n:${n - 1}`}>
+                <span class="sr-only" data-ar={`الطابور ${n}`}>{`Line ${n}`}</span>
+              </button>
+            ))
+          }
         </div>
-        <div data-when="one" class="is-off">
-          <p>
-            <b data-ar={text.one.ar}>{text.one.en}</b>
-            <span data-ar={text.oneSay.ar}>{text.oneSay.en}</span>
-            <span class="more" data-ar={text.oneMore.ar}>{text.oneMore.en}</span>
-          </p>
-          <button type="button" class="ol-btn" data-three data-ar={text.toThree.ar}>{text.toThree.en}</button>
+        <div class="deck">
+          <div class="wrap">
+            <div data-when="three">
+              <div class="n" role="status">
+                <span class="d" data-dots aria-hidden="true"></span>
+                <span data-label data-ar={say.start.ar}>{say.start.en}</span>
+                <b data-count></b>
+              </div>
+              <button type="button" class="ol-btn" data-one data-ar={text.toOne.ar}>{text.toOne.en}</button>
+            </div>
+            <div data-when="one" class="is-off">
+              <p>
+                <b data-ar={text.one.ar}>{text.one.en}</b>
+                <span data-ar={text.oneSay.ar}>{text.oneSay.en}</span>
+                <span class="more" data-ar={text.oneMore.ar}>{text.oneMore.en}</span>
+              </p>
+              <button type="button" class="ol-btn" data-three data-ar={text.toThree.ar}>{text.toThree.en}</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

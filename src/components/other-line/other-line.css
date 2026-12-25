@@ -186,17 +186,25 @@ html.lang-ar .ol-film h1 {
   visibility: hidden;
 }
 .ol-pick {
-  /* the bar under the game. Header, game and bar together are never taller than the screen */
-  --deck: 6rem;
+  /* the bar under the game, and the title above it: together with the header they fit on one screen */
+  --deck: 5.5rem;
+  --head: 8.25rem;
 }
 .ol-pick .top {
-  padding-bottom: 1.75rem;
+  padding-bottom: 1.5rem;
 }
+/* the bar stays at the foot of the screen for as long as the lines are on it */
 .ol-pick .deck {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--floor);
+}
+.ol-pick .deck .wrap {
   display: grid;
   min-height: var(--deck);
 }
-.ol-pick .deck > div {
+.ol-pick .deck [data-when] {
   grid-area: 1 / 1;
   display: flex;
   align-items: center;
@@ -206,7 +214,7 @@ html.lang-ar .ol-film h1 {
     opacity 0.35s ease,
     transform 0.45s var(--go);
 }
-.ol-pick .deck > .is-off {
+.ol-pick .deck .is-off {
   visibility: hidden;
   opacity: 0;
   transform: translateY(0.75rem);
@@ -262,8 +270,8 @@ html.lang-ar .ol-film h1 {
   overflow: hidden;
   width: 100%;
   aspect-ratio: 1920 / 1060;
-  min-height: 14rem;
-  max-height: calc(100svh - var(--bar) - var(--deck));
+  min-height: min(21rem, 100svh - var(--bar) - var(--deck));
+  max-height: calc(100svh - var(--bar) - var(--deck) - var(--head));
   background: #6e1a42;
 }
 .ol-lanes picture,
@@ -665,7 +673,8 @@ html.lang-ar .ol .to strong {
     gap: 1rem 1.5rem;
   }
   .ol-pick {
-    --deck: 5.5rem;
+    --deck: 5rem;
+    --head: 3.5rem;
   }
   .ol-pick .top {
     padding-bottom: 1.25rem;
@@ -673,7 +682,7 @@ html.lang-ar .ol .to strong {
   .ol-pick .top p {
     min-height: 3.5em;
   }
-  .ol-pick .deck > div {
+  .ol-pick .deck [data-when] {
     gap: 1rem;
   }
   .ol-pick .deck .ol-btn {
@@ -698,7 +707,7 @@ html.lang-ar .ol .to strong {
   }
   .ol-lanes {
     aspect-ratio: 1080 / 1580;
-    min-height: 24rem;
+    min-height: min(24rem, 100svh - var(--bar) - var(--deck));
   }
   .ol-lanes img {
     object-fit: contain;
