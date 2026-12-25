@@ -1,6 +1,6 @@
 /* The works, about and contact pages, in the light look of paper.css. */
 
-.pp-nav [aria-current='page'] {
+.pp-nav [aria-current='page']:not(.pp-cta) {
   text-decoration: underline;
   text-decoration-color: var(--pp-blue);
   text-decoration-thickness: 2px;

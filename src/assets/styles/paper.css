@@ -13,6 +13,7 @@ html[data-theme='paper'] {
   --u: min(1px, 100vw / 1440);
   color-scheme: light;
   font-size: 16px;
+  scroll-padding-top: 68px;
 }
 html[data-theme='paper'] body {
   background-image: radial-gradient(90vw 760px at 82% 0, rgb(255 255 255 / 75%), transparent), url('/home/paper.webp');
@@ -77,20 +78,63 @@ html:not(.lang-ar) .ol-ar {
 }
 
 /* ---------- header, buttons, footer */
+.pp-bar-room {
+  position: relative;
+  z-index: 40;
+  height: 92px;
+}
+/* --q: 0 at the top of the page, 1 once the header is low. --drop: how much lower it gets. Set by scripts/bar.ts */
+.pp-bar {
+  --q: 0;
+  --paper: 0;
+  --drop: 34px;
+  position: absolute;
+  isolation: isolate;
+  inset: 0 0 auto;
+  height: 92px;
+  pointer-events: none;
+}
+.pp-bar.is-set {
+  position: fixed;
+}
+/* the sheet of the page itself, so the header has no edge of its own; the light of the first screen stays up there */
+.pp-bar::before,
+.pp-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-bg) url('/home/paper.webp') 0 0 / 220px;
+  opacity: var(--paper);
+  transform: translateY(calc(var(--q) * var(--drop) * -1));
+}
+.pp-bar::after {
+  background: radial-gradient(90vw 760px at 82% 0, rgb(255 255 255 / 75%), transparent);
+  opacity: calc(var(--paper) * (1 - var(--q)));
+}
 .pp-header {
   position: relative;
-  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 92px;
+  height: 100%;
+  transform: translateY(calc(var(--q) * var(--drop) / -2));
+}
+.pp-bar a,
+.pp-bar button {
+  pointer-events: auto;
 }
 .pp-brand {
   display: flex;
   align-items: center;
   gap: 12px;
   font-size: 19px;
+  transform: scale(calc(1 - 0.14 * var(--q)));
+  transform-origin: 0 50%;
+}
+.lang-ar .pp-brand {
+  transform-origin: 100% 50%;
 }
 .pp-brand img {
   width: auto;
@@ -98,11 +142,47 @@ html:not(.lang-ar) .ol-ar {
 }
 .pp-nav {
   display: flex;
+  align-items: center;
   gap: 32px;
 }
 .pp-nav > * {
   padding-block: 9px;
   cursor: pointer;
+}
+.pp-nav [aria-current='page'] {
+  color: var(--pp-blue);
+}
+/* outlined like a drawing; it fills with colour on hover and on its own page */
+.pp-nav .pp-cta {
+  position: relative;
+  overflow: hidden;
+  padding: 5px 16px;
+  border: 1.3px solid var(--pp-blue);
+  border-radius: 3px;
+  color: var(--pp-blue);
+}
+.pp-cta > [aria-hidden] {
+  position: absolute;
+  inset: -2px;
+  display: grid;
+  place-items: center;
+  background: var(--pp-blue);
+  color: #fff;
+  clip-path: circle(0 at 50% 100%);
+  transition: clip-path 0.45s var(--pp-ease);
+}
+.pp-cta:is(:hover, [aria-current]) > [aria-hidden] {
+  clip-path: circle(120% at 50% 100%);
+}
+
+/* a pencil line where the page goes under the header */
+.pp-rail {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 50%;
+  height: 8px;
+  opacity: var(--q);
+  transform: translate(-50%, calc(var(--q) * var(--drop) * -1));
 }
 .pp-nav a:hover,
 .pp-nav button:hover,
@@ -854,8 +934,15 @@ html:not(.lang-ar) .pp-night {
 }
 
 @media (max-width: 767.98px) {
-  .pp-header {
+  html[data-theme='paper'] {
+    scroll-padding-top: 64px;
+  }
+  .pp-bar-room,
+  .pp-bar {
     height: 76px;
+  }
+  .pp-bar {
+    --drop: 22px;
   }
   .pp-brand {
     gap: 9px;
@@ -865,8 +952,11 @@ html:not(.lang-ar) .pp-night {
     height: 30px;
   }
   .pp-nav {
-    gap: clamp(12px, 4.2vw, 20px);
+    gap: clamp(10px, 3.8vw, 20px);
     font-size: 15px;
+  }
+  .pp-nav .pp-cta {
+    padding: 4px clamp(8px, 3vw, 14px);
   }
   .pp h2 {
     margin-bottom: 18px;
@@ -994,7 +1084,8 @@ html:not(.lang-ar) .pp-night {
 @media (prefers-reduced-motion: reduce) {
   .pp *,
   .pp *::before,
-  .pp *::after {
+  .pp *::after,
+  .pp-bar * {
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }

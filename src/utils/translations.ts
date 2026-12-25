@@ -239,7 +239,7 @@ export const translations: Record<Lang, Record<string, string>> = {
   },
   ar: {
     // Home page. Headings are also drawn as outlines: after changing one, run scripts/home/type.swift
-    'home.brand': 'معاد رويني',
+    'home.brand': 'معاذ رويني',
     'home.brandad': 'إعلان لعلامة تجارية',
     'home.event': 'افتتاح فعالية',
     'home.explain': 'شرح فكرة أو خدمة',
@@ -298,7 +298,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     'home.now': 'الآن',
     'home.reply': 'تم، هذه النسخة الجديدة',
     'home.bio':
-      'أنا معاد رويني، مصمم موشن وصانع أفلام من الجزائر العاصمة. أتولى المشروع من الفكرة والتصوير إلى المونتاج والتلوين والموشن.',
+      'أنا معاذ رويني، مصمم موشن وصانع أفلام من الجزائر العاصمة. أتولى المشروع من الفكرة والتصوير إلى المونتاج والتلوين والموشن.',
 
     'footer.location': 'الجزائر العاصمة، الجزائر',
     'footer.tagline': 'مصمم موشن وصانع أفلام من الجزائر العاصمة، أعمل مع عملاء من كل مكان.',
@@ -308,8 +308,8 @@ export const translations: Record<Lang, Record<string, string>> = {
     'hero.playReel': 'شاهد الشوريل',
     'hero.lead':
       'مصمم موشن وصانع أفلام بخبرة 11 سنة. أصنع أفلام الإطلاق والموشن جرافيك والهويات البصرية، من الفكرة الأولى حتى التلوين النهائي.',
-    'hero.name': 'معاد رويني',
-    'brand.name': 'معاد رويني',
+    'hero.name': 'معاذ رويني',
+    'brand.name': 'معاذ رويني',
     // Nav
     'nav.work': 'الأعمال',
     'nav.about': 'عني',
@@ -407,7 +407,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     // About Page
     'about.badge': 'مصمم موشن ومخرج بصري',
     'about.title': 'أحوّل الأفكار إلى صور تتحرك.',
-    'about.bio1': 'أنا معاد رويني، مصمم موشن وصانع أفلام من الجزائر العاصمة، أعمل في الإنتاج البصري منذ 11 سنة.',
+    'about.bio1': 'أنا معاذ رويني، مصمم موشن وصانع أفلام من الجزائر العاصمة، أعمل في الإنتاج البصري منذ 11 سنة.',
     'about.bio2':
       'أتولى المشاريع من البداية إلى النهاية: من الفكرة والتصوير إلى المونتاج والتلوين والموشن جرافيك والتصميم ثلاثي الأبعاد والجرافيك، ليخرج العمل متناسقاً من أول لقطة إلى آخرها.',
     'about.bio3':

@@ -1,5 +1,5 @@
 ---
-// Header of the light pages: part of the page, not fixed over it.
+// Header of the light pages. It follows the visitor down the page and gets lower (scripts/bar.ts).
 import { Image } from 'astro:assets';
 import logo from '~/assets/icons/logo.svg';
 import Outline from './Outline.astro';
@@ -9,27 +9,42 @@ const t = translations.en;
 const links = [
   { href: '/work', key: 'nav.work' },
   { href: '/about', key: 'nav.about' },
-  { href: '/contact', key: 'home.contact' },
 ];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const here = (href: string) => (path === href ? 'page' : undefined);
 ---
 
-<header class="pp-header pp-wrap">
-  <a href="/" class="pp-brand">
-    <Image src={logo} alt="" height={34} width={28} loading="eager" />
-    <Outline id="brand" />
-  </a>
-  <nav class="pp-nav" aria-label="Main">
-    {
-      links.map((l) => (
-        <a href={l.href} data-i18n={l.key} aria-current={path === l.href ? 'page' : undefined}>
-          {t[l.key]}
+<div class="pp-bar-room">
+  <div class="pp-bar">
+    <header class="pp-header pp-wrap">
+      <a href="/" class="pp-brand">
+        <Image src={logo} alt="" height={34} width={28} loading="eager" />
+        <Outline id="brand" />
+      </a>
+      <nav class="pp-nav" aria-label="Main">
+        {
+          links.map((l) => (
+            <a href={l.href} data-i18n={l.key} aria-current={here(l.href)}>
+              {t[l.key]}
+            </a>
+          ))
+        }
+        <a href="/contact" class="pp-cta" aria-current={here('/contact')}>
+          <span data-i18n="home.contact">{t['home.contact']}</span>
+          <span data-i18n="home.contact" aria-hidden="true">{t['home.contact']}</span>
         </a>
-      ))
-    }
-    <button type="button" class="lang-toggle-btn">
-      <span class="lang-label-ar" lang="ar">العربية</span>
-      <span class="lang-label-en hidden" lang="en">English</span>
-    </button>
-  </nav>
-</header>
+        <button type="button" class="lang-toggle-btn">
+          <span class="lang-label-ar" lang="ar">العربية</span>
+          <span class="lang-label-en hidden" lang="en">English</span>
+        </button>
+      </nav>
+    </header>
+    <canvas class="pp-rail" aria-hidden="true"></canvas>
+  </div>
+</div>
+
+<script>
+  import { initBar } from '~/scripts/bar';
+  initBar();
+  document.addEventListener('astro:page-load', initBar);
+</script>

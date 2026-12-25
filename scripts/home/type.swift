@@ -5,7 +5,7 @@ import Foundation
 
 let regular = "thmanyahserifdisplay-Regular", medium = "thmanyahserifdisplay-Medium", bold = "thmanyahserifdisplay-Bold"
 let items: [(String, String, [String], [String])] = [
-  ("brand", medium, ["معاد رويني"], ["Mouad Rouini"]),
+  ("brand", medium, ["معاذ رويني"], ["Mouad Rouini"]),
   ("h1", medium, ["أصنع أفلامًا تطلق منتجك،", "من أول رسم إلى آخر لقطة."], ["I make films that launch", "your product, from first", "sketch to last shot."]),
   ("want", medium, ["ماذا تريد أن تصنع؟"], ["What do you want to make?"]),
   ("featured", medium, ["أعمال مميزة"], ["Featured work"]),
