@@ -35,7 +35,7 @@ html.lang-ar .ol {
   font-family: var(--font-ar-display);
   line-height: 1.75;
 }
-html.lang-ar .ol :is(p, dd, dt, small, .tag, .score, .ol-btn) {
+html.lang-ar .ol :is(p, dd, dt, small, .tag, .ol-btn) {
   font-family: inherit;
 }
 .ol h1,
@@ -182,25 +182,54 @@ html.lang-ar .ol-film h1 {
 }
 
 /* ───── Pick a line ───── */
-.ol:not(.is-live) .score {
+.ol:not(.is-live) .deck {
   visibility: hidden;
 }
+.ol-pick {
+  /* the bar under the game. Header, game and bar together are never taller than the screen */
+  --deck: 6rem;
+}
 .ol-pick .top {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem 3rem;
-  min-height: 7.5rem;
   padding-bottom: 1.75rem;
 }
-.ol-pick .top[hidden] {
-  display: none;
+.ol-pick .deck {
+  display: grid;
+  min-height: var(--deck);
 }
-.ol-pick .score {
+.ol-pick .deck > div {
+  grid-area: 1 / 1;
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s var(--go);
+}
+.ol-pick .deck > .is-off {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s var(--go),
+    visibility 0s 0.45s;
+}
+.ol-pick .deck .ol-btn {
   flex: none;
-  align-items: flex-end;
-  gap: 1.75rem;
+}
+.ol-pick .deck p {
+  color: #ffe3d0;
+  line-height: 1.5;
+}
+.ol-pick .deck .more {
+  margin-inline-start: 0.3em;
+}
+.ol-pick .deck p b {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cream);
 }
 .ol-pick .n {
   font-size: 0.9375rem;
@@ -233,7 +262,8 @@ html.lang-ar .ol-film h1 {
   overflow: hidden;
   width: 100%;
   aspect-ratio: 1920 / 1060;
-  max-height: calc(100svh - var(--bar));
+  min-height: 14rem;
+  max-height: calc(100svh - var(--bar) - var(--deck));
   background: #6e1a42;
 }
 .ol-lanes picture,
@@ -634,23 +664,31 @@ html.lang-ar .ol .to strong {
     grid-template-columns: 1fr 1fr;
     gap: 1rem 1.5rem;
   }
+  .ol-pick {
+    --deck: 5.5rem;
+  }
   .ol-pick .top {
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    min-height: 14rem;
-    padding-bottom: 1.4rem;
+    padding-bottom: 1.25rem;
   }
-  .ol-pick .score {
-    justify-content: space-between;
+  .ol-pick .top p {
+    min-height: 3.5em;
+  }
+  .ol-pick .deck > div {
     gap: 1rem;
-    min-height: 4.7rem;
-    margin-top: auto;
   }
-  .ol-pick .score .ol-btn {
-    flex: none;
+  .ol-pick .deck .ol-btn {
     padding-inline: 1.1rem;
     font-size: 0.9375rem;
+  }
+  .ol-pick .deck p {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+  .ol-pick .deck p b {
+    font-size: 0.9375rem;
+  }
+  .ol-pick .deck .more {
+    display: none;
   }
   .ol-pick .n {
     font-size: 0.875rem;
@@ -659,16 +697,17 @@ html.lang-ar .ol .to strong {
     flex-wrap: wrap;
   }
   .ol-lanes {
-    aspect-ratio: 1080 / 1880;
-    max-height: none;
+    aspect-ratio: 1080 / 1580;
+    min-height: 24rem;
   }
   .ol-lanes img {
+    object-fit: contain;
     object-position: top;
   }
   .ol-lanes .lane {
-    inset-inline: calc(3.7% + var(--n) * 31.5%) auto;
+    inset-inline: calc(var(--from, 3%) + var(--n) * var(--each, 31.5%)) auto;
     top: 0;
-    width: 31.5%;
+    width: var(--each, 31.5%);
     height: 100%;
   }
   .ol-sound .roll {
@@ -740,5 +779,12 @@ html.lang-ar .ol .to strong {
   .ol *,
   .ol *::before {
     transition: none !important;
+  }
+}
+
+/* the shortest phones keep only the headline beside the button */
+@media (max-width: 48rem) and (max-height: 37.5rem) {
+  .ol-pick .deck p span {
+    display: none;
   }
 }

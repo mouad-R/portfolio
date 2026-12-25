@@ -80,7 +80,8 @@ export function start(root: HTMLElement): () => void {
     scene.one(one);
     if (scene.mode() === before && one) return;
     if (from.getAttribute('aria-disabled') === 'true' || still) {
-      for (const el of all<HTMLElement>('[data-when]')) el.hidden = (el.dataset.when === 'one') !== one;
+      for (const el of all<HTMLElement>('[data-when]'))
+        el.classList.toggle('is-off', (el.dataset.when === 'one') !== one);
       lanes.forEach((b) => (b.hidden = one));
       to.focus({ preventScroll: true });
     }

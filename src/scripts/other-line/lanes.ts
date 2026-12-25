@@ -6,8 +6,6 @@ const BASE = '/projects/other-line/';
 const LANES = [200, 540, 880];
 const FRONT = 1580; // where the first in line stands
 const GAP = 140;
-const FULL = 5; // people in a line between two rounds
-const DOOR = 430; // where the hero waits before he has chosen
 const TOP = 10;
 const BOTTOM = 1070;
 const C = {
@@ -140,31 +138,38 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
   let rtl = false;
   let k = 1; // pixels for one unit of the film
   let xMin = 0;
+  let side = 0; // room beside the three lines when the upright view is scaled down to fit the screen
+  // what depends on the shape of the screen
+  let full = 5; // people in a line between two rounds
+  let most = 9; // and while it runs
+  let door = 430; // where the hero waits before he has chosen
+  let bow = 330; // where the single line turns for the second time
   let pw = 0;
   let ph = 0;
   let at = 60; // the page margin, where the numbers stand
   let ground: HTMLCanvasElement[] = [];
   const view = (c: CanvasRenderingContext2D) => {
-    if (tall) c.setTransform(0, -k, rtl ? -k : k, 0, rtl ? 1080 * k : 0, 1920 * k);
+    if (tall) c.setTransform(0, -k, rtl ? -k : k, 0, rtl ? 1080 * k + side : side, 1920 * k);
     else c.setTransform(rtl ? -k : k, 0, 0, k, rtl ? 1920 * k : -xMin * k, -TOP * k);
   };
   const toScreen = (x: number, y: number): P2 =>
-    tall ? [(rtl ? 1080 - y : y) * k, (1920 - x) * k] : [(rtl ? 1920 - x : x - xMin) * k, (y - TOP) * k];
+    tall ? [(rtl ? 1080 - y : y) * k + side, (1920 - x) * k] : [(rtl ? 1920 - x : x - xMin) * k, (y - TOP) * k];
 
   /* ───── The single line: along the top, round, back, round, and out to the counters ───── */
   const ARC = PI * 170;
   const run1 = () => 960 - xMin + 100;
-  const LEN = () => run1() + ARC + 630 + ARC + 850;
+  const back = () => 960 - bow;
+  const LEN = () => run1() + ARC + back() + ARC + 1180 - bow;
   const snake = (s: number): [number, number, number] => {
     let d = s - run1();
     if (d <= 0) return [960 + d, 200, 0];
     if (d <= ARC) return [960 + 170 * Math.sin(d / 170), 370 - 170 * Math.cos(d / 170), d / 170];
     d -= ARC;
-    if (d <= 630) return [960 - d, 540, PI];
-    d -= 630;
-    if (d <= ARC) return [330 - 170 * Math.sin(d / 170), 710 - 170 * Math.cos(d / 170), PI - d / 170];
+    if (d <= back()) return [960 - d, 540, PI];
+    d -= back();
+    if (d <= ARC) return [bow - 170 * Math.sin(d / 170), 710 - 170 * Math.cos(d / 170), PI - d / 170];
     d -= ARC;
-    return [330 + d, 880, 0];
+    return [bow + d, 880, 0];
   };
   const place = (i: number) => LEN() - 24 - i * 148;
 
@@ -201,11 +206,13 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
     look = (look + 3) % 8;
     return { look, x, y, a: 0, peek: 0, v: 0, s: 0, steps: x * 0.7 + y, wait: 0, under: false, ox: 0, oy: 0 };
   };
-  const hero: Person = { ...person(DOOR, LANES[1]), look: 8 };
+  const hero: Person = { ...person(door, LANES[1]), look: 8 };
   loose.push(hero);
-  LANES.forEach((y, l) => {
-    for (let i = 0; i < FULL - (l === 2 ? 1 : 0); i++) queue[l].push(person(FRONT - i * GAP, y));
-  });
+  let met = false; // the first crowd comes once, as large as the screen allows
+  const gather = () =>
+    LANES.forEach((y, l) => {
+      for (let i = 0; i < full - (l === 2 ? 1 : 0); i++) queue[l].push(person(FRONT - i * GAP, y));
+    });
 
   const busy = () => !settled || bending !== 0;
 
@@ -244,7 +251,7 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
       p.a = 0;
       if (kind === 'three') {
         p.y = LANES[1];
-        send(p, new Way([p.x, p.y], [p.x + 100, p.y], [DOOR - 100, p.y], [DOOR, p.y]), 1.5, () => (p.way = undefined));
+        send(p, new Way([p.x, p.y], [p.x + 100, p.y], [door - 100, p.y], [door, p.y]), 1.5, () => (p.way = undefined));
       } else {
         drop(p);
         join(p);
@@ -337,9 +344,9 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
       }
       // the hero comes back in behind the last newcomer of the middle line, however long it has grown
       if (p === hero && w.t === 0 && p.x < xMin && kind === 'three' && !bending) {
-        if (queue[1].some((q, i) => q.x < DOOR + 170 && q.x < FRONT - i * GAP - 60)) continue;
-        const door = Math.min(DOOR, FRONT - queue[1].length * GAP - 20);
-        w.path = new Way([p.x, p.y], [p.x + 100, p.y], [door - 100, p.y], [door, p.y]);
+        if (queue[1].some((q, i) => q.x < door + 170 && q.x < FRONT - i * GAP - 60)) continue;
+        const spot = Math.min(door, FRONT - queue[1].length * GAP - 20);
+        w.path = new Way([p.x, p.y], [p.x + 100, p.y], [spot - 100, p.y], [spot, p.y]);
       }
       w.t += dt / w.dur;
       const e = soft(w.t) * 0.55 + 0.45 * (0.5 - 0.5 * Math.cos(PI * clamp(w.t)));
@@ -369,9 +376,9 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
       const rush = going && l === fastest;
       const crawl = going && l === slow;
       if (rush)
-        while (q.length < 9 && round < 2.9) q.push(person(Math.min(xMin - 90, (q[q.length - 1]?.x ?? 0) - 190), y));
+        while (q.length < most && round < 2.9) q.push(person(Math.min(xMin - 90, (q[q.length - 1]?.x ?? 0) - 190), y));
       else if (!going && !q.includes(hero))
-        while (q.length < FULL) q.push(person(Math.min(xMin - 90, (q[q.length - 1]?.x ?? 0) - GAP), y));
+        while (q.length < full) q.push(person(Math.min(xMin - 90, (q[q.length - 1]?.x ?? 0) - GAP), y));
       q.forEach((p, i) => {
         if (p.way) return;
         const ahead = q[i - 1];
@@ -533,12 +540,12 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
   /* ───── Ropes: each one keeps its length and swings about one end ───── */
   const rope = (big: boolean, far: boolean, u: number) => {
     const e = soft(u);
-    const a = far ? mix(-350, 110, soft(u * 1.25)) : xMin - 100;
+    const a = far ? mix(bow - 680, bow - 220, soft(u * 1.25)) : xMin - 100;
     const y = big ? mix(30, 80, e) : mix(370, 320, e);
     const r = big ? 290 : 50;
-    const straight = 960 - (far ? 110 : a);
+    const straight = 960 - (far ? bow - 220 : a);
     const l0 = far ? 1640 - xMin + 100 : 1640 - a;
-    const l1 = straight + PI * r + (big ? 0 : 630);
+    const l1 = straight + PI * r + (big ? 0 : back());
     const L = mix(l0, l1, e);
     const pts: P2[] = [];
     const n = 90;
@@ -546,7 +553,7 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
     let yy = y;
     const h = L / n;
     for (let i = 0; i <= n; i++) {
-      pts.push(far ? [1290 - x, 1080 - yy] : [x, yy]);
+      pts.push(far ? [960 + bow - x, 1080 - yy] : [x, yy]);
       const t = e * PI * clamp(((i + 0.5) * h - straight) / (PI * r));
       x += Math.cos(t) * h;
       yy += Math.sin(t) * h;
@@ -554,8 +561,8 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
     const s0 = far ? [0, 395, 790, 1185, 1580, 1975] : [-335, 60, 455, 850, 1245, 1640].map((v) => v - a);
     const s1 = far
       ? big
-        ? [0, 285, 565, 850, 850 + PI * 145, l1]
-        : [0, 285, 565, 850, l1 - 310, l1]
+        ? [0, straight / 3, (straight * 2) / 3, straight, straight + PI * 145, l1]
+        : [0, straight / 3, (straight * 2) / 3, straight, l1 - back() / 2, l1]
       : big
         ? [60 - a, 360 - a, 660 - a, straight, straight + PI * 145, l1]
         : [60 - a, 360 - a, 660 - a, straight, l1 - 310, l1];
@@ -610,7 +617,7 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
       view(c);
       const x0 = xMin - 20;
       c.fillStyle = C.floor;
-      c.fillRect(x0, -10, 2000 - x0, 1100);
+      c.fillRect(x0, -400, 2000 - x0, 1880);
       if (!one) for (const y of LANES) box(c, x0, y - 150, 1650 - x0, 300, 0, C.lane);
       else {
         c.strokeStyle = C.lane;
@@ -619,8 +626,8 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
         c.moveTo(x0, 200);
         c.lineTo(960, 200);
         c.arc(960, 370, 170, -PI / 2, PI / 2);
-        c.lineTo(330, 540);
-        c.arc(330, 710, 170, -PI / 2, PI / 2, true);
+        c.lineTo(bow, 540);
+        c.arc(bow, 710, 170, -PI / 2, PI / 2, true);
         c.lineTo(1180, 880);
         c.stroke();
       }
@@ -631,7 +638,7 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
       g.addColorStop(0.45, 'rgb(40 4 26 / .08)');
       g.addColorStop(1, 'rgb(40 4 26 / 0)');
       c.fillStyle = g;
-      c.fillRect(x0, -10, 2000 - x0, 1100);
+      c.fillRect(x0, -400, 2000 - x0, 1880);
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.fillStyle = c.createPattern(grain, 'repeat')!;
       c.fillRect(0, 0, pw, ph);
@@ -731,7 +738,7 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
       ctx.textBaseline = 'alphabetic';
       ctx.textAlign = tall ? 'center' : rtl ? 'right' : 'left';
       LANES.forEach((y, l) => {
-        const [sx, sy] = toScreen(tall ? 100 : 0, y);
+        const [sx, sy] = toScreen(tall ? xMin + 60 : 0, y);
         ctx.fillStyle = `rgb(${ink[l].map(Math.round).join(' ')} / ${1 - u})`;
         ctx.fillText(String(l + 1), tall ? sx : rtl ? pw - at : at, sy + size * (tall ? 0 : 0.35));
       });
@@ -756,7 +763,7 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
       ctx.fill();
       ctx.clip();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      const [sx, sy] = toScreen(tall ? 100 : 0, y);
+      const [sx, sy] = toScreen(tall ? xMin + 60 : 0, y);
       const size = tall ? 176 * k : 168 * k;
       ctx.fillStyle = `rgb(${ink[l].map(Math.round).join(' ')})`;
       ctx.fillText(String(l + 1), tall ? sx : rtl ? pw - at : at, sy + size * (tall ? 0 : 0.35));
@@ -921,6 +928,7 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
       line = [];
       const n = Math.ceil(LEN() / 148) + 1;
       const pool = [...crowd];
+      let late = 0; // those who come in from outside, one behind the other
       for (let i = 0; i < n; i++) {
         const s = place(i);
         const [x, y, a] = snake(s);
@@ -933,7 +941,7 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
             const d = Math.hypot(q.x - x, q.y - y);
             if (d < far) [best, far] = [j, d];
           });
-          p = best >= 0 ? pool.splice(best, 1)[0] : person(Math.min(xMin - 100, x - 900), 200);
+          p = best >= 0 ? pool.splice(best, 1)[0] : person(Math.min(xMin - 100 - 130 * late++, x - 900), 200);
         }
         p.s = s;
         p.v = 0;
@@ -963,7 +971,7 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
       const crowd = [...line, ...taken.filter((p): p is Person => !!p?.way?.dots)].filter((p) => p !== hero);
       taken.fill(null);
       line = [];
-      const spots = LANES.flatMap((y, l) => Array.from({ length: FULL }, (_, i) => ({ l, i, x: FRONT - i * GAP, y })));
+      const spots = LANES.flatMap((y, l) => Array.from({ length: full }, (_, i) => ({ l, i, x: FRONT - i * GAP, y })));
       const pool = [...crowd].filter((p) => !p.way || p.way.dots);
       spots.forEach((o) => {
         let best = 0;
@@ -982,7 +990,7 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
         walk(p, xMin - 220, p.y < 370 ? 200 : 540, PI, 0.7 + Math.max(0, p.x - xMin + 220) / 760, () => drop(p))
       );
       hero.wait = 0;
-      walk(hero, DOOR, LANES[1], 0, 1.4 + Math.hypot(hero.x - DOOR, hero.y - 540) / 900, () => (hero.way = undefined));
+      walk(hero, door, LANES[1], 0, 1.4 + Math.hypot(hero.x - door, hero.y - 540) / 900, () => (hero.way = undefined));
       clear(1);
       cartWay = { path: cartIn(), t: 0, dur: 2.2, back: true };
     }
@@ -991,6 +999,23 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
   };
 
   /* ───── Size, clock and life ───── */
+  const shape = () => {
+    k = tall ? Math.min(pw / 1080, ph / 1580) : ph / (BOTTOM - TOP);
+    side = tall ? (pw - 1080 * k) / 2 : 0;
+    xMin = tall ? 1920 - ph / k : 1920 - pw / k;
+    // a long floor holds more people, an upright one fewer and a shorter single line
+    const long = Math.max(0, -xMin);
+    full = tall ? 4 : 5 + Math.round(long / 360);
+    most = tall ? 7 : 9 + Math.round(long / 260);
+    door = tall ? xMin + 330 : 430 - long * 0.55;
+    bow = tall ? 630 : 330;
+    if (kind === 'one' && !bending) line.forEach((p, i) => (p.s = place(i)));
+    if (kind === 'three' && !bending && settled && loose.includes(hero) && !hero.way) hero.x = door;
+    // the buttons over the canvas lie exactly on the three lines
+    const dot = pw / Math.max(1, canvas.clientWidth);
+    canvas.parentElement?.style.setProperty('--from', `${(side + 30 * k) / dot}px`);
+    canvas.parentElement?.style.setProperty('--each', `${(340 * k) / dot}px`);
+  };
   const fit = () => {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
@@ -1000,8 +1025,9 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
     rtl = document.documentElement.dir === 'rtl';
     pw = canvas.width = Math.round(w * dpr);
     ph = canvas.height = Math.round(h * dpr);
-    k = tall ? pw / 1080 : ph / (BOTTOM - TOP);
-    xMin = tall ? 1920 - ph / k : 1920 - pw / k;
+    shape();
+    if (!met) gather();
+    met = true;
     at = (parseFloat(getComputedStyle(canvas).textIndent) || 30) * dpr;
     paintGround();
     draw();
@@ -1017,8 +1043,8 @@ export function createLanes(canvas: HTMLCanvasElement, still: boolean, on: Event
   const loop = (t: number) => {
     const dt = Math.min(1 / 30, (t - last) / 1000 || 1 / 60);
     last = t;
-    if (dt > 0) step(dt);
-    draw();
+    if (dt > 0 && met) step(dt);
+    if (met) draw();
     raf = requestAnimationFrame(loop);
   };
   const font = document.fonts.load(`900 40px 'Cabinet Grotesk'`, '123').catch(() => []);

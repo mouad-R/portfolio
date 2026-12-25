@@ -14,10 +14,8 @@ export const text = {
   ),
   toOne: b('Make it one line', 'اجعلها طابوراً واحداً'),
   one: b('Now there is no wrong line', 'الآن لا يوجد طابور خاطئ'),
-  oneSay: b(
-    'Whoever comes first goes first. Even the customer with the huge cart can’t hold you up.',
-    'من يصل أولاً يُخدم أولاً. حتى صاحب العربة الكبيرة لا يؤخّرك.'
-  ),
+  oneSay: b('Whoever comes first goes first.', 'من يصل أولاً يُخدم أولاً.'),
+  oneMore: b('Even the customer with the huge cart can’t hold you up.', 'حتى صاحب العربة الكبيرة لا يؤخّرك.'),
   toThree: b('Back to three lines', 'أعدها ثلاثة طوابير'),
   sound: b('Every line has its instrument', 'لكل طابور آلة موسيقية'),
   soundSay: b(
