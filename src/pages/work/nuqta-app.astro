@@ -4,9 +4,9 @@ export const prerender = true;
 import Layout from '~/layouts/PageLayout.astro';
 import { projects } from '~/data/projects';
 import { projectsAr } from '~/data/projects-ar';
+import { caseStudies } from '~/data/case-studies';
 import { panels, sets, wave } from '~/components/nuqta/content';
 import path from '~/components/nuqta/path.json';
-import '~/components/nuqta/base.css';
 import '~/components/nuqta/nuqta.css';
 
 const SLUG = 'nuqta-app';
@@ -15,7 +15,7 @@ const index = projects.findIndex((p) => p.slug === SLUG);
 const project = projects[index];
 const next = projects[(index + 1) % projects.length];
 const ar = projectsAr[SLUG];
-const film = { src: `${BASE}film.mp4`, poster: `${BASE}poster.jpg` };
+const film = caseStudies[SLUG].film!;
 
 const metadata = {
   title: `${project.title} · Mouad Rouini`,
@@ -294,10 +294,7 @@ const facts = [
     </section>
 
     <section class="wrap pt-10 pb-24 md:pb-32">
-      <p
-        class="t-small muted max-w-[30rem]"
-        data-ar="مشروع مفاهيمي. فيلم أنجزته بمبادرة مني لعلامة تجارية خيالية، لأُظهر كيف أتعامل مع طلب من هذا النوع."
-      >
+      <p class="t-small muted max-w-[30rem]" data-i18n="work.conceptNote">
         Concept project. A self-initiated film for a fictional brand, made to show how I would approach a brief like
         this.
       </p>

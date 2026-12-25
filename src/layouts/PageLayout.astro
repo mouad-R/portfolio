@@ -14,7 +14,6 @@ export interface Props {
 const { metadata } = Astro.props;
 
 import CinematicOverlay from '~/components/CinematicOverlay.astro';
-import QuickActionsDock from '~/components/common/QuickActionsDock.astro';
 ---
 
 <Layout metadata={metadata}>
@@ -34,5 +33,4 @@ import QuickActionsDock from '~/components/common/QuickActionsDock.astro';
   </main>
   {Astro.slots.has('footer') ? <slot name="footer" /> : <Footer {...footerData} />}
   <CinematicOverlay />
-  <QuickActionsDock />
 </Layout>

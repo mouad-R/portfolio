@@ -8,395 +8,215 @@ import { translations } from '~/utils/translations';
 const t = translations.en;
 
 const metadata = {
-  title: 'Contact — Mouad Rouini',
-  description:
-    'Start a project with Mouad Rouini: motion graphics, commercial films, color grading, 3D or brand design.',
+  title: 'Contact · Mouad Rouini',
+  description: 'Start a project with Mouad Rouini: motion graphics, brand films, color grading, 3D or brand design.',
 };
 
 // `value` is what arrives in the email (always English); `key` is the on-screen label (translated).
-const serviceOptions = [1, 2, 3, 4, 5].map((n) => ({
-  value: t[`contact.opt.service.${n}`],
-  key: `contact.opt.service.${n}`,
-}));
-
-const budgetOptions = [
-  { value: '< $2,000' },
-  { value: '$2,000 – $5,000' },
-  { value: '$5,000 – $10,000' },
-  { value: '$10,000+' },
-  { value: t['contact.opt.budget.5'], key: 'contact.opt.budget.5' },
+const groups = [
+  {
+    name: 'service',
+    label: 'contact.serviceLabel',
+    checked: 0,
+    options: [1, 2, 3, 4, 5].map((n) => ({ value: t[`contact.opt.service.${n}`], key: `contact.opt.service.${n}` })),
+  },
+  {
+    name: 'budget',
+    label: 'contact.budgetLabel',
+    checked: 4,
+    options: [1, 2, 3, 4, 5].map((n) => ({ value: t[`contact.opt.budget.${n}`], key: `contact.opt.budget.${n}` })),
+  },
+  {
+    name: 'timeline',
+    label: 'contact.timelineLabel',
+    checked: 1,
+    options: [1, 2, 3].map((n) => ({ value: t[`contact.opt.timeline.${n}`], key: `contact.opt.timeline.${n}` })),
+  },
 ];
-
-const timelineOptions = [1, 2, 3].map((n) => ({
-  value: t[`contact.opt.timeline.${n}`],
-  key: `contact.opt.timeline.${n}`,
-}));
-
-const defaultBudget = budgetOptions.length - 1; // "Not sure yet"
-const defaultTimeline = 1;
 ---
 
 <Layout metadata={metadata}>
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-20 pb-28 md:pt-32">
-    <!-- Header -->
-    <div class="max-w-3xl mb-12">
-      <div
-        class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-sky-300/40 bg-white/70 dark:border-white/10 dark:bg-neutral-900/60 backdrop-blur-md mb-6 shadow-sm"
-      >
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span
-          class="text-[11px] font-mono text-neutral-800 dark:text-neutral-300 uppercase tracking-widest font-medium"
-          data-i18n="contact.badge"
-        >
-          {t['contact.badge']}
-        </span>
-      </div>
+  <section class="wrap pb-28 pt-36 md:pb-40 md:pt-48">
+    <h1 class="t-hero hero-tall max-w-[12ch]" data-i18n="contact.title">{t['contact.title']}</h1>
+    <p class="t-lead muted mt-8" data-i18n="contact.subtitle">{t['contact.subtitle']}</p>
 
-      <h1
-        class="text-4xl sm:text-6xl font-bold tracking-tight text-neutral-900 dark:text-white mb-4 leading-tight"
-        data-i18n="contact.title"
-      >
-        {t['contact.title']}
-      </h1>
-      <p
-        class="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal"
-        data-i18n="contact.subtitle"
-      >
-        {t['contact.subtitle']}
-      </p>
+    <div id="sent-banner" class="rule mt-12 hidden items-center justify-between gap-6 pt-6" role="status">
+      <p class="t-lead text-[var(--c-heading)]" data-i18n="contact.sent">{t['contact.sent']}</p>
+      <button type="button" id="close-banner" class="link-u t-small shrink-0" data-i18n="contact.close">
+        {t['contact.close']}
+      </button>
     </div>
 
-    <!-- Success Message Banner (Visible on ?sent=true) -->
-    <div
-      id="sent-banner"
-      class="hidden mb-10 p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-sm font-mono flex items-center justify-between"
-    >
-      <div class="flex items-center gap-3">
-        <span class="text-emerald-500 text-lg">✓</span>
-        <span data-i18n="contact.sent">{t['contact.sent']}</span>
-      </div>
-      <button
-        type="button"
-        id="close-banner"
-        class="text-xs uppercase hover:underline opacity-70"
-        data-i18n="contact.close">{t['contact.close']}</button
-      >
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-8 border-t border-neutral-200 dark:border-neutral-800">
-      <!-- Direct Contact & Social Links (Col 4) -->
-      <div class="lg:col-span-4 space-y-8">
+    <div class="mt-16 grid grid-cols-1 gap-14 md:mt-24 lg:grid-cols-12 lg:gap-6">
+      <aside class="space-y-10 lg:col-span-4">
         <div>
-          <span
-            class="text-xs font-mono uppercase text-sky-600 dark:text-sky-400 font-bold tracking-wider block mb-1"
-            data-i18n="contact.directEmail"
-          >
-            {t['contact.directEmail']}
-          </span>
-          <a
-            href={`mailto:${contactEmail}`}
-            dir="ltr"
-            class="text-base font-medium text-neutral-900 dark:text-white hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
-          >
-            {contactEmail}
-          </a>
-          <p class="text-xs text-neutral-500 font-mono mt-1" data-i18n="contact.responseTime">
-            {t['contact.responseTime']}
-          </p>
+          <p class="t-meta" data-i18n="contact.directEmail">{t['contact.directEmail']}</p>
+          <a href={`mailto:${contactEmail}`} class="link-u t-h3 mt-2 inline-block" dir="ltr">{contactEmail}</a>
+          <p class="t-small muted mt-2" data-i18n="contact.responseTime">{t['contact.responseTime']}</p>
         </div>
-
         <div>
-          <span
-            class="text-xs font-mono uppercase text-neutral-500 dark:text-neutral-400 tracking-wider block mb-1"
-            data-i18n="contact.location"
-          >
-            {t['contact.location']}
-          </span>
-          <p class="text-sm text-neutral-800 dark:text-neutral-200 font-medium" data-i18n="contact.locationVal">
-            {t['contact.locationVal']}
-          </p>
-          <p class="text-xs text-neutral-500 font-mono mt-0.5" data-i18n="contact.remoteVal">
-            {t['contact.remoteVal']}
-          </p>
+          <p class="t-meta" data-i18n="contact.location">{t['contact.location']}</p>
+          <p class="t-small mt-2 text-[var(--c-heading)]" data-i18n="contact.locationVal">{t['contact.locationVal']}</p>
+          <p class="t-small muted mt-1" data-i18n="contact.remoteVal">{t['contact.remoteVal']}</p>
         </div>
-
         <div>
-          <span
-            class="text-xs font-mono uppercase text-neutral-500 dark:text-neutral-400 tracking-wider block mb-2 font-semibold"
-            data-i18n="contact.networks"
-          >
-            {t['contact.networks']}
-          </span>
-          <div class="flex flex-col space-y-2 text-xs font-mono">
+          <p class="t-meta" data-i18n="contact.networks">{t['contact.networks']}</p>
+          <ul class="t-small mt-2 space-y-1.5" dir="ltr">
             {
               socialLinks.map((link) => (
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-neutral-600 dark:text-neutral-400 hover:text-sky-600 dark:hover:text-white transition-colors"
-                >
-                  ↗ {link.name}
-                </a>
+                <li class="rtl:text-right">
+                  <a href={link.href} target="_blank" rel="noopener noreferrer" class="link-u">
+                    {link.name}
+                  </a>
+                </li>
               ))
             }
-          </div>
+          </ul>
         </div>
-      </div>
+      </aside>
 
-      <!-- Interactive Inquiry Brief Form (Col 8) -->
-      <div class="lg:col-span-8">
-        <form
-          action={`https://formsubmit.co/${contactEmail}`}
-          method="POST"
-          class="p-8 sm:p-10 rounded-3xl bg-white/80 dark:bg-neutral-900/60 backdrop-blur-xl border border-neutral-200/90 dark:border-white/10 shadow-xl space-y-8"
-        >
-          <!-- Honeypot anti-spam -->
-          <input type="text" name="_honey" style="display:none" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_next" value="https://mouadrouini.space/contact?sent=true" />
-          <input type="hidden" name="_subject" value="New project inquiry — mouadrouini.space" />
-          <input type="hidden" name="_template" value="table" />
+      <form
+        action={`https://formsubmit.co/${contactEmail}`}
+        method="POST"
+        class="space-y-12 lg:col-span-7 lg:col-start-6"
+      >
+        <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" value="https://mouadrouini.space/contact?sent=true" />
+        <input type="hidden" name="_subject" value="New project inquiry from mouadrouini.space" />
+        <input type="hidden" name="_template" value="table" />
 
-          <!-- Hidden inputs populated by pill selectors -->
-          <input type="hidden" name="service" id="field-service" value={serviceOptions[0].value} />
-          <input type="hidden" name="budget" id="field-budget" value={budgetOptions[defaultBudget].value} />
-          <input type="hidden" name="timeline" id="field-timeline" value={timelineOptions[defaultTimeline].value} />
+        {
+          groups.map((g) => (
+            <fieldset>
+              <legend class="t-small mb-4 text-[var(--c-heading)]" data-i18n={g.label}>
+                {t[g.label]}
+              </legend>
+              <div class="flex flex-wrap gap-2.5">
+                {g.options.map((opt, i) => (
+                  <label class="chip">
+                    <input type="radio" name={g.name} value={opt.value} checked={i === g.checked} class="sr-only" />
+                    <span data-i18n={opt.key}>{opt.value}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))
+        }
 
-          <!-- 1. Service Selection Pills -->
-          <div>
-            <label
-              class="block text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 font-bold mb-3"
-              data-i18n="contact.serviceLabel"
-            >
-              {t['contact.serviceLabel']}
-            </label>
-            <div class="flex flex-wrap gap-2.5" id="pills-service">
-              {
-                serviceOptions.map((opt, idx) => (
-                  <button
-                    type="button"
-                    data-value={opt.value}
-                    data-i18n={opt.key}
-                    class={`pill-btn px-4 py-2.5 rounded-full text-xs font-mono transition-all duration-200 cursor-pointer ${
-                      idx === 0
-                        ? 'bg-neutral-900 text-white dark:bg-white dark:text-black font-semibold shadow-sm'
-                        : 'bg-neutral-100 dark:bg-white/5 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-white/10 hover:border-neutral-400'
-                    }`}
-                  >
-                    {opt.value}
-                  </button>
-                ))
-              }
-            </div>
-          </div>
-
-          <!-- 2. Budget Selection Pills -->
-          <div>
-            <label
-              class="block text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 font-bold mb-3"
-              data-i18n="contact.budgetLabel"
-            >
-              {t['contact.budgetLabel']}
-            </label>
-            <div class="flex flex-wrap gap-2.5" id="pills-budget">
-              {
-                budgetOptions.map((opt, idx) => (
-                  <button
-                    type="button"
-                    data-value={opt.value}
-                    data-i18n={opt.key}
-                    class={`pill-btn px-4 py-2.5 rounded-full text-xs font-mono transition-all duration-200 cursor-pointer ${
-                      idx === defaultBudget
-                        ? 'bg-neutral-900 text-white dark:bg-white dark:text-black font-semibold shadow-sm'
-                        : 'bg-neutral-100 dark:bg-white/5 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-white/10 hover:border-neutral-400'
-                    }`}
-                  >
-                    {opt.value}
-                  </button>
-                ))
-              }
-            </div>
-          </div>
-
-          <!-- 3. Timeline Selection Pills -->
-          <div>
-            <label
-              class="block text-xs font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 font-bold mb-3"
-              data-i18n="contact.timelineLabel"
-            >
-              {t['contact.timelineLabel']}
-            </label>
-            <div class="flex flex-wrap gap-2.5" id="pills-timeline">
-              {
-                timelineOptions.map((opt, idx) => (
-                  <button
-                    type="button"
-                    data-value={opt.value}
-                    data-i18n={opt.key}
-                    class={`pill-btn px-4 py-2.5 rounded-full text-xs font-mono transition-all duration-200 cursor-pointer ${
-                      idx === defaultTimeline
-                        ? 'bg-neutral-900 text-white dark:bg-white dark:text-black font-semibold shadow-sm'
-                        : 'bg-neutral-100 dark:bg-white/5 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-white/10 hover:border-neutral-400'
-                    }`}
-                  >
-                    {opt.value}
-                  </button>
-                ))
-              }
-            </div>
-          </div>
-
-          <!-- 4. Client Details (Name & Email) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4 border-t border-neutral-200 dark:border-white/10">
-            <div>
-              <label
-                for="name"
-                class="block text-xs font-mono uppercase text-neutral-500 dark:text-neutral-400 mb-2"
-                data-i18n="contact.nameLabel"
-              >
-                {t['contact.nameLabel']}
-              </label>
-              <input
-                id="name"
-                type="text"
-                name="name"
-                required
-                placeholder="e.g. John Doe / Studio Acme"
-                data-i18n-placeholder="contact.namePlaceholder"
-                class="w-full bg-white dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 rounded-xl px-4 py-3 text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 text-sm transition-colors"
-              />
-            </div>
-
-            <div>
-              <label
-                for="email"
-                class="block text-xs font-mono uppercase text-neutral-500 dark:text-neutral-400 mb-2"
-                data-i18n="contact.emailLabel"
-              >
-                {t['contact.emailLabel']}
-              </label>
-              <input
-                id="email"
-                type="email"
-                name="email"
-                required
-                placeholder="john@example.com"
-                data-i18n-placeholder="contact.emailPlaceholder"
-                class="w-full bg-white dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 rounded-xl px-4 py-3 text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 text-sm transition-colors"
-              />
-            </div>
-          </div>
-
-          <!-- 5. Project Description -->
-          <div>
-            <label
-              for="message"
-              class="block text-xs font-mono uppercase text-neutral-500 dark:text-neutral-400 mb-2"
-              data-i18n="contact.detailsLabel"
-            >
-              {t['contact.detailsLabel']}
-            </label>
-            <textarea
-              id="message"
-              name="message"
+        <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-6">
+          <label class="field">
+            <span class="t-small text-[var(--c-heading)]" data-i18n="contact.nameLabel">{t['contact.nameLabel']}</span>
+            <input
+              type="text"
+              name="name"
               required
-              rows="4"
-              placeholder={t['contact.detailsPlaceholder']}
-              data-i18n-placeholder="contact.detailsPlaceholder"
-              class="w-full bg-white dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-800 rounded-xl px-4 py-3 text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 text-sm transition-colors"
-            ></textarea>
-          </div>
+              autocomplete="name"
+              placeholder={t['contact.namePlaceholder']}
+              data-i18n-placeholder="contact.namePlaceholder"
+            />
+          </label>
+          <label class="field">
+            <span class="t-small text-[var(--c-heading)]" data-i18n="contact.emailLabel">{t['contact.emailLabel']}</span
+            >
+            <input
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              placeholder={t['contact.emailPlaceholder']}
+              data-i18n-placeholder="contact.emailPlaceholder"
+            />
+          </label>
+        </div>
 
-          <!-- Submit Button -->
-          <button
-            type="submit"
-            class="w-full py-4 px-6 rounded-xl bg-neutral-900 dark:bg-white text-white dark:text-black font-semibold text-xs font-mono uppercase tracking-wider hover:opacity-90 transition-all cursor-pointer shadow-lg"
-            data-i18n="contact.submit"
+        <label class="field">
+          <span class="t-small text-[var(--c-heading)]" data-i18n="contact.detailsLabel"
+            >{t['contact.detailsLabel']}</span
           >
-            {t['contact.submit']}
-          </button>
-        </form>
-      </div>
+          <textarea
+            name="message"
+            required
+            rows="5"
+            placeholder={t['contact.detailsPlaceholder']}
+            data-i18n-placeholder="contact.detailsPlaceholder"></textarea>
+        </label>
+
+        <button type="submit" class="btn-solid" data-i18n="contact.submit">{t['contact.submit']}</button>
+      </form>
     </div>
   </section>
 </Layout>
 
-<script>
-  function initInquiryForm() {
-    // 1. Check for ?sent=true banner
-    const urlParams = new URLSearchParams(window.location.search);
-    const banner = document.getElementById('sent-banner');
-    const closeBtn = document.getElementById('close-banner');
-
-    if (banner && urlParams.get('sent') === 'true') {
-      banner.classList.remove('hidden');
-      if (closeBtn) {
-        closeBtn.addEventListener('click', () => {
-          banner.classList.add('hidden');
-        });
-      }
-    }
-
-    // 2. Setup interactive pill selectors
-    const setupGroup = (containerId: string, hiddenInputId: string) => {
-      const container = document.getElementById(containerId);
-      const hiddenInput = document.getElementById(hiddenInputId) as HTMLInputElement | null;
-      if (!container || !hiddenInput) return;
-
-      const pills = container.querySelectorAll<HTMLButtonElement>('.pill-btn');
-
-      pills.forEach((pill) => {
-        pill.addEventListener('click', () => {
-          const value = pill.getAttribute('data-value') || '';
-          hiddenInput.value = value;
-
-          pills.forEach((p) => {
-            p.classList.remove(
-              'bg-neutral-900',
-              'text-white',
-              'dark:bg-white',
-              'dark:text-black',
-              'font-semibold',
-              'shadow-sm'
-            );
-            p.classList.add(
-              'bg-neutral-100',
-              'dark:bg-white/5',
-              'text-neutral-700',
-              'dark:text-neutral-300',
-              'border',
-              'border-neutral-200',
-              'dark:border-white/10'
-            );
-          });
-
-          pill.classList.remove(
-            'bg-neutral-100',
-            'dark:bg-white/5',
-            'text-neutral-700',
-            'dark:text-neutral-300',
-            'border',
-            'border-neutral-200',
-            'dark:border-white/10'
-          );
-          pill.classList.add(
-            'bg-neutral-900',
-            'text-white',
-            'dark:bg-white',
-            'dark:text-black',
-            'font-semibold',
-            'shadow-sm'
-          );
-        });
-      });
-    };
-
-    setupGroup('pills-service', 'field-service');
-    setupGroup('pills-budget', 'field-budget');
-    setupGroup('pills-timeline', 'field-timeline');
+<style>
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--c-line-strong);
+    color: var(--c-text);
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
   }
+  .chip:hover span {
+    border-color: var(--c-heading);
+  }
+  .chip input:checked + span {
+    background: var(--c-heading);
+    border-color: var(--c-heading);
+    color: #1a1b1d;
+  }
+  .chip input:focus-visible + span {
+    outline: 2px solid var(--c-heading);
+    outline-offset: 3px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--c-line-strong);
+    padding: 0.6rem 0;
+    color: var(--c-heading);
+    font-size: 1.125rem;
+    transition: border-color 0.2s ease;
+  }
+  .field textarea {
+    resize: vertical;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: color-mix(in srgb, var(--c-muted) 70%, transparent);
+  }
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-bottom-color: var(--c-heading);
+  }
+</style>
 
-  initInquiryForm();
-  document.addEventListener('astro:page-load', initInquiryForm);
+<script>
+  function initContact() {
+    const banner = document.getElementById('sent-banner');
+    if (!banner || new URLSearchParams(location.search).get('sent') !== 'true') return;
+    banner.classList.remove('hidden');
+    banner.classList.add('flex');
+    document.getElementById('close-banner')?.addEventListener('click', () => {
+      banner.classList.add('hidden');
+      banner.classList.remove('flex');
+    });
+  }
+  initContact();
+  document.addEventListener('astro:page-load', initContact);
 </script>

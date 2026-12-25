@@ -4,154 +4,168 @@ export const prerender = true;
 import Layout from '~/layouts/PageLayout.astro';
 import { projects, type Project } from '~/data/projects';
 import { projectsAr } from '~/data/projects-ar';
+import { caseStudies } from '~/data/case-studies';
 import { getEmbedUrl } from '~/utils/media';
 
 export function getStaticPaths() {
   // nuqta has a page of its own: src/pages/work/nuqta-app.astro
   return projects
-    .map((project, index) => {
-      const prevProject = index > 0 ? projects[index - 1] : projects[projects.length - 1];
-      const nextProject = index < projects.length - 1 ? projects[index + 1] : projects[0];
-
-      return {
-        params: { slug: project.slug },
-        props: { project, prevProject, nextProject },
-      };
-    })
+    .map((project, index) => ({
+      params: { slug: project.slug },
+      props: { project, nextProject: projects[(index + 1) % projects.length] },
+    }))
     .filter((page) => page.params.slug !== 'nuqta-app');
 }
 
 interface Props {
   project: Project;
-  prevProject: Project;
   nextProject: Project;
 }
 
-const { project, prevProject, nextProject } = Astro.props;
+const { project, nextProject } = Astro.props;
 const ar = projectsAr[project.slug] || {};
+const cs = caseStudies[project.slug];
 
 const metadata = {
-  title: `${project.title} — Mouad Rouini`,
+  title: `${project.title} · Mouad Rouini`,
   description: project.description,
+  openGraph: { images: [{ url: cs?.film?.poster || project.thumbnail }] },
 };
+
+const gapClass = {
+  none: 'space-y-0',
+  sm: 'space-y-4 sm:space-y-6',
+  md: 'space-y-8 sm:space-y-12',
+  lg: 'space-y-12 sm:space-y-16',
+}[project.mediaGap || 'none'];
+
+const spacerClass = { sm: 'h-6 sm:h-8', md: 'h-12 sm:h-16', lg: 'h-20 sm:h-28', xl: 'h-32 sm:h-44' };
 ---
 
 <Layout metadata={metadata}>
-  <article class="max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-28">
-    <!-- Breadcrumb / Back Link -->
-    <div class="mb-10">
-      <a
-        href="/work"
-        class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
-      >
-        <span class="rtl:rotate-180">←</span>
-        <span data-i18n="work.backToAll">Back to All Works</span>
-      </a>
-    </div>
+  <article class="pb-24 md:pb-32">
+    <header class="wrap pt-32 md:pt-44">
+      <a href="/work" class="link-u t-small muted" data-i18n="work.backToAll">All work</a>
+      <h1 class="t-hero mt-8" data-ar={ar.title}>{project.title}</h1>
 
-    <!-- Project Header -->
-    <header class="mb-14 border-b border-neutral-200 dark:border-neutral-800 pb-10">
-      <div
-        class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-sky-300/40 bg-white/70 dark:border-white/10 dark:bg-neutral-900/60 backdrop-blur-md mb-4 shadow-sm"
-      >
-        <span
-          class="text-[11px] font-mono text-sky-600 dark:text-sky-400 uppercase tracking-widest font-semibold"
-          data-ar={ar.category}
-        >
-          {project.category}
-        </span>
-      </div>
-
-      <h1
-        class="text-4xl md:text-6xl font-bold text-neutral-900 dark:text-white tracking-tight mt-2 mb-6"
-        data-ar={ar.title}
-      >
-        {project.title}
-      </h1>
-
-      <div
-        class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t border-neutral-200 dark:border-neutral-900 text-xs font-mono"
-      >
+      <dl class="rule mt-12 grid grid-cols-2 gap-x-6 gap-y-6 pt-6 md:grid-cols-4">
+        {
+          cs && (
+            <div>
+              <dt class="t-meta" data-i18n="work.client">
+                Client
+              </dt>
+              <dd class="t-small mt-1 text-[var(--c-heading)]" data-ar={cs.client.ar}>
+                {cs.client.en}
+              </dd>
+            </div>
+          )
+        }
         <div>
-          <span class="text-neutral-500 dark:text-neutral-400 block uppercase" data-i18n="work.role">Role</span>
-          <span class="text-neutral-900 dark:text-neutral-100 mt-1 block font-semibold" data-ar={ar.role}
-            >{project.role}</span
-          >
+          <dt class="t-meta" data-i18n="work.role">Role</dt>
+          <dd class="t-small mt-1 text-[var(--c-heading)]" data-ar={ar.role}>{project.role}</dd>
         </div>
         <div>
-          <span class="text-neutral-500 dark:text-neutral-400 block uppercase" data-i18n="work.year">Year</span>
-          <span class="text-neutral-900 dark:text-neutral-100 mt-1 block font-semibold">{project.year}</span>
+          <dt class="t-meta" data-i18n="work.year">Year</dt>
+          <dd class="t-small mt-1 text-[var(--c-heading)]">{project.year}</dd>
         </div>
-        <div class="col-span-2">
-          <span class="text-neutral-500 dark:text-neutral-400 block uppercase" data-i18n="work.specs"
-            >Scope & Tools</span
-          >
-          <span class="text-neutral-900 dark:text-neutral-100 mt-1 block font-semibold" data-ar={ar.specs}
-            >{project.specs}</span
-          >
+        <div class:list={[cs ? '' : 'col-span-2']}>
+          <dt class="t-meta" data-i18n="work.specs">Scope and tools</dt>
+          <dd class="t-small mt-1 text-[var(--c-heading)]" data-ar={ar.specs}>{project.specs}</dd>
         </div>
-      </div>
+      </dl>
     </header>
 
-    <!-- Overview Text -->
-    <section class="max-w-3xl mb-16 text-neutral-700 dark:text-neutral-300 text-lg leading-relaxed font-normal">
-      <p data-ar={ar.description}>{project.description}</p>
+    {
+      cs?.film && (
+        <section class="wrap mt-12 md:mt-16">
+          <video
+            class="case-film aspect-video w-full rounded-[6px] bg-black"
+            src={cs.film.src}
+            poster={cs.film.poster}
+            controls
+            playsinline
+            preload="metadata"
+          />
+        </section>
+      )
+    }
+
+    <section class="wrap mt-16 grid grid-cols-1 gap-8 md:mt-24 md:grid-cols-12 md:gap-6">
+      <div class="md:col-span-4">
+        {
+          cs?.concept && (
+            <p class="t-small muted max-w-[22rem]" data-i18n="work.conceptNote">
+              Concept project. A self-initiated film for a fictional brand, made to show how I would approach a brief
+              like this.
+            </p>
+          )
+        }
+      </div>
+      <p class="t-lead md:col-span-8" data-ar={ar.description}>{project.description}</p>
     </section>
 
-    <!-- Project Media Showcase (Configurable Gap & Custom Spacers) -->
-    <section
-      class:list={[
-        project.mediaGap === 'none' && 'space-y-0',
-        project.mediaGap === 'sm' && 'space-y-4 sm:space-y-6',
-        project.mediaGap === 'md' && 'space-y-8 sm:space-y-12',
-        project.mediaGap === 'lg' && 'space-y-12 sm:space-y-16',
-        !project.mediaGap && 'space-y-0',
-      ]}
-    >
-      {
-        project.media.map((item) =>
-          item.type === 'spacer' ? (
-            <div
-              class:list={[
-                item.size === 'sm' && 'h-6 sm:h-8',
-                item.size === 'md' && 'h-12 sm:h-16',
-                item.size === 'lg' && 'h-20 sm:h-28',
-                item.size === 'xl' && 'h-32 sm:h-44',
-                !item.size && 'h-12 sm:h-16',
-                'w-full transition-colors',
-              ]}
-              style={
-                item.bgColor && item.bgColor !== 'transparent'
-                  ? `background-color: ${item.bgColor};`
-                  : 'background-color: transparent;'
-              }
-              aria-hidden="true"
-            />
-          ) : (
-            <div
-              class:list={[
-                'w-full overflow-hidden bg-neutral-950 shadow-2xl border border-neutral-800',
-                project.mediaGap === 'none' || !project.mediaGap
-                  ? 'rounded-none first:rounded-t-2xl last:rounded-b-2xl'
-                  : 'rounded-2xl',
-              ]}
-            >
-              {item.type === 'youtube' && item.src && (
-                <div class="relative w-full aspect-video bg-black overflow-hidden">
-                  <iframe
-                    class="w-full h-full"
-                    src={getEmbedUrl(item.src)}
-                    title={project.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen
-                    loading="lazy"
-                  />
-                </div>
-              )}
+    {
+      cs && (
+        <section class="wrap mt-16 md:mt-24">
+          {cs.sections.map((s) => (
+            <div class="rule grid grid-cols-1 gap-4 py-10 md:grid-cols-12 md:gap-6 md:py-14">
+              <h2 class="t-h3 md:col-span-4" data-ar={s.title.ar}>
+                {s.title.en}
+              </h2>
+              <p class="t-body md:col-span-8" data-ar={s.body.ar}>
+                {s.body.en}
+              </p>
+            </div>
+          ))}
+        </section>
+      )
+    }
 
-              {item.type === 'video' && item.src && (
-                <div class="relative w-full bg-neutral-950 overflow-hidden flex items-center justify-center">
+    {
+      cs?.stills && cs.stills.length > 0 && (
+        <section class="wrap mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
+          {cs.stills.map((s) => (
+            <img
+              src={s.src}
+              alt={s.alt}
+              class="aspect-video w-full rounded-[6px] object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+          ))}
+        </section>
+      )
+    }
+
+    {
+      project.media.length > 0 && (
+        <section class:list={['wrap mt-16 md:mt-24', gapClass]}>
+          {project.media.map((item) =>
+            item.type === 'spacer' ? (
+              <div
+                class:list={['w-full', spacerClass[item.size || 'md']]}
+                style={
+                  item.bgColor && item.bgColor !== 'transparent' ? `background-color: ${item.bgColor};` : undefined
+                }
+                aria-hidden="true"
+              />
+            ) : (
+              <figure class="w-full overflow-hidden bg-black">
+                {item.type === 'youtube' && item.src && (
+                  <div class="relative aspect-video w-full">
+                    <iframe
+                      class="h-full w-full"
+                      src={getEmbedUrl(item.src)}
+                      title={project.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerpolicy="strict-origin-when-cross-origin"
+                      allowfullscreen
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+                {item.type === 'video' && item.src && (
                   <video
                     autoplay
                     loop
@@ -159,109 +173,68 @@ const metadata = {
                     playsinline
                     controls
                     preload="metadata"
-                    class="smart-video w-full h-auto max-h-[88vh] object-contain mx-auto"
+                    class="smart-video mx-auto h-auto max-h-[88vh] w-full object-contain"
                   >
                     <source src={item.src} type={item.src.endsWith('.webm') ? 'video/webm' : 'video/mp4'} />
-                    <source src={item.src} />
-                    Your browser does not support playing this video.
                   </video>
-                </div>
-              )}
-
-              {item.type === 'image' && item.src && (
-                <div class="relative w-full overflow-hidden bg-neutral-950">
+                )}
+                {item.type === 'image' && item.src && (
                   <img
                     src={item.src}
                     alt={item.caption || project.title}
-                    class="w-full h-auto object-cover"
+                    class="h-auto w-full object-cover"
                     loading="lazy"
+                    decoding="async"
                   />
-                  {item.caption && (
-                    <div class="p-4 bg-neutral-950/90 border-t border-white/10 text-xs font-mono text-neutral-400">
-                      {item.caption}
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          )
-        )
-      }
-    </section>
+                )}
+                {item.caption && <figcaption class="t-meta bg-[var(--c-bg)] pt-3">{item.caption}</figcaption>}
+              </figure>
+            )
+          )}
+        </section>
+      )
+    }
 
-    <!-- Next / Previous Project Navigation -->
-    <nav class="mt-24 pt-12 border-t border-neutral-200 dark:border-neutral-800 grid grid-cols-1 sm:grid-cols-2 gap-6">
-      <a
-        href={`/work/${prevProject.slug}`}
-        class="group p-6 rounded-2xl border border-neutral-200 dark:border-white/10 bg-white/60 dark:bg-neutral-900/40 hover:border-sky-500/50 transition-all flex flex-col justify-between"
-      >
-        <span
-          class="text-xs font-mono text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mb-2"
-          data-i18n="work.prevProject"
-        >
-          ← Previous Project
-        </span>
-        <span
-          class="text-xl font-bold text-neutral-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors"
-          data-ar={projectsAr[prevProject.slug]?.title}
-        >
-          {prevProject.title}
-        </span>
-      </a>
-
-      <a
-        href={`/work/${nextProject.slug}`}
-        class="group p-6 rounded-2xl border border-neutral-200 dark:border-white/10 bg-white/60 dark:bg-neutral-900/40 hover:border-sky-500/50 transition-all flex flex-col justify-between sm:items-end text-left sm:text-right"
-      >
-        <span
-          class="text-xs font-mono text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mb-2"
-          data-i18n="work.nextProject"
-        >
-          Next Project →
-        </span>
-        <span
-          class="text-xl font-bold text-neutral-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors"
-          data-ar={projectsAr[nextProject.slug]?.title}
-        >
-          {nextProject.title}
-        </span>
+    <nav class="wrap mt-24 md:mt-36" aria-label="Next project">
+      <a href={`/work/${nextProject.slug}`} class="next-link rule block pt-8">
+        <span class="t-meta" data-i18n="work.nextProject">Next project</span>
+        <span class="t-h1 mt-3 block" data-ar={projectsAr[nextProject.slug]?.title}>{nextProject.title}</span>
       </a>
     </nav>
   </article>
 </Layout>
 
+<style>
+  .next-link .t-h1 {
+    transition: color 0.2s ease;
+  }
+  .next-link:hover .t-h1 {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+</style>
+
 <script>
   function initSmartVideos() {
     const videos = document.querySelectorAll<HTMLVideoElement>('video.smart-video');
     if (!videos.length) return;
-
-    videos.forEach((video) => {
-      video.muted = true;
-      video.defaultMuted = true;
-      video.play().catch(() => {});
-    });
-
     const observer = new IntersectionObserver(
-      (entries) => {
+      (entries) =>
         entries.forEach((entry) => {
-          const video = entry.target as HTMLVideoElement;
-          if (entry.isIntersecting) {
-            if (video.paused && video.muted) {
-              video.play().catch(() => {});
-            }
-          } else {
-            if (video.muted) {
-              video.pause();
-            }
-          }
-        });
-      },
+          const v = entry.target as HTMLVideoElement;
+          if (!v.muted) return;
+          if (entry.isIntersecting) v.play().catch(() => {});
+          else v.pause();
+        }),
       { threshold: 0.15 }
     );
-
-    videos.forEach((video) => observer.observe(video));
+    videos.forEach((v) => {
+      v.muted = true;
+      observer.observe(v);
+    });
   }
-
   initSmartVideos();
   document.addEventListener('astro:page-load', initSmartVideos);
 </script>

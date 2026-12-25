@@ -53,21 +53,10 @@ import { translations } from '~/utils/translations';
       }
     });
 
-    // 3. Update Toggle UI
+    // 3. Update toggle: it always shows the name of the other language
     document.querySelectorAll('.lang-toggle-btn').forEach((btn) => {
-      const enLabel = btn.querySelector('.lang-label-en');
-      const arLabel = btn.querySelector('.lang-label-ar');
-      if (lang === 'ar') {
-        arLabel?.classList.add('text-sky-500', 'font-black');
-        arLabel?.classList.remove('text-neutral-400');
-        enLabel?.classList.remove('text-sky-500', 'font-black');
-        enLabel?.classList.add('text-neutral-400');
-      } else {
-        enLabel?.classList.add('text-sky-500', 'font-black');
-        enLabel?.classList.remove('text-neutral-400');
-        arLabel?.classList.remove('text-sky-500', 'font-black');
-        arLabel?.classList.add('text-neutral-400');
-      }
+      btn.querySelector('.lang-label-en')?.classList.toggle('hidden', lang !== 'ar');
+      btn.querySelector('.lang-label-ar')?.classList.toggle('hidden', lang === 'ar');
     });
   }
 

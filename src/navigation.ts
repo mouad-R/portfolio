@@ -7,8 +7,8 @@ const featuredProjects = projects.filter((p) => p.featured !== false).slice(0, 3
 export const headerData = {
   links: [
     { text: 'Work', href: getPermalink('/work'), i18nKey: 'nav.work' },
-    { text: 'About & Services', href: getPermalink('/about'), i18nKey: 'nav.about' },
-    { text: 'Contact', href: getPermalink('/contact'), hasBorder: true, i18nKey: 'nav.contact' },
+    { text: 'About', href: getPermalink('/about'), i18nKey: 'nav.about' },
+    { text: 'Contact', href: getPermalink('/contact'), i18nKey: 'nav.contact' },
   ],
   actions: [],
 };

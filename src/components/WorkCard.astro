@@ -1,0 +1,64 @@
+---
+import type { Project } from '~/data/projects';
+import { projectsAr } from '~/data/projects-ar';
+
+interface Props {
+  project: Project;
+  wide?: boolean;
+  eager?: boolean;
+}
+
+const { project: p, wide = false, eager = false } = Astro.props;
+const ar = projectsAr[p.slug];
+---
+
+<a
+  href={`/work/${p.slug}`}
+  class:list={['work-card group block', wide ? 'is-wide' : '']}
+  data-hover-video-container={p.videoPreview ? 'true' : undefined}
+>
+  <div class="media relative overflow-hidden rounded-[6px] bg-[var(--c-surface)]">
+    <img
+      src={p.thumbnail}
+      alt=""
+      class="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.025]"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+    {
+      p.videoPreview && (
+        <video
+          src={p.videoPreview}
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"
+          class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        />
+      )
+    }
+  </div>
+  <div class="mt-4 flex items-baseline justify-between gap-6">
+    <h3 class="t-h3 transition-colors" data-ar={ar?.title}>{p.title}</h3>
+    <span class="t-meta shrink-0">{p.year}</span>
+  </div>
+  <p class="t-meta mt-1" data-ar={ar?.category}>{p.category}</p>
+</a>
+
+<style>
+  .media {
+    aspect-ratio: 16 / 10;
+  }
+  .is-wide .media {
+    aspect-ratio: 16 / 9;
+  }
+  @media (min-width: 64rem) {
+    .is-wide .media {
+      aspect-ratio: 2.1 / 1;
+    }
+  }
+  .work-card:hover h3 {
+    color: #fff;
+  }
+</style>

@@ -1,29 +1,46 @@
 ---
-// Font family is provided by Astro's native Fonts API (see `fonts` in
-// astro.config.ts and <Font /> in Layout.astro), exposed as `--font-inter`.
-// To switch typefaces, change the `fonts` entry and repoint `--aw-font-*` below.
+// Design tokens. Fonts are self-hosted in /public/fonts (see src/assets/styles/fonts.css):
+// Archivo (Latin, with a width axis used for headings), Alexandria (Arabic headings),
+// IBM Plex Sans Arabic (Arabic body text).
+// Palette: a neutral grading-suite grey instead of black, paper-white text, and one
+// "tally light" red reserved for the availability signal.
 ---
 
 <style is:inline>
   :root,
   .dark {
-    --aw-font-sans: var(--font-inter);
-    --aw-font-serif: var(--font-inter);
-    --aw-font-heading: var(--font-inter);
+    --font-latin: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    --font-ar-display: 'Alexandria', 'Archivo', ui-sans-serif, sans-serif;
+    --font-ar-body: 'IBM Plex Sans Arabic', 'Archivo', ui-sans-serif, sans-serif;
 
-    --aw-color-primary: rgb(14 165 233);
-    --aw-color-secondary: rgb(2 132 199);
-    --aw-color-accent: rgb(99 102 241);
+    --aw-font-sans: var(--font-latin);
+    --aw-font-serif: var(--font-latin);
+    --aw-font-heading: var(--font-latin);
 
-    --aw-color-text-heading: rgb(250 250 250);
-    --aw-color-text-default: rgb(228 228 231);
-    --aw-color-text-muted: rgb(161 161 170);
-    --aw-color-bg-page: rgb(9 10 13);
-    --aw-color-bg-page-dark: rgb(9 10 13);
+    --c-bg: #1a1b1d;
+    --c-surface: #222326;
+    --c-raise: #2a2b2f;
+    --c-line: rgb(237 235 230 / 12%);
+    --c-line-strong: rgb(237 235 230 / 24%);
+    --c-text: #e8e5de;
+    --c-heading: #f4f2ed;
+    --c-muted: #9b988f;
+    --c-rec: #ff4b3e;
+
+    --aw-color-primary: #f4f2ed;
+    --aw-color-secondary: #ffffff;
+    --aw-color-accent: #ff4b3e;
+    --aw-color-link: #f4f2ed;
+
+    --aw-color-text-heading: var(--c-heading);
+    --aw-color-text-default: var(--c-text);
+    --aw-color-text-muted: var(--c-muted);
+    --aw-color-bg-page: var(--c-bg);
+    --aw-color-bg-page-dark: var(--c-bg);
 
     ::selection {
-      background-color: rgb(14 165 233 / 35%);
-      color: rgb(255 255 255);
+      background-color: rgb(244 242 237 / 85%);
+      color: #1a1b1d;
     }
   }
 </style>

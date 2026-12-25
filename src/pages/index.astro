@@ -2,71 +2,57 @@
 export const prerender = true;
 
 import Layout from '~/layouts/PageLayout.astro';
-import Marquee from '~/components/common/Marquee.astro';
+import WorkCard from '~/components/WorkCard.astro';
 import { projects } from '~/data/projects';
-import { projectsAr } from '~/data/projects-ar';
-import { socialLinks } from '~/data/site';
+import { socialLinks, contactEmail } from '~/data/site';
 import { translations } from '~/utils/translations';
 
 const t = translations.en;
 
 const metadata = {
-  title: 'Mouad Rouini — Senior Motion Designer & Visual Director',
+  title: 'Mouad Rouini · Motion designer and filmmaker',
   description:
-    'Motion designer and filmmaker based in Algiers with 11 years of experience in motion graphics, commercial films, color grading, 3D and brand design.',
+    'Motion designer and filmmaker based in Algiers with 11 years of experience in launch films, motion graphics, color grading, 3D and brand design.',
 };
 
-// Featured film shown in the hero until a dedicated showreel is ready.
-// To swap in a real reel later, change these three values.
+// Hero reel: a silent loop behind the name, and the full reel with sound in the player.
 const reel = {
-  youtubeId: '5uODxM_u52I',
-  cover: 'https://img.youtube.com/vi/5uODxM_u52I/maxresdefault.jpg',
-  caption: 'Saad — Commercial Film',
-  captionAr: 'سعد — فيلم إعلاني',
+  loop: '/reel/reel-loop.mp4',
+  loopSmall: '/reel/reel-loop-720.mp4',
+  poster: '/reel/reel-poster.jpg',
+  full: '/reel/showreel.mp4',
+  duration: '0:21',
 };
 
-const featuredList = projects.filter((p) => p.featured !== false);
-const selectedWorks = (featuredList.length > 0 ? featuredList : projects.slice(0, 4)).map((p, idx) => ({
-  ...p,
-  gridSpan:
-    idx === 0
-      ? 'md:col-span-2 lg:col-span-2 aspect-[21/9] sm:aspect-[2.35/1]'
-      : 'md:col-span-1 lg:col-span-1 aspect-[16/10]',
-}));
+const featured = projects.filter((p) => p.featured !== false).slice(0, 7);
+// First card runs full width; so does the last one when the rest would leave it alone on its row.
+const isWide = (i: number) => i === 0 || (i === featured.length - 1 && (featured.length - 1) % 2 === 1);
 
 const services = [
-  { step: '01', tags: ['After Effects', 'Cinema 4D'] },
-  { step: '02', tags: ['DaVinci Resolve', 'Premiere Pro'] },
-  { step: '03', tags: ['Cinema 4D', 'Octane', 'Blender'] },
-  { step: '04', tags: ['Illustrator', 'Photoshop', 'InDesign'] },
+  { n: '01', tools: 'After Effects, Cinema 4D' },
+  { n: '02', tools: 'DaVinci Resolve, Premiere Pro' },
+  { n: '03', tools: 'Cinema 4D, Octane, Blender' },
+  { n: '04', tools: 'Illustrator, Photoshop, InDesign' },
 ];
 ---
 
 <Layout metadata={metadata}>
-  <!-- Structured Data -->
   <Fragment slot="head">
+    <link rel="preload" as="image" href={reel.poster} />
     <script
       is:inline
       type="application/ld+json"
       set:html={JSON.stringify({
         '@context': 'https://schema.org',
         '@graph': [
-          {
-            '@type': 'WebSite',
-            name: 'Mouad Rouini',
-            url: 'https://mouadrouini.space',
-          },
+          { '@type': 'WebSite', name: 'Mouad Rouini', url: 'https://mouadrouini.space' },
           {
             '@type': 'Person',
             name: 'Mouad Rouini',
             url: 'https://mouadrouini.space',
-            jobTitle: 'Senior Motion Designer & Visual Director',
+            jobTitle: 'Motion designer and filmmaker',
             description: metadata.description,
-            address: {
-              '@type': 'PostalAddress',
-              addressLocality: 'Algiers',
-              addressCountry: 'DZ',
-            },
+            address: { '@type': 'PostalAddress', addressLocality: 'Algiers', addressCountry: 'DZ' },
             sameAs: socialLinks.map((s) => s.href),
           },
         ],
@@ -74,420 +60,182 @@ const services = [
     />
   </Fragment>
 
-  <!-- Ambient Backdrop Glow -->
-  <div
-    class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[650px] pointer-events-none overflow-hidden -z-10"
-  >
-    <div
-      class="absolute -top-[15%] left-1/2 -translate-x-1/2 w-[700px] sm:w-[1000px] h-[500px] bg-gradient-to-b from-sky-500/15 via-blue-600/5 to-transparent blur-3xl rounded-full"
+  <!-- Hero: the reel plays behind the name -->
+  <section class="hero relative isolate flex min-h-[100svh] items-end overflow-hidden">
+    <video
+      id="hero-loop"
+      class="absolute inset-0 -z-20 h-full w-full object-cover"
+      poster={reel.poster}
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-hidden="true"
     >
-    </div>
-  </div>
+      <source src={reel.loopSmall} type="video/mp4" media="(max-width: 767px)" />
+      <source src={reel.loop} type="video/mp4" />
+    </video>
+    <div class="hero-shade absolute inset-0 -z-10" aria-hidden="true"></div>
 
-  <!-- Hero Headline (Single Sentence) -->
-  <section class="relative pt-16 pb-6 md:pt-24 md:pb-8 max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="max-w-3xl">
-      <div
-        class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-sky-300/40 bg-white/70 dark:border-white/10 dark:bg-neutral-900/60 backdrop-blur-md mb-4 sm:mb-5 shadow-sm"
-      >
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span
-          class="text-[11px] font-mono text-neutral-800 dark:text-neutral-300 uppercase tracking-widest font-medium"
-          data-i18n="hero.badge"
-        >
-          {t['hero.badge']}
-        </span>
-      </div>
-
-      <h1
-        class="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-bold text-neutral-900 dark:text-white tracking-tight leading-snug transition-colors"
-        data-i18n="hero.headline"
-      >
-        Senior Motion Designer & Visual Director.
-      </h1>
-    </div>
-  </section>
-
-  <!-- Featured Showreel Section (Directly after headline) -->
-  <section id="showreel" class="max-w-6xl mx-auto px-4 sm:px-6 pb-8 md:pb-12">
-    <div
-      class="relative rounded-3xl overflow-hidden border border-neutral-200/80 dark:border-white/10 bg-neutral-950 shadow-2xl group intersect-once intersect:opacity-100 intersect:translate-y-0 opacity-0 translate-y-6 duration-700"
-    >
-      <!-- Glow backlight on hover -->
-      <div
-        class="absolute -inset-1 bg-gradient-to-r from-sky-600/30 via-indigo-600/20 to-cyan-500/30 rounded-3xl blur-2xl opacity-40 group-hover:opacity-75 transition duration-1000 -z-10"
-      >
-      </div>
-
-      <!-- Video Container -->
-      <div class="relative aspect-video w-full overflow-hidden bg-neutral-950 flex items-center justify-center">
-        <img
-          src={reel.cover}
-          alt={reel.caption}
-          class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 group-hover:opacity-75 transition-all duration-700 ease-out"
-          loading="eager"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/50"></div>
-
-        <!-- Top Badges with Audio Equalizer -->
-        <div class="absolute top-4 sm:top-8 left-4 sm:left-8 right-4 sm:right-8 flex items-center justify-between z-10">
-          <div
-            class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/65 border border-white/20 backdrop-blur-md shadow-lg"
-          >
-            <!-- Animated Soundwave Bars -->
-            <div class="flex items-end gap-1 h-3.5" aria-hidden="true">
-              <span
-                class="w-0.5 bg-emerald-400 rounded-full animate-[soundwave_0.8s_ease-in-out_infinite] [animation-delay:0.1s]"
-              ></span>
-              <span
-                class="w-0.5 bg-sky-400 rounded-full animate-[soundwave_0.8s_ease-in-out_infinite] [animation-delay:0.35s]"
-              ></span>
-              <span
-                class="w-0.5 bg-cyan-300 rounded-full animate-[soundwave_0.8s_ease-in-out_infinite] [animation-delay:0.2s]"
-              ></span>
-              <span
-                class="w-0.5 bg-emerald-400 rounded-full animate-[soundwave_0.8s_ease-in-out_infinite] [animation-delay:0.45s]"
-              ></span>
-            </div>
-            <span
-              class="text-[10px] sm:text-[11px] font-mono text-white/95 uppercase tracking-widest font-semibold"
-              data-i18n="hero.reelBadge"
-            >
-              Featured Film
-            </span>
-          </div>
-        </div>
-
-        <!-- Center Play Button (Triggers Cinematic Lightbox) -->
-        <button
-          id="open-showreel-modal"
-          type="button"
-          class="relative z-10 flex flex-col items-center group/play cursor-pointer"
-          aria-label="Play Showreel"
-        >
-          <div
-            class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white text-black flex items-center justify-center pl-1 shadow-2xl group-hover/play:scale-110 group-hover/play:bg-sky-400 group-hover/play:text-black transition-all duration-300"
-          >
-            <svg class="w-6 h-6 sm:w-8 sm:h-8 fill-current" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z"></path>
-            </svg>
-          </div>
-          <span
-            class="mt-4 text-xs font-mono uppercase tracking-widest text-white/90 font-medium group-hover/play:text-sky-300 transition-colors"
-            data-i18n="hero.watchShowreel"
-          >
-            Watch Film ▶
-          </span>
-        </button>
-
-        <!-- Bottom Technical Specs -->
-        <div
-          class="absolute bottom-4 sm:bottom-6 left-4 sm:left-8 right-4 sm:right-8 flex flex-wrap items-center justify-between gap-3 text-white/90 z-10"
-        >
-          <p class="text-xs sm:text-sm font-medium" data-ar={reel.captionAr}>{reel.caption}</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Post-Reel Statement (2 Lines) & Quick Actions -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-4 md:py-8">
-    <div class="max-w-3xl">
-      <p
-        class="text-base sm:text-lg md:text-xl text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal mb-8"
-        data-i18n="hero.statement"
-      >
-        {t['hero.statement']}
+    <div class="wrap pb-12 pt-32 md:pb-16">
+      <p class="t-small mb-6 flex items-center gap-2.5 text-[var(--c-heading)]">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span data-i18n="hero.badge">{t['hero.badge']}</span>
       </p>
-
-      <div class="flex flex-wrap items-center gap-4">
-        <a
-          href="#selected"
-          class="px-6 py-3.5 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-black font-semibold text-xs tracking-wider uppercase hover:opacity-90 transition-all shadow-md"
-          data-i18n="hero.exploreWorks"
-        >
-          Explore Works ↓
-        </a>
-        <a
-          href="/contact"
-          class="px-6 py-3.5 rounded-xl border border-neutral-300/80 bg-white/70 dark:border-white/15 dark:bg-neutral-900/50 backdrop-blur-md text-neutral-900 dark:text-white font-medium text-xs tracking-wider uppercase hover:border-neutral-500 transition-all"
-          data-i18n="hero.initiateCollab"
-        >
-          {t['hero.initiateCollab']}
-        </a>
+      <h1 class="t-hero" data-i18n="hero.name">Mouad Rouini</h1>
+      <div class="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <p class="t-lead text-[var(--c-heading)] md:max-w-[34rem]" data-i18n="hero.lead">{t['hero.lead']}</p>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" id="open-showreel-modal" class="btn-solid">
+            <svg class="h-3.5 w-3.5 rtl:-scale-x-100" viewBox="0 0 14 14" aria-hidden="true"
+              ><path d="M2 1.2v11.6L12.4 7z" fill="currentColor"></path></svg
+            >
+            <span data-i18n="hero.playReel">{t['hero.playReel']}</span>
+            <span class="opacity-55 tabular-nums">{reel.duration}</span>
+          </button>
+          <a href="/contact" class="btn-line" data-i18n="hero.initiateCollab">{t['hero.initiateCollab']}</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Kinetic Typography Marquee -->
-  <Marquee class="my-6 md:my-10" />
-
-  <!-- Selected Works Bento Grid -->
-  <section
-    id="selected"
-    class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-neutral-200/80 dark:border-white/10"
-  >
-    <div class="flex items-end justify-between mb-10">
-      <div>
-        <span
-          class="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 block mb-1.5 font-bold"
-          data-i18n="selected.badge">{t['selected.badge']}</span
-        >
-        <h2
-          class="text-2xl md:text-4xl font-bold text-neutral-900 dark:text-white tracking-tight"
-          data-i18n="selected.title"
-        >
-          {t['selected.title']}
-        </h2>
-      </div>
-      <a
-        href="/work"
-        class="text-xs font-mono text-sky-600 dark:text-sky-400 hover:underline uppercase tracking-wider font-semibold"
-        data-i18n="selected.viewAll"
-      >
-        View All Projects →
-      </a>
+  <!-- Selected work -->
+  <section id="selected" class="wrap pt-24 md:pt-32">
+    <div class="mb-10 flex items-end justify-between gap-6 md:mb-14">
+      <h2 class="t-h1" data-i18n="selected.title">{t['selected.title']}</h2>
+      <a href="/work" class="link-u t-small mb-2 shrink-0" data-i18n="selected.viewAll">{t['selected.viewAll']}</a>
     </div>
-
-    <!-- The Bento Grid with 3D Tilt & Video Hover -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-2 md:gap-y-20">
       {
-        selectedWorks.map((item, idx) => (
-          <a
-            href={`/work/${item.slug}`}
-            data-hover-video-container={item.videoPreview ? 'true' : undefined}
-            class={`group relative overflow-hidden rounded-2xl border border-neutral-200/80 dark:border-white/10 bg-neutral-950 flex flex-col justify-between p-6 transition-all duration-500 hover:border-sky-400/80 dark:hover:border-sky-400/80 shadow-md hover:shadow-2xl ${item.gridSpan} intersect-once intersect:opacity-100 intersect:translate-y-0 opacity-0 translate-y-6 duration-700`}
-          >
-            <div class="absolute inset-0 z-0 overflow-hidden">
-              <img
-                src={item.thumbnail}
-                alt={item.title}
-                class="w-full h-full object-cover opacity-50 group-hover:opacity-75 group-hover:scale-105 transition-all duration-700 ease-out"
-                loading="lazy"
-              />
-              {item.videoPreview && (
-                <video
-                  src={item.videoPreview}
-                  muted
-                  loop
-                  playsinline
-                  preload="none"
-                  class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-85 transition-opacity duration-500 pointer-events-none"
-                />
-              )}
-              <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/30 group-hover:from-black/80 transition-colors duration-500" />
-            </div>
-
-            <div class="relative z-10 flex items-center justify-between">
-              <div class="inline-flex items-center gap-2">
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-white/90 backdrop-blur-md border border-white/15 uppercase tracking-wider font-semibold">
-                  0{idx + 1}
-                </span>
-                <span
-                  class="text-[11px] font-mono uppercase tracking-wider text-neutral-300 font-medium"
-                  data-ar={projectsAr[item.slug]?.category}
-                >
-                  {item.category}
-                </span>
-              </div>
-
-              <div class="w-8 h-8 rounded-full border border-white/20 bg-white/10 backdrop-blur-md flex items-center justify-center text-white text-xs group-hover:bg-white group-hover:text-black group-hover:border-white transition-all duration-300">
-                ↗
-              </div>
-            </div>
-
-            <div class="relative z-10 pt-8">
-              <h3
-                class="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight mb-1.5 group-hover:text-sky-300 transition-colors duration-300"
-                data-ar={projectsAr[item.slug]?.title}
-              >
-                {item.title}
-              </h3>
-              <p
-                class="text-[11px] font-mono text-neutral-300 tracking-wide uppercase"
-                data-ar={projectsAr[item.slug]?.specs}
-              >
-                {item.specs}
-              </p>
-            </div>
-          </a>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- How I Can Help Section -->
-  <section
-    id="services"
-    class="max-w-6xl mx-auto px-4 sm:px-6 py-20 border-t border-neutral-200/80 dark:border-white/10"
-  >
-    <div class="flex items-end justify-between mb-12">
-      <div>
-        <span
-          class="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 block mb-1.5 font-bold"
-          data-i18n="services.badge"
-        >
-          {t['services.badge']}
-        </span>
-        <h2
-          class="text-2xl md:text-4xl font-bold text-neutral-900 dark:text-white tracking-tight"
-          data-i18n="services.title"
-        >
-          {t['services.title']}
-        </h2>
-      </div>
-      <a
-        href="/about#services"
-        class="text-xs font-mono text-sky-600 dark:text-sky-400 hover:underline uppercase tracking-wider font-semibold hidden sm:block"
-        data-i18n="services.viewAbout"
-      >
-        {t['services.viewAbout']}
-      </a>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-      {
-        services.map((srv) => (
-          <div class="relative p-7 rounded-2xl bg-white/80 dark:bg-neutral-900/60 backdrop-blur-xl border border-neutral-200/80 dark:border-white/10 shadow-sm flex flex-col justify-between intersect-once intersect:opacity-100 intersect:translate-y-0 opacity-0 translate-y-6 duration-700">
-            <div>
-              <span class="text-xs font-mono text-sky-600 dark:text-sky-400 font-bold uppercase tracking-wider block mb-4">
-                // {srv.step}
-              </span>
-              <h3
-                class="text-xl font-bold text-neutral-900 dark:text-white tracking-tight mb-3"
-                data-i18n={`services.${srv.step}.title`}
-              >
-                {t[`services.${srv.step}.title`]}
-              </h3>
-              <p
-                class="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-6 font-normal"
-                data-i18n={`services.${srv.step}.desc`}
-              >
-                {t[`services.${srv.step}.desc`]}
-              </p>
-            </div>
-
-            <div class="flex flex-wrap gap-1.5 pt-4 border-t border-neutral-200/60 dark:border-white/10">
-              {srv.tags.map((tag) => (
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-50 text-sky-800 dark:bg-white/5 dark:text-neutral-300 border border-sky-100 dark:border-white/10">
-                  {tag}
-                </span>
-              ))}
-            </div>
+        featured.map((p, i) => (
+          <div class={isWide(i) ? 'md:col-span-2' : ''}>
+            <WorkCard project={p} wide={isWide(i)} eager={i < 3} />
           </div>
         ))
       }
     </div>
   </section>
 
-  <!-- CTA Banner -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
-    <div
-      class="rounded-2xl p-8 md:p-12 bg-white/60 dark:bg-neutral-900/50 backdrop-blur-xl border border-sky-200/60 dark:border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-lg intersect-once intersect:opacity-100 intersect:translate-y-0 opacity-0 translate-y-6 duration-700"
-    >
-      <div class="max-w-xl">
-        <h2
-          class="text-2xl md:text-3xl font-bold text-neutral-900 dark:text-white tracking-tight mb-2"
-          data-i18n="cta.title"
-        >
-          {t['cta.title']}
-        </h2>
-        <p class="text-neutral-600 dark:text-neutral-300 text-sm" data-i18n="cta.subtitle">
-          {t['cta.subtitle']}
-        </p>
-      </div>
-      <a
-        href="/contact"
-        class="flex-shrink-0 px-7 py-3.5 rounded-xl bg-neutral-900 text-white dark:bg-white dark:text-black font-semibold text-xs tracking-wider uppercase hover:opacity-90 transition-all shadow-md"
-        data-i18n="cta.button"
+  <!-- What I do -->
+  <section id="services" class="wrap pt-28 md:pt-40">
+    <div class="mb-10 flex items-end justify-between gap-6 md:mb-14">
+      <h2 class="t-h1" data-i18n="services.title">{t['services.title']}</h2>
+      <a href="/about" class="link-u t-small mb-2 hidden shrink-0 sm:inline" data-i18n="services.viewAbout"
+        >{t['services.viewAbout']}</a
       >
-        {t['cta.button']}
-      </a>
+    </div>
+    <ul>
+      {
+        services.map((s) => (
+          <li class="rule grid grid-cols-1 gap-3 py-8 md:grid-cols-12 md:gap-6 md:py-10">
+            <h3 class="t-h2 md:col-span-6" data-i18n={`services.${s.n}.title`}>
+              {t[`services.${s.n}.title`]}
+            </h3>
+            <p class="t-body md:col-span-4" data-i18n={`services.${s.n}.desc`}>
+              {t[`services.${s.n}.desc`]}
+            </p>
+            <p class="t-meta md:col-span-2 md:text-end" dir="ltr">
+              {s.tools}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Contact -->
+  <section class="wrap pb-28 pt-28 md:pb-40 md:pt-40">
+    <div class="rule pt-14 md:pt-20">
+      <h2 class="t-h1 max-w-[16ch]" data-i18n="cta.title">{t['cta.title']}</h2>
+      <p class="t-lead mt-6 muted" data-i18n="cta.subtitle">{t['cta.subtitle']}</p>
+      <div class="mt-10 flex flex-col items-start gap-6 md:flex-row md:items-center md:gap-10">
+        <a href="/contact" class="btn-solid" data-i18n="cta.button">{t['cta.button']}</a>
+        <a href={`mailto:${contactEmail}`} class="link-u t-h3" dir="ltr">{contactEmail}</a>
+      </div>
     </div>
   </section>
 
-  <!-- Cinematic Video Modal (Lightbox) -->
+  <!-- Reel player -->
   <div
     id="showreel-modal"
-    class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-10 bg-black/92 backdrop-blur-2xl opacity-0 pointer-events-none transition-all duration-300"
+    class="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 p-3 opacity-0 pointer-events-none transition-opacity duration-300 sm:p-8"
     role="dialog"
     aria-modal="true"
-    aria-label="Mouad Rouini Showreel Player"
+    aria-label="Showreel"
   >
-    <!-- Close Button -->
     <button
       id="close-showreel-modal"
       type="button"
-      class="absolute top-4 right-4 sm:top-7 sm:right-7 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 flex items-center justify-center transition-all duration-300 cursor-pointer text-sm font-mono shadow-2xl"
-      aria-label="Close Showreel"
+      class="absolute end-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:bg-white hover:text-black sm:end-7 sm:top-7"
+      aria-label="Close"
     >
-      ✕
+      <svg
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg
+      >
     </button>
-
-    <!-- Modal Content Window -->
-    <div
-      class="relative w-full max-w-5xl aspect-video rounded-2xl overflow-hidden bg-black shadow-2xl border border-white/15 scale-95 transition-transform duration-300"
-      id="showreel-modal-container"
-    >
-      <iframe
-        id="showreel-iframe"
-        data-src={`https://www.youtube-nocookie.com/embed/${reel.youtubeId}?autoplay=1&rel=0&modestbranding=1`}
-        src=""
-        title="Mouad Rouini Showreel 2026"
-        class="w-full h-full"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen></iframe>
-    </div>
+    <video
+      id="showreel-video"
+      class="aspect-video w-full max-w-6xl bg-black"
+      data-src={reel.full}
+      controls
+      playsinline
+      preload="none"></video>
   </div>
 </Layout>
+
+<style>
+  #hero-loop {
+    filter: brightness(0.64) saturate(0.92);
+  }
+  .hero-shade {
+    background: linear-gradient(
+      to top,
+      rgb(26 27 29 / 97%) 0%,
+      rgb(26 27 29 / 78%) 30%,
+      rgb(26 27 29 / 30%) 62%,
+      rgb(26 27 29 / 50%) 100%
+    );
+  }
+</style>
 
 <script>
   function initShowreelModal() {
     const openBtn = document.getElementById('open-showreel-modal');
     const modal = document.getElementById('showreel-modal');
     const closeBtn = document.getElementById('close-showreel-modal');
-    const container = document.getElementById('showreel-modal-container');
-    const iframe = document.getElementById('showreel-iframe') as HTMLIFrameElement | null;
+    const video = document.getElementById('showreel-video') as HTMLVideoElement | null;
+    const loop = document.getElementById('hero-loop') as HTMLVideoElement | null;
+    if (!openBtn || !modal || !closeBtn || !video) return;
 
-    if (!openBtn || !modal || !closeBtn || !container || !iframe) return;
+    if (loop && window.matchMedia('(prefers-reduced-motion: reduce)').matches) loop.pause();
 
-    const openModal = () => {
-      const srcUrl = iframe.getAttribute('data-src') || '';
-      iframe.src = srcUrl;
+    const open = () => {
+      if (!video.src) video.src = video.dataset.src || '';
       modal.classList.remove('opacity-0', 'pointer-events-none');
-      modal.classList.add('opacity-100', 'pointer-events-auto');
-      container.classList.remove('scale-95');
-      container.classList.add('scale-100');
       document.body.style.overflow = 'hidden';
+      video.currentTime = 0;
+      video.play().catch(() => {});
+      closeBtn.focus();
     };
-
-    const closeModal = () => {
-      iframe.src = '';
-      modal.classList.remove('opacity-100', 'pointer-events-auto');
+    const close = () => {
+      video.pause();
       modal.classList.add('opacity-0', 'pointer-events-none');
-      container.classList.remove('scale-100');
-      container.classList.add('scale-95');
       document.body.style.overflow = '';
+      openBtn.focus();
     };
-
-    openBtn.addEventListener('click', openModal);
-    closeBtn.addEventListener('click', closeModal);
-
-    // Close when clicking on backdrop
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        closeModal();
-      }
-    });
-
-    // Close on Escape key
+    openBtn.onclick = open;
+    closeBtn.onclick = close;
+    modal.onclick = (e) => e.target === modal && close();
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('pointer-events-none')) {
-        closeModal();
-      }
+      if (e.key === 'Escape' && !modal.classList.contains('pointer-events-none')) close();
     });
   }
-
   initShowreelModal();
   document.addEventListener('astro:page-load', initShowreelModal);
 </script>

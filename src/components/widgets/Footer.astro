@@ -1,124 +1,43 @@
 ---
-import { Icon } from 'astro-icon/components';
-import { SITE } from 'astrowind:config';
-import { getHomePermalink } from '~/utils/permalinks';
-import Logo from '~/components/Logo.astro';
-import { projectsAr } from '~/data/projects-ar';
-
-interface Link {
-  text?: string;
-  href?: string;
-  ariaLabel?: string;
-  icon?: string;
-  i18nKey?: string;
-  slug?: string;
-  external?: boolean;
-}
-
-interface Links {
-  title?: string;
-  i18nKey?: string;
-  links: Array<Link>;
-}
+import { contactEmail, socialLinks } from '~/data/site';
 
 export interface Props {
-  links: Array<Links>;
-  secondaryLinks: Array<Link>;
-  socialLinks: Array<Link>;
-  footNote?: string;
-  theme?: string;
+  [key: string]: unknown;
 }
 
-const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme = 'light' } = Astro.props;
+const year = new Date().getFullYear();
 ---
 
-<footer class:list={[{ dark: theme === 'dark' }, 'relative border-t border-gray-200 dark:border-slate-800 not-prose']}>
-  <div class="dark:bg-dark absolute inset-0 pointer-events-none" aria-hidden="true"></div>
-  <div
-    class="relative max-w-7xl mx-auto px-4 sm:px-6 dark:text-slate-300 intersect-once intersect-quarter intersect-no-queue motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
-  >
-    <div class="grid grid-cols-12 gap-4 gap-y-8 sm:gap-8 py-8 md:py-12">
-      <div class="col-span-12 lg:col-span-4">
-        <div class="mb-4 inline-flex flex-col items-start">
-          <a class="inline-block mb-3.5" href={getHomePermalink()} aria-label={SITE?.name || 'Home'}>
-            <Logo size="footer" />
-          </a>
-          <div>
-            <a
-              class="inline-block font-bold text-xl tracking-tight text-white hover:text-sky-400 transition-colors w-[124px] text-center"
-              href={getHomePermalink()}>{SITE?.name}</a
-            >
-          </div>
-        </div>
-        <div class="text-sm text-muted flex gap-1">
-          {
-            secondaryLinks.map(({ text, href }, index) => (
-              <>
-                {index !== 0 ? ' · ' : ''}
-                <a
-                  class="text-muted hover:text-gray-700 dark:text-gray-400 hover:underline transition duration-150 ease-in-out"
-                  href={href}
-                  set:html={text}
-                />
-              </>
-            ))
-          }
-        </div>
-      </div>
+<footer class="mt-auto border-t border-[var(--c-line)]">
+  <div class="wrap grid grid-cols-1 gap-10 py-14 md:grid-cols-12 md:gap-6 md:py-16">
+    <div class="md:col-span-5">
+      <p class="t-h3" data-i18n="brand.name">Mouad Rouini</p>
+      <p class="t-small muted mt-2" data-i18n="footer.tagline">
+        Motion designer and filmmaker in Algiers, working with clients worldwide.
+      </p>
+      <a href={`mailto:${contactEmail}`} class="link-u t-small mt-6 inline-block" dir="ltr">{contactEmail}</a>
+    </div>
+    <nav class="md:col-span-3" aria-label="Footer">
+      <ul class="t-small space-y-2.5">
+        <li><a class="link-u" href="/work" data-i18n="nav.work">Work</a></li>
+        <li><a class="link-u" href="/about" data-i18n="nav.about">About</a></li>
+        <li><a class="link-u" href="/contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+    <ul class="t-small space-y-2.5 md:col-span-4 md:text-end">
       {
-        links.map(({ title, i18nKey: titleKey, links }) => (
-          <div class="col-span-6 md:col-span-3 lg:col-span-2">
-            <div class="dark:text-gray-300 font-medium mb-2" data-i18n={titleKey}>
-              {title}
-            </div>
-            {links && Array.isArray(links) && links.length > 0 && (
-              <ul class="text-sm">
-                {links.map(({ text, href, ariaLabel, i18nKey, slug }) => (
-                  <li class="mb-2">
-                    <a
-                      class="text-muted hover:text-gray-700 hover:underline dark:text-gray-400 transition duration-150 ease-in-out"
-                      href={href}
-                      aria-label={ariaLabel}
-                      data-i18n={i18nKey}
-                      data-ar={slug ? projectsAr[slug]?.title : undefined}
-                    >
-                      {text}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+        socialLinks.map((s) => (
+          <li>
+            <a class="link-u" href={s.href} target="_blank" rel="noopener noreferrer">
+              {s.name}
+            </a>
+          </li>
         ))
       }
-    </div>
-    <div class="md:flex md:items-center md:justify-between py-6 md:py-8">
-      {
-        socialLinks?.length ? (
-          <ul class="flex mb-4 md:order-1 -ml-2 md:ml-4 md:mb-0 rtl:ml-0 rtl:-mr-2 rtl:md:ml-0 rtl:md:mr-4">
-            {socialLinks.map(({ ariaLabel, href, text, icon, external }) => (
-              <li>
-                <a
-                  class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
-                  aria-label={ariaLabel}
-                  href={href}
-                  target={external ? '_blank' : undefined}
-                  rel={external ? 'noopener noreferrer' : undefined}
-                >
-                  {icon && <Icon name={icon} class="w-5 h-5" />}
-                  <Fragment set:html={text} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          ''
-        )
-      }
-
-      <div class="text-sm mr-4 dark:text-muted">
-        <Fragment set:html={footNote} />
-      </div>
-    </div>
+    </ul>
+  </div>
+  <div class="wrap flex flex-col justify-between gap-2 pb-10 t-meta sm:flex-row">
+    <span>© {year} Mouad Rouini</span>
+    <span data-i18n="footer.location">Algiers, Algeria</span>
   </div>
 </footer>
