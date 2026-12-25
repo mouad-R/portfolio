@@ -664,81 +664,182 @@ html[dir='rtl'] .nq .calm::before {
     object-position: 0 0;
   }
 }
-/* The controls sit on a raised white card, like everything on the two phones. */
-.nq-card {
+/* Five keys, each with a shot from its own scene on it. They stand on the clay like the things in the film: raised until pressed. */
+.nq-desk {
   position: relative;
   display: grid;
-  gap: 1rem 3rem;
-  margin-top: 1.5rem;
-  padding: 0.75rem;
-  border-radius: 1.75rem;
-  background: #efece6;
-  box-shadow:
-    inset 0 2px 0 #fff,
-    inset 0 -3px 5px rgb(90 60 40 / 14%),
-    8px 14px 26px rgb(60 24 8 / 34%);
+  gap: 1rem;
+  margin-top: 1.25rem;
 }
 .nq-sets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  align-items: start;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.4rem, 1.1vw, 0.9rem);
 }
 .nq-sets button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 2.9rem;
-  padding: 0 1.1rem;
-  border-radius: 999px;
-  color: #4a423b;
-  font-size: 1rem;
-  font-weight: 500;
-  white-space: nowrap;
-}
-.nq-sets button:hover {
+  --deep: 5px;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(4px, 0.5vw, 7px);
+  border-radius: clamp(0.8rem, 1.3vw, 1.1rem);
+  background: #f6f3ee;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 var(--deep) 0 #c2b5a6,
+    0 calc(var(--deep) + 1px) 0 1px rgb(60 24 8 / 45%),
+    0 calc(var(--deep) + 9px) 18px rgb(50 18 4 / 48%);
   color: #14110f;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.16s ease-out,
+    box-shadow 0.16s ease-out,
+    background-color 0.16s ease-out;
 }
-.nq-sets button[aria-selected='true'] {
-  background: #dcd8d0;
-  box-shadow: inset 0 2px 4px rgb(60 44 30 / 28%);
-  color: #14110f;
+.nq-sets .pic {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: clamp(0.55rem, 0.9vw, 0.75rem);
+  background: #0b0d0e;
+  overflow: hidden;
 }
-.nq-sets button::before {
-  content: '';
-  width: 0.8rem;
-  height: 0.8rem;
-  margin-inline-start: -0.25rem;
+.nq-sets img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nq-sets .go {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  width: 1.7rem;
   border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #b8f5c4 0 8%, #35c55c 22%, #17a043 62%, #0b7a30);
+  box-shadow: 0 0 0 2px #f6f3ee;
+}
+.nq-sets .name {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 2.6rem;
+  padding: 0.2rem 0.15rem 0;
+  font-size: clamp(0.85rem, 1.15vw, 1rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+@media (hover: hover) {
+  .nq-sets button:hover {
+    --deep: 8px;
+    transform: translateY(-3px);
+  }
+}
+.nq-sets button:active {
+  --deep: 1px;
+  transform: translateY(4px);
+}
+/* The open one is pressed in, dark like the window above it, with the ring of the play slide. */
+.nq-sets button[aria-selected='true'] {
+  background: #14110f;
+  box-shadow:
+    0 0 0 3px #2fd566,
+    0 3px 10px rgb(50 18 4 / 50%);
+  color: #fff;
+  cursor: default;
+  transform: translateY(4px);
+}
+.nq-sets button[aria-selected='true'] .go {
   display: none;
 }
-.nq-sets button[aria-selected='true']::before {
-  display: block;
+/* Once, when the row comes up, the keys go down one after another: this is something to press. */
+.nq-sets.is-in button:not([aria-selected='true']) {
+  animation: nq-key 0.5s ease-in-out calc(0.25s + var(--i) * 0.13s) 1;
 }
+@keyframes nq-key {
+  45% {
+    --deep: 1px;
+    transform: translateY(4px);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 1px 0 #c2b5a6,
+      0 2px 0 1px rgb(60 24 8 / 45%),
+      0 5px 9px rgb(50 18 4 / 48%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nq-sets.is-in button {
+    animation: none !important;
+  }
+}
+/* All five notes share one place, so changing the scene never moves the page. */
 .nq-notes {
-  align-self: center;
-  padding: 0.25rem 1rem 0.75rem;
+  display: grid;
 }
 .nq-notes p {
+  grid-area: 1 / 1;
+  align-self: start;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.9rem;
+  background: #14110f;
   font-size: 1rem;
   line-height: 1.5;
 }
+.nq .day .nq-notes p {
+  color: #f4f2ed;
+}
+.nq-notes p.is-off {
+  visibility: hidden;
+}
 html.lang-ar .nq-notes p {
-  line-height: 1.8;
+  line-height: 1.75;
+}
+@media (max-width: 47.99rem) {
+  .nq-desk {
+    gap: 1.1rem;
+  }
+  .nq-sets .pic {
+    aspect-ratio: 1;
+  }
+  .nq-sets .go {
+    bottom: 3px;
+    left: 3px;
+    width: 1.15rem;
+    box-shadow: 0 0 0 1.5px #f6f3ee;
+  }
+  .nq-sets .name {
+    min-height: 2.35rem;
+    padding: 0.15rem 0 0;
+    font-size: clamp(0.7rem, 3.2vw, 0.95rem);
+    line-height: 1.2;
+  }
+}
+@media (max-width: 22.49rem) {
+  .nq-sets {
+    gap: 0.3rem;
+  }
+  .nq-sets button {
+    padding: 3px 2px;
+  }
+  .nq-sets .go {
+    width: 1rem;
+  }
+  .nq-sets .name {
+    font-size: 0.65rem;
+  }
 }
 @media (min-width: 64rem) {
-  .nq-card {
-    grid-template-columns: auto minmax(20rem, 1fr);
+  .nq-desk {
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+    gap: 1.25rem;
   }
-  .nq-notes {
-    padding: 0.35rem 1.25rem 0.35rem 0;
-    min-height: 4.6rem;
+  .nq-notes p {
     display: grid;
+    align-self: stretch;
     align-items: center;
-  }
-  html[dir='rtl'] .nq-notes {
-    padding: 0.35rem 0 0.35rem 1.25rem;
+    padding: 1rem 1.4rem;
+    border-radius: 1.1rem;
   }
 }
 .nq-clay :focus-visible,

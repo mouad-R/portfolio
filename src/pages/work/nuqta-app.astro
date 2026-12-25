@@ -231,10 +231,10 @@ const facts = [
           </h2>
           <p
             class="t-lead mt-6"
-            data-ar="المشاهد الحقيقية كما هي على الشاشة. الخط الأخضر هو طريق النقطة، علامة لكل كادر."
+            data-ar="المشاهد الحقيقية كما هي على الشاشة. الخط الأخضر هو طريق النقطة، علامة لكل كادر. اضغط الصور تحت النافذة لتنتقل بين المشاهد."
           >
             The working scenes, recorded off the screen. The green line is the way the dot goes, one mark for every
-            frame.
+            frame. Press the pictures under the window to move between scenes.
           </p>
         </div>
       </div>
@@ -255,7 +255,7 @@ const facts = [
             ))
           }
         </div>
-        <div class="nq-card">
+        <div class="nq-desk">
           <div class="nq-sets" role="tablist" aria-label="Scenes">
             {
               sets.map((s, i) => (
@@ -264,9 +264,21 @@ const facts = [
                   role="tab"
                   aria-controls="nq-window"
                   aria-selected={i === 0 ? 'true' : 'false'}
-                  data-ar={s.name.ar}
+                  style={`--i:${i}`}
                 >
-                  {s.name.en}
+                  <span class="pic">
+                    <picture>
+                      <source media="(max-width: 47.99rem)" srcset={`${BASE}blender/${s.key}_key_s.webp`} />
+                      <img src={`${BASE}blender/${s.key}_key.webp`} alt="" loading="lazy" decoding="async" />
+                    </picture>
+                    <svg class="go" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="12" fill="#17150f" />
+                      <path d="M9.3 7.2v9.6l7.6-4.8z" fill="#fff" />
+                    </svg>
+                  </span>
+                  <span class="name" data-ar={s.name.ar}>
+                    {s.name.en}
+                  </span>
                 </button>
               ))
             }
@@ -274,7 +286,7 @@ const facts = [
           <div class="nq-notes">
             {
               sets.map((s, i) => (
-                <p class="t-body" data-ar={s.note.ar} hidden={i > 0}>
+                <p class:list={['t-body', i > 0 && 'is-off']} data-ar={s.note.ar}>
                   {s.note.en}
                 </p>
               ))

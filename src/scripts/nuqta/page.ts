@@ -372,7 +372,7 @@ export function start(root: HTMLElement): () => void {
       t.setAttribute('aria-selected', String(i === n));
       t.tabIndex = i === n ? 0 : -1;
     });
-    notes.forEach((t, i) => (t.hidden = i !== n));
+    notes.forEach((t, i) => t.classList.toggle('is-off', i !== n));
     loops.forEach((v, i) => {
       v.classList.toggle('is-on', i === n);
       if (i === n && winSeen) {
@@ -407,6 +407,9 @@ export function start(root: HTMLElement): () => void {
     },
     '150px'
   );
+
+  const keys = q('.nq-sets');
+  seen(keys, (v) => v && keys.classList.add('is-in'), '0px 0px -12% 0px');
 
   /* ───────── The last frames ───────── */
   const end = q('.nq-end');
