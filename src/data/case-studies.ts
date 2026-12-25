@@ -32,6 +32,13 @@ export const caseStudies: Record<string, CaseStudy> = {
     sections: [],
     stills: [],
   },
+  // the other line too: src/pages/work/other-line.astro
+  'other-line': {
+    client: { en: 'Personal project', ar: 'مشروع شخصي' },
+    film: film('other-line', '0:50'),
+    sections: [],
+    stills: [],
+  },
   // radd too: src/pages/work/radd.astro
   radd: {
     concept: true,

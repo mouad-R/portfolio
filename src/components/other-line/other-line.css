@@ -1,0 +1,744 @@
+/* The page of "The Other Line". It stands on the film's own floor. Yellow belongs to the hero, so on this page it belongs to the visitor. */
+@font-face {
+  font-family: 'Cabinet Grotesk';
+  src: url('/projects/other-line/cabinet-black.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+}
+.ol {
+  --floor: #5f1638;
+  --ink: #1c0512;
+  --cream: #ffeeda;
+  --rasp: #f2557f;
+  --sun: #ffc800;
+  --teal: #0b6661;
+  --go: cubic-bezier(0.55, 0, 0.2, 1);
+  --bar: 4rem;
+  position: relative;
+  overflow-x: clip;
+  padding-top: var(--bar);
+  background: var(--floor);
+  color: var(--cream);
+  line-height: 1.6;
+}
+@media (min-width: 48rem) {
+  .ol {
+    --bar: 4.5rem;
+  }
+}
+body:has(.ol) #site-header .header-bar,
+body:has(.ol) #site-header.is-solid .header-bar {
+  background: #541234;
+  border-bottom-color: #541234;
+}
+html.lang-ar .ol {
+  font-family: var(--font-ar-display);
+  line-height: 1.75;
+}
+html.lang-ar .ol :is(p, dd, dt, small, .tag, .score, .ol-btn) {
+  font-family: inherit;
+}
+.ol h1,
+.ol h2 {
+  font-family: 'Cabinet Grotesk', var(--font-latin);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--cream);
+  text-wrap: balance;
+}
+html.lang-ar .ol h1,
+html.lang-ar .ol h2 {
+  font-family: var(--font-ar-display);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.ol h2 {
+  font-size: clamp(1.75rem, 2.9vw, 2.6rem);
+}
+html.lang-ar .ol h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+}
+.ol p {
+  text-wrap: pretty;
+}
+.ol h2 + p {
+  margin-top: 0.5rem;
+  max-width: 44rem;
+  color: #ffe3d0;
+}
+.ol :focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 4px;
+}
+.ol [hidden] {
+  display: none;
+}
+.ol-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 0.5rem;
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+.ol-btn:hover {
+  background: #fff;
+}
+.ol-btn[aria-disabled='true'] {
+  background: #d9a9a6;
+  cursor: default;
+}
+.ol-btn svg {
+  flex: none;
+  width: 0.85rem;
+  fill: currentColor;
+}
+
+/* ───── The film ───── */
+.ol-film {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-height: calc(100svh - var(--bar));
+  background: var(--floor);
+}
+.ol-film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+.ol-film.is-on {
+  background: var(--ink);
+}
+.ol-film.is-on video {
+  object-fit: contain;
+}
+.ol-film video::cue {
+  background: rgb(28 5 18 / 78%);
+  color: #ffeeda;
+  font-family: 'Alexandria', 'Archivo', sans-serif;
+}
+.ol-film .name {
+  position: absolute;
+  inset-inline: 0;
+  bottom: clamp(1rem, 2.9vw, 2.6rem);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem 2rem;
+}
+html.lang-ar .ol-film .name {
+  justify-content: flex-start;
+}
+.ol-film h1 {
+  font-size: clamp(2.3rem, 4.4vw, 4rem);
+}
+html.lang-ar .ol-film h1 {
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  line-height: 1.2;
+}
+.ol-film.is-on .name {
+  display: none;
+}
+.ol-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  padding-block: 2.25rem clamp(3.5rem, 5vw, 5rem);
+}
+.ol-intro > p {
+  max-width: 34rem;
+  font-size: 1.1875rem;
+  color: #ffe9d8;
+}
+.ol-intro dl {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 1rem clamp(1.25rem, 2.6vw, 2.75rem);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.ol-intro dt {
+  font-size: 0.875rem;
+  color: #f0c3c4;
+}
+@media (max-width: 72rem) {
+  .ol-intro dl {
+    grid-template-columns: repeat(2, auto);
+  }
+}
+
+/* ───── Pick a line ───── */
+.ol:not(.is-live) .score {
+  visibility: hidden;
+}
+.ol-pick .top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  min-height: 7.5rem;
+  padding-bottom: 1.75rem;
+}
+.ol-pick .top[hidden] {
+  display: none;
+}
+.ol-pick .score {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 1.75rem;
+}
+.ol-pick .n {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.ol-pick .n b {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.ol-pick .d {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+.ol-pick .d:empty {
+  display: none;
+}
+.ol-pick .d i {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: #a04a72;
+}
+.ol-pick .d i.y {
+  background: var(--sun);
+}
+.ol-lanes {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1920 / 1060;
+  max-height: calc(100svh - var(--bar));
+  background: #6e1a42;
+}
+.ol-lanes picture,
+.ol-lanes img,
+.ol-lanes canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ol-lanes img {
+  object-fit: cover;
+  object-position: right;
+}
+html[dir='rtl'] .ol-lanes img {
+  transform: scaleX(-1);
+}
+.ol-lanes canvas {
+  /* the numbers on the floor stand on the page margin */
+  text-indent: max(clamp(1.25rem, 4vw, 3rem), calc((100vw - 84rem) / 2 + 3rem));
+  visibility: hidden;
+}
+.ol-lanes.is-ready canvas {
+  visibility: visible;
+}
+.ol-lanes.is-ready picture {
+  display: none;
+}
+.ol-lanes .lane {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(1.9% + var(--n) * 32.08%);
+  height: 32.08%;
+  cursor: pointer;
+  background: rgb(255 238 218 / 0%);
+  transition: background-color 0.3s ease;
+}
+.ol-lanes .lane:focus-visible {
+  outline-offset: -8px;
+}
+@media (hover: hover) {
+  .ol-lanes:not(.is-busy) .lane:hover {
+    background: rgb(255 238 218 / 7%);
+  }
+}
+.ol-lanes.is-busy .lane {
+  cursor: default;
+}
+
+/* ───── The two instruments ───── */
+.ol-sound {
+  padding-block: clamp(3.25rem, 5.4vw, 5rem);
+  background: var(--teal);
+}
+.ol-sound h2 + p {
+  color: #e6f3e6;
+}
+.ol-sound .roll {
+  display: grid;
+  grid-template-columns: 660fr 532fr;
+  margin-top: 2.25rem;
+}
+.ol-sound .sheet {
+  position: relative;
+}
+.ol-sound .sheet svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+html[dir='rtl'] .ol-sound .sheet svg {
+  transform: scaleX(-1);
+}
+.ol-sound .rope {
+  fill: none;
+  stroke: #07423f;
+  stroke-width: 5;
+}
+.ol-sound .s {
+  fill: #07423f;
+}
+.ol-sound .p {
+  fill: var(--cream);
+}
+.ol-sound .q {
+  fill: #e9b9a6;
+}
+.ol-sound rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    fill 0.18s ease,
+    transform 0.3s ease;
+}
+.ol-sound rect.c {
+  fill: #ff7a9c;
+}
+.ol-sound rect.b {
+  fill: var(--sun);
+}
+.ol-sound .is-playing rect:not(.is-on) {
+  fill: #2f8580;
+  transform: scaleY(0.7);
+}
+.ol-sound .tag {
+  position: absolute;
+  inset-inline-start: 0.3rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.ol-sound .tag.c {
+  top: 7%;
+  color: #ffa9bf;
+}
+.ol-sound .tag.b {
+  top: 53.5%;
+  color: var(--sun);
+}
+.ol-sound .cap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.ol-sound .cap b {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.ol-btn.round {
+  flex: none;
+  width: 3.25rem;
+  padding: 0;
+  border-radius: 50%;
+}
+.ol-btn .no,
+.ol-btn[aria-pressed='true'] .go {
+  display: none;
+}
+.ol-btn[aria-pressed='true'] .no {
+  display: block;
+}
+
+/* ───── Three exits ───── */
+.ol-out {
+  padding-block: clamp(3.25rem, 5vw, 4.75rem) clamp(3.5rem, 6vw, 5.5rem);
+}
+.ol-out h2 {
+  margin-bottom: 1.75rem;
+}
+.ol .exits {
+  --lane: 8.6rem;
+  --car: 9.4rem;
+  --gap: 9.8rem;
+  --first: 9.4rem;
+  --side: 1;
+  border-bottom: 9px solid var(--cream);
+}
+html[dir='rtl'] .ol .exits {
+  --side: -1;
+}
+.ol .exit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  height: var(--lane);
+  border-top: 9px solid var(--cream);
+}
+.ol .exit:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--sun);
+}
+.ol .to {
+  position: relative;
+  z-index: 2;
+  line-height: 1.35;
+}
+.ol .to small {
+  display: block;
+  font-size: 0.9375rem;
+  color: #ffd9c8;
+}
+.ol .to strong {
+  display: block;
+  font-family: 'Cabinet Grotesk', var(--font-latin);
+  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+  font-weight: 900;
+  line-height: 1.15;
+}
+html.lang-ar .ol .to strong {
+  font-family: var(--font-ar-display);
+  font-size: clamp(1.3rem, 2.3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.4;
+}
+.ol .road {
+  position: absolute;
+  inset: 0;
+}
+.ol .road img {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: calc(var(--first) + var(--i) * var(--gap));
+  width: var(--car);
+  max-width: none;
+  height: auto;
+  margin-top: calc(var(--car) * -0.275);
+  transform: translateX(var(--x, 0)) scaleX(var(--side));
+  transition: transform 1.3s var(--go);
+  transition-delay: calc(var(--i) * 0.11s);
+}
+.ol .arm {
+  position: absolute;
+  top: 0.55rem;
+  inset-inline-end: 7.8rem;
+  width: 0.65rem;
+  height: calc(var(--lane) - 1.8rem);
+}
+.ol .arm::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-left: -0.7rem;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.ol .arm b {
+  position: absolute;
+  inset: 0.7rem 0 0;
+  background: repeating-linear-gradient(var(--cream) 0 0.95rem, var(--rasp) 0.95rem 1.9rem);
+  transform-origin: 50% 0;
+  transition: transform 0.7s var(--go);
+}
+.ol .sign {
+  position: absolute;
+  z-index: 1;
+  top: 0.55rem;
+  inset-inline-end: 1.1rem;
+  display: grid;
+  place-items: center;
+  width: 5.6rem;
+  height: 2.75rem;
+  border: 5px solid var(--cream);
+  border-radius: 0.55rem;
+  background: #139a90;
+  color: #fff6ea;
+  font-size: 1rem;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1;
+}
+.ol .arrow {
+  position: absolute;
+  bottom: 0.95rem;
+  inset-inline-end: 1.9rem;
+  width: 4rem;
+  fill: #430d27;
+  transform: scaleX(var(--side));
+  transition: fill 0.5s ease;
+}
+.ol .light {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  inset-inline-end: 0;
+  width: calc(var(--first) + 0.4rem);
+  background: linear-gradient(to right, rgb(255 233 168 / 75%), rgb(255 170 120 / 28%) 55%, rgb(255 154 120 / 0%));
+  clip-path: polygon(0 30%, 100% -30%, 100% 130%, 0 70%);
+  filter: blur(3px);
+  transform: translateX(var(--x, 0)) scaleX(var(--side));
+  transition: transform 1.3s var(--go);
+}
+/* the first line is open: the visitor's car rolls up to it, and the barrier lets it through */
+.ol .is-first {
+  --first: 21rem;
+}
+.ol .is-first .arm b {
+  transform: scaleY(0.12);
+  transition-delay: 0.75s;
+}
+.ol .is-first .arrow {
+  fill: var(--cream);
+  transition-delay: 0.75s;
+}
+.ol.is-live .exits:not(.is-in) .is-first {
+  --x: calc(-14rem * var(--side));
+}
+.ol.is-live .exits:not(.is-in) .is-first .arm b {
+  transform: none;
+}
+.ol.is-live .exits:not(.is-in) .is-first .arrow {
+  fill: #430d27;
+}
+/* on the way out the cars leave and the lane is clear */
+@media (hover: hover) {
+  .ol .exit:hover .arm b {
+    transform: scaleY(0.12);
+    transition-delay: 0s;
+  }
+  .ol .exit:hover .arrow {
+    fill: var(--cream);
+    transition-delay: 0.1s;
+  }
+  .ol .exits.is-in .exit:hover {
+    --x: calc(62rem * var(--side));
+  }
+  .ol .exits.is-in .is-first:hover {
+    --x: calc(34rem * var(--side));
+  }
+}
+.ol .exit:focus-visible .arm b {
+  transform: scaleY(0.12);
+}
+.ol .exit:focus-visible .arrow {
+  fill: var(--cream);
+}
+
+/* ───── Tablets: the name stands under the film, and fewer cars wait ───── */
+@media (max-width: 62rem) {
+  .ol-film .name {
+    position: static;
+    padding-top: 1.5rem;
+  }
+  .ol-film {
+    overflow: visible;
+    aspect-ratio: auto;
+    max-height: none;
+  }
+  .ol-film video {
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+  .ol-film.is-on {
+    background: none;
+  }
+  .ol-film.is-on .name {
+    display: flex;
+  }
+  .ol-film.is-on .ol-btn {
+    display: none;
+  }
+  .ol-film .name,
+  html.lang-ar .ol-film .name {
+    display: block;
+  }
+  .ol-film .ol-btn {
+    position: absolute;
+    inset-inline-end: 1.25rem;
+    top: calc(56.25vw - 4.5rem);
+    width: 3.6rem;
+    height: 3.6rem;
+    padding: 0;
+    border-radius: 50%;
+  }
+  html.lang-ar .ol-film .ol-btn {
+    inset-inline: 1.25rem auto;
+  }
+  .ol-film .ol-btn svg {
+    width: 1.1rem;
+  }
+  .ol-film .ol-btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ol .is-first {
+    --first: 17rem;
+  }
+  .ol .road img:is([style='--i:2'], [style='--i:3']) {
+    display: none;
+  }
+  .ol.is-live .exits:not(.is-in) .is-first {
+    --x: calc(-7rem * var(--side));
+  }
+}
+
+/* ───── Phones ───── */
+@media (max-width: 48rem) {
+  .ol-intro {
+    grid-template-columns: 1fr;
+    padding-top: 0.5rem;
+  }
+  .ol-intro > p {
+    font-size: 1.0625rem;
+  }
+  .ol-intro dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.5rem;
+  }
+  .ol-pick .top {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: 14rem;
+    padding-bottom: 1.4rem;
+  }
+  .ol-pick .score {
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.7rem;
+    margin-top: auto;
+  }
+  .ol-pick .score .ol-btn {
+    flex: none;
+    padding-inline: 1.1rem;
+    font-size: 0.9375rem;
+  }
+  .ol-pick .n {
+    font-size: 0.875rem;
+  }
+  .ol-pick .d {
+    flex-wrap: wrap;
+  }
+  .ol-lanes {
+    aspect-ratio: 1080 / 1880;
+    max-height: none;
+  }
+  .ol-lanes img {
+    object-position: top;
+  }
+  .ol-lanes .lane {
+    inset-inline: calc(3.7% + var(--n) * 31.5%) auto;
+    top: 0;
+    width: 31.5%;
+    height: 100%;
+  }
+  .ol-sound .roll {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+  .ol-sound .tag {
+    font-size: 0.78rem;
+  }
+  .ol-sound .tag.c {
+    top: 4.5%;
+  }
+  .ol .exits {
+    --lane: 6.6rem;
+    --car: 6.6rem;
+    --first: 5.9rem;
+    border-bottom-width: 6px;
+  }
+  .ol .is-first {
+    --first: 6.6rem;
+  }
+  .ol .exit {
+    border-top-width: 6px;
+  }
+  .ol .road img:not([style='--i:0']) {
+    display: none;
+  }
+  .ol .arm {
+    top: 0.4rem;
+    inset-inline-end: 5.4rem;
+    width: 0.5rem;
+    height: calc(var(--lane) - 1.2rem);
+  }
+  .ol .arm::before {
+    width: 1rem;
+    height: 1rem;
+    margin-left: -0.5rem;
+  }
+  .ol .sign {
+    inset-inline-end: 0.6rem;
+    width: 4.1rem;
+    height: 2.1rem;
+    border-width: 4px;
+    font-size: 0.8125rem;
+  }
+  .ol .arrow {
+    inset-inline-end: 1.1rem;
+    bottom: 0.8rem;
+    width: 3.1rem;
+  }
+  .ol.is-live .exits:not(.is-in) .is-first {
+    --x: calc(-4rem * var(--side));
+  }
+}
+
+@media (max-width: 26rem) {
+  .ol .exits {
+    --car: 5.9rem;
+  }
+  .ol .to small {
+    font-size: 0.8125rem;
+  }
+  .ol .to strong {
+    font-size: 1.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ol *,
+  .ol *::before {
+    transition: none !important;
+  }
+}

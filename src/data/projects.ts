@@ -80,6 +80,22 @@ export const projects: Project[] = [
     media: [],
   },
   {
+    slug: 'other-line',
+    title: 'The Other Line',
+    category: 'Animated explainer, personal project',
+    categoryKey: 'motion',
+    year: '2026',
+    role: 'Concept, design and animation',
+    specs: 'After Effects, 2D animation, original score',
+    description:
+      'A 50 second animated explainer about why the other line always moves faster, and the simple fix: one line for everyone.',
+    featured: true,
+    thumbnail: '/projects/other-line/thumb.webp',
+    videoPreview: '/projects/other-line/preview.mp4',
+    mediaGap: 'md',
+    media: [],
+  },
+  {
     slug: 'radd',
     title: 'radd',
     category: 'SaaS launch film, concept',

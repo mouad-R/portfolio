@@ -1,0 +1,284 @@
+---
+export const prerender = true;
+
+import Layout from '~/layouts/PageLayout.astro';
+import { projects } from '~/data/projects';
+import { projectsAr } from '~/data/projects-ar';
+import { caseStudies } from '~/data/case-studies';
+import { bass, clarinet, shared, text, say, type Note } from '~/components/other-line/content';
+import '~/components/other-line/other-line.css';
+
+const SLUG = 'other-line';
+const BASE = `/projects/${SLUG}/`;
+const index = projects.findIndex((p) => p.slug === SLUG);
+const project = projects[index];
+const next = projects[(index + 1) % projects.length];
+const ar = projectsAr[SLUG];
+const film = caseStudies[SLUG].film!;
+
+const metadata = {
+  title: `${project.title} · Mouad Rouini`,
+  description: project.description,
+  openGraph: { images: [{ url: film.poster }] },
+};
+const facts = [
+  { key: 'work.role', en: 'Role', v: { en: project.role, ar: ar.role } },
+  { ar: 'النوع', en: 'Kind', v: { en: 'Explainer, personal project', ar: 'فيلم شرح، مشروع شخصي' } },
+  { ar: 'الأدوات', en: 'Made with', v: { en: 'After Effects', ar: 'After Effects' } },
+  {
+    ar: 'الصوت',
+    en: 'Sound',
+    v: { en: 'Original score, ElevenLabs voice', ar: 'لحن أصلي، وتعليق من ElevenLabs' },
+  },
+];
+
+// The two pictures of the score. 150 units are one second.
+const S = 150;
+const bar = ([t, , d]: Note, from: number, y: number, min: number, max: number) => ({
+  t: Number((t - from).toFixed(3)),
+  x: Number(((t - from) * S + 4).toFixed(1)),
+  y: Number(y.toFixed(1)),
+  w: Number(Math.min(max, Math.max(min, d * S)).toFixed(1)),
+});
+const TWO = 2.25;
+const ONE = 31.12;
+const upper = clarinet.map((n) => bar(n, TWO, 120 - (n[1] - 72) * 5.6, 24, 60));
+const lower = bass.map((n) => bar(n, TWO, 262 - (n[1] - 50) * 12, 18, 120));
+const both = shared.map((n) => bar(n, ONE, 190 - (n[1] - 72) * 8.4, 26, 60));
+const post = (x: number, y: number) => ({ x, y });
+const postsTwo = [30, 230, 430].flatMap((x) => [post(x, 10), post(x, 150), post(x, 290)]);
+postsTwo.push(post(590, 150), post(630, 10), post(630, 290));
+const postsOne = [84, 284, 484].flatMap((x) => [post(x, 62), post(x, 238)]);
+
+const exits = [
+  {
+    href: `/work/${next.slug}`,
+    small: { en: 'Next project', ar: 'المشروع التالي' },
+    big: { en: next.title, ar: projectsAr[next.slug]?.title ?? next.title },
+    cars: ['sun'],
+  },
+  {
+    href: '/work',
+    small: { en: 'Back to', ar: 'ارجع إلى' },
+    big: { en: 'All work', ar: 'كل الأعمال' },
+    cars: ['cream', 'wine', 'rasp', 'berry'],
+  },
+  {
+    href: '/contact',
+    small: { en: 'Have a film in mind?', ar: 'عندك فكرة فيلم؟' },
+    big: { en: 'Contact me', ar: 'تواصل معي' },
+    cars: ['rasp', 'cream', 'wine'],
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <article class="ol" data-other-line>
+    <section class="ol-film">
+      <video
+        src={film.src}
+        poster={`${BASE}poster.webp`}
+        playsinline
+        preload="none"
+        aria-label="The Other Line, the film"
+      >
+        <track kind="subtitles" srclang="en" label="English" src={`${BASE}en.vtt`} />
+        <track kind="subtitles" srclang="ar" label="العربية" src={`${BASE}ar.vtt`} />
+      </video>
+      <div class="name wrap">
+        <h1 data-ar={ar.title}>{project.title}</h1>
+        <button type="button" class="ol-btn" data-play>
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4.8v10.4L11 6z"></path></svg>
+          <span data-ar={text.play.ar}>{text.play.en}</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="ol-intro wrap">
+      <p data-ar={text.intro.ar}>{text.intro.en}</p>
+      <dl>
+        {
+          facts.map((f) => (
+            <div>
+              <dt data-i18n={f.key} data-ar={f.ar}>
+                {f.en}
+              </dt>
+              <dd data-ar={f.v.ar}>{f.v.en}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="ol-pick">
+      <div class="wrap top" data-when="three">
+        <div>
+          <h2 data-ar={text.pick.ar}>{text.pick.en}</h2>
+          <p data-tip data-ar={text.pickSay.ar}>{text.pickSay.en}</p>
+        </div>
+        <div class="score">
+          <div class="n" role="status">
+            <span class="d" data-dots aria-hidden="true"></span>
+            <span data-label data-ar={say.start.ar}>{say.start.en}</span>
+            <b data-count></b>
+          </div>
+          <button type="button" class="ol-btn" data-one data-ar={text.toOne.ar}>{text.toOne.en}</button>
+        </div>
+      </div>
+      <div class="wrap top" data-when="one" hidden>
+        <div>
+          <h2 data-ar={text.one.ar}>{text.one.en}</h2>
+          <p data-ar={text.oneSay.ar}>{text.oneSay.en}</p>
+        </div>
+        <div class="score">
+          <button type="button" class="ol-btn" data-three data-ar={text.toThree.ar}>{text.toThree.en}</button>
+        </div>
+      </div>
+      <div class="ol-lanes">
+        <picture>
+          <source media="(max-width: 48rem)" srcset={`${BASE}lanes_tall.webp`} />
+          <img src={`${BASE}lanes.webp`} alt="" loading="lazy" />
+        </picture>
+        <canvas aria-hidden="true"></canvas>
+        {
+          [1, 2, 3].map((n) => (
+            <button type="button" class="lane" data-lane={n - 1} style={`--n:${n - 1}`}>
+              <span class="sr-only" data-ar={`الطابور ${n}`}>{`Line ${n}`}</span>
+            </button>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="ol-sound">
+      <div class="wrap">
+        <h2 data-ar={text.sound.ar}>{text.sound.en}</h2>
+        <p data-ar={text.soundSay.ar}>{text.soundSay.en}</p>
+        <div class="roll">
+          <div class="part" data-tune={`${BASE}two.m4a`}>
+            <div class="sheet">
+              <svg viewBox="0 0 660 300" aria-hidden="true">
+                <path class="rope" d="M0 10H661M0 290H661M0 150H590"></path>
+                {upper.map((n) => <rect class="c" data-t={n.t} x={n.x} y={n.y} width={n.w} height="14" rx="7" />)}
+                {lower.map((n) => <rect class="b" data-t={n.t} x={n.x} y={n.y} width={n.w} height="14" rx="7" />)}
+                {
+                  postsTwo.map((p) => (
+                    <>
+                      <circle class="s" cx={p.x - 3} cy={p.y + 4} r="8" />
+                      <circle class="p" cx={p.x} cy={p.y} r="8" />
+                      <circle class="q" cx={p.x} cy={p.y} r="3" />
+                    </>
+                  ))
+                }
+              </svg>
+              <span class="tag c" data-ar={text.clarinet.ar}>{text.clarinet.en}</span>
+              <span class="tag b" data-ar={text.bass.ar}>{text.bass.en}</span>
+            </div>
+            <div class="cap">
+              <button type="button" class="ol-btn round" aria-pressed="false" aria-label={text.twoTunes.en}>
+                <svg viewBox="0 0 12 12" aria-hidden="true"
+                  ><path class="go" d="M2.4.8v10.4L11 6z"></path><path class="no" d="M1.5 1.5h9v9h-9z"></path></svg
+                >
+              </button>
+              <p>
+                <b data-ar={text.twoTunes.ar}>{text.twoTunes.en}</b>
+                <span data-ar={text.twoAt.ar}>{text.twoAt.en}</span>
+              </p>
+            </div>
+          </div>
+          <div class="part" data-tune={`${BASE}one.m4a`}>
+            <div class="sheet">
+              <svg viewBox="0 0 532 300" aria-hidden="true">
+                <path class="rope" d="M-1 10C40 10 40 62 84 62H532M-1 290C40 290 40 238 84 238H532"></path>
+                {
+                  both.map((n) => (
+                    <>
+                      <rect class="c" data-t={n.t} x={n.x} y={n.y} width={n.w} height="14" rx="7" />
+                      <rect class="b" data-t={n.t} x={n.x} y={n.y + 15} width={n.w} height="14" rx="7" />
+                    </>
+                  ))
+                }
+                {
+                  postsOne.map((p) => (
+                    <>
+                      <circle class="s" cx={p.x - 3} cy={p.y + 4} r="8" />
+                      <circle class="p" cx={p.x} cy={p.y} r="8" />
+                      <circle class="q" cx={p.x} cy={p.y} r="3" />
+                    </>
+                  ))
+                }
+              </svg>
+            </div>
+            <div class="cap">
+              <button type="button" class="ol-btn round" aria-pressed="false" aria-label={text.oneTune.en}>
+                <svg viewBox="0 0 12 12" aria-hidden="true"
+                  ><path class="go" d="M2.4.8v10.4L11 6z"></path><path class="no" d="M1.5 1.5h9v9h-9z"></path></svg
+                >
+              </button>
+              <p>
+                <b data-ar={text.oneTune.ar}>{text.oneTune.en}</b>
+                <span data-ar={text.oneAt.ar}>{text.oneAt.en}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ol-out">
+      <div class="wrap">
+        <h2 data-ar={text.cars.ar}>{text.cars.en}</h2>
+        <nav class="exits" aria-label="Where to next">
+          {
+            exits.map((e, i) => (
+              <a href={e.href} class:list={['exit', i === 0 && 'is-first']}>
+                <span class="to">
+                  <small data-ar={e.small.ar}>{e.small.en}</small>
+                  <strong data-ar={e.big.ar}>{e.big.en}</strong>
+                </span>
+                <span class="road" aria-hidden="true">
+                  {i === 0 && <i class="light" />}
+                  {e.cars.map((c, j) => (
+                    <img
+                      src={`${BASE}car-${c}.webp`}
+                      alt=""
+                      width="240"
+                      height="150"
+                      loading="lazy"
+                      style={`--i:${j}`}
+                    />
+                  ))}
+                  <i class="arm">
+                    <b />
+                  </i>
+                  <i class="sign">
+                    <span data-ar={text.exit.ar}>{text.exit.en}</span>
+                  </i>
+                  <svg class="arrow" viewBox="0 0 66 44">
+                    <path d="M0 12H34V0L66 22L34 44V32H0Z" />
+                  </svg>
+                </span>
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<script>
+  import { start } from '~/scripts/other-line/page';
+
+  let stop: (() => void) | null = null;
+  const boot = () => {
+    stop?.();
+    const root = document.querySelector<HTMLElement>('[data-other-line]');
+    stop = root ? start(root) : null;
+  };
+  document.addEventListener('astro:page-load', boot);
+  document.addEventListener('astro:before-swap', () => {
+    stop?.();
+    stop = null;
+  });
+</script>
