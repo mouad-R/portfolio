@@ -166,7 +166,8 @@ export const projects: Project[] = [
     specs: '',
     description:
       'A brochure for Youmid, an Algerian travel agency with an office in Malaysia. Its two countries, its services and its destinations are drawn as one journey.',
-    thumbnail: '/projects/youmid/thumb.webp',
+    thumbnail: '/projects/youmid/film/fly.webp',
+    videoPreview: '/projects/youmid/film/preview.mp4',
     mediaGap: 'md',
     media: [],
   },

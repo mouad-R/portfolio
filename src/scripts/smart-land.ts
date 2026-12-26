@@ -2,99 +2,7 @@
 // can be read up close, and a cotton card to turn over by hand.
 import { all, clamp } from './paper';
 import { calm as still } from './work/bits';
-
-/** The profile: a live book when the browser can, two flat pages when it cannot. */
-async function book(root: HTMLElement, calm: boolean) {
-  const canvas = root.querySelector<HTMLCanvasElement>('canvas')!;
-  const strip = root.querySelector<HTMLElement>('.sl-strip')!;
-  const keys = all<HTMLButtonElement>('button', strip);
-  const arrows = all<HTMLButtonElement>('[data-turn]', root);
-  const flat = all<HTMLImageElement>('.sl-flat img', root);
-  const pages = root.dataset.pages!;
-  let at = 0;
-  let live: Awaited<ReturnType<typeof import('./smart-land/book').createBook>> = null;
-
-  const label = () => {
-    const ar = document.documentElement.classList.contains('lang-ar');
-    arrows[0].setAttribute('aria-label', ar ? 'الصفحة التالية' : 'Next page');
-    arrows[1].setAttribute('aria-label', ar ? 'الصفحة السابقة' : 'Previous page');
-  };
-  label();
-  new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-
-  const show = (now: number) => {
-    at = now;
-    keys.forEach((k, i) => (i === now ? k.setAttribute('aria-current', 'true') : k.removeAttribute('aria-current')));
-    arrows.forEach((b) => (b.disabled = Number(b.dataset.turn) > 0 ? now === keys.length - 1 : now === 0));
-    const k = keys[now];
-    strip.scrollTo({
-      left: k.offsetLeft - strip.clientWidth / 2 + k.offsetWidth / 2,
-      behavior: calm ? 'auto' : 'smooth',
-    });
-  };
-  const go = (to: number) => {
-    const next = Math.max(0, Math.min(keys.length - 1, to));
-    if (live) return live.go(next);
-    const name = (n: number) => `${pages}/${String(n).padStart(2, '0')}.webp`;
-    flat[0].hidden = next === 10;
-    flat[1].hidden = next === 0;
-    if (next < 10) flat[0].src = name(next * 2 + 1);
-    if (next > 0) flat[1].src = name(next * 2);
-    show(next);
-  };
-  let touched = false;
-  const by = (n: number) => {
-    touched = true;
-    go(at + n);
-  };
-  keys.forEach((k, i) =>
-    k.addEventListener('click', () => {
-      touched = true;
-      go(i);
-    })
-  );
-  arrows.forEach((b) => b.addEventListener('click', () => by(Number(b.dataset.turn))));
-  root.addEventListener('keydown', (e) => {
-    const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key];
-    if (!d) return;
-    e.preventDefault();
-    by(d);
-  });
-  canvas.addEventListener('pointerdown', () => (touched = true));
-  show(0);
-
-  await near(root, '500px');
-  const { createBook } = await import('./smart-land/book');
-  const small = Math.min(innerWidth, innerHeight) < 600;
-  live = await createBook(canvas, {
-    pages: small ? `${pages}/s` : pages,
-    gobo: `${root.dataset.light}/mark.webp`,
-    plaster: `${root.dataset.light}/plaster.webp`,
-    still: calm,
-    change: show,
-  }).catch(() => null);
-  if (!live) return;
-  if (at) live.go(at);
-  root.classList.add('is-live');
-  if (calm) return;
-  // It opens by itself once, so it is clear that it can be read.
-  await near(canvas, '0px', 0.6);
-  setTimeout(() => !touched && live?.go(1), 1100);
-}
-
-/** Settles once an element is this near the screen. */
-const near = (el: Element, rootMargin: string, threshold = 0) =>
-  new Promise<void>((ok) => {
-    const io = new IntersectionObserver(
-      (list) => {
-        if (!list.some((e) => e.isIntersecting)) return;
-        io.disconnect();
-        ok();
-      },
-      { rootMargin, threshold }
-    );
-    io.observe(el);
-  });
+import { bookPage, films, near } from './work/bookpage';
 
 function wall(figure: HTMLElement) {
   const view = figure.querySelector<HTMLElement>('.sl-wall');
@@ -154,24 +62,6 @@ function approach(figures: HTMLElement[]) {
   addEventListener('scroll', go, { passive: true });
   addEventListener('resize', go);
   go();
-}
-
-/** The films play while they are on screen and rest when they are not. With less motion asked for they stay still. */
-function films(list: HTMLVideoElement[]) {
-  if (still()) return list.forEach((v) => (v.controls = true));
-  const io = new IntersectionObserver(
-    (seen) =>
-      seen.forEach((e) => {
-        const v = e.target as HTMLVideoElement;
-        if (e.isIntersecting) v.play().catch(() => {});
-        else v.pause();
-      }),
-    { threshold: 0.12 }
-  );
-  list.forEach((v) => {
-    v.muted = true;
-    io.observe(v);
-  });
 }
 
 /** The card: follows the hand, then comes to rest on the nearest side. */
@@ -287,7 +177,23 @@ export function initSmartLand() {
   if (!page || page.dataset.ready) return;
   page.dataset.ready = '1';
   const root = page.querySelector<HTMLElement>('[data-book]');
-  if (root) void book(root, still());
+  if (root) {
+    const { pages, light } = root.dataset;
+    void bookPage(root, {
+      name: 'sl',
+      bound: 'right',
+      pages: 20,
+      flat: (n) => `${pages}/${String(n).padStart(2, '0')}.webp`,
+      create: async (canvas, small, change) =>
+        (await import('./smart-land/book')).createBook(canvas, {
+          pages: small ? `${pages}/s` : pages!,
+          gobo: `${light}/mark.webp`,
+          plaster: `${light}/plaster.webp`,
+          still: still(),
+          change,
+        }),
+    });
+  }
   films(all<HTMLVideoElement>('.sl-film', page));
   const walls = all('[data-wall]', page);
   walls.forEach(wall);

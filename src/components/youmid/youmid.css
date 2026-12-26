@@ -1,7 +1,9 @@
-/* Youmid: the cream of the printed map, the red to magenta band of the cover, the teal of the bird. */
+/* Youmid: the cream of the printed map around one table in the teal of the bird. */
 html:has(.ym) {
   --cream: #f8eedb;
-  --teal: #2f827e;
+}
+.ym {
+  --table: #3f9490;
 }
 .ym,
 html[data-theme='paper']:has(.ym),
@@ -12,213 +14,246 @@ html:has(.ym) .pp-bar::before {
 html:has(.ym) .pp-bar::after {
   display: none;
 }
-.ym-sky {
-  position: relative;
-  padding-bottom: 150px;
-  overflow: hidden;
-}
 .ym-title {
-  position: relative;
-  z-index: 1;
-  padding-top: 14px;
+  padding-block: 14px 34px;
 }
 .ym-title p {
-  margin-top: 2px;
-  color: #6a6153;
+  max-width: 44em;
 }
 
-/* the spreads, on the band of the cover */
-.ym-row {
-  position: relative;
-  padding-top: 18px;
-}
-.ym-row + .ym-row {
-  padding-top: 250px;
-}
-.ym-row-1::before {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  top: calc(18px + 14%);
-  height: 190px;
-  background: linear-gradient(90deg, #ff1f2d 12%, #a80f6b 92%);
-}
-.ym-sheet {
-  position: relative;
-  z-index: 1;
-  width: min(1160px, 100% - 80px, calc((100svh - 262px) * 1.7778));
-  margin-inline: auto;
-  aspect-ratio: 16 / 9;
-  background: #fff;
-  box-shadow:
-    0 2px 5px rgb(70 48 20 / 0.16),
-    0 26px 44px -14px rgb(70 48 20 / 0.34);
-}
-.ym-sheet > img:first-child {
+/* ---------- the film, and the table it was made on */
+.ym-film {
   display: block;
   width: 100%;
-  height: 100%;
-}
-/* the fold */
-.ym-sheet::after {
-  content: '';
-  position: absolute;
-  inset: 0 calc(50% - 3.4%);
-  background: linear-gradient(90deg, transparent, rgb(30 24 40 / 0.05) 34%, rgb(30 24 40 / 0.2) 50%, transparent 53%);
-}
-.ym-row-2 .ym-sheet {
-  left: -4%;
-}
-.ym-row-3 .ym-sheet {
-  left: 4%;
-}
-.ym-globe {
-  position: absolute;
-  z-index: 3;
-  left: 1.0417%;
-  top: 23.148%;
-  width: 36.979%;
   height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 88svh;
+  object-fit: cover;
+  background: var(--table);
 }
-.ym-hint {
+.pp.ym > section.ym-table {
   position: relative;
-  margin-top: 20px;
-  text-align: center;
-  color: #5f5749;
+  margin-top: 0;
+  padding-block: 40px 30px;
+  background: var(--table);
+  color: #fff;
+  overflow: clip;
 }
-
-/* the plane and the dashes it leaves */
-.ym-trail {
+.pp.ym .ym-table h2 {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 0;
+  font-size: 26px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.ym-stage {
+  position: relative;
+  height: clamp(430px, min(54vw, 100svh - 230px), 800px);
+}
+.ym-live {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-.ym-trail path {
-  fill: none;
-  stroke: #3f3b38;
-  stroke-width: 3.6;
-  stroke-linecap: round;
   opacity: 0;
-  transition: opacity 0.35s ease-out;
+  touch-action: pan-y;
+  transition: opacity 0.5s ease;
 }
-.ym-trail path.is-on {
+.is-live .ym-live {
   opacity: 1;
 }
-.ym-plane {
-  position: absolute;
-  z-index: 4;
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 0;
+.is-live .ym-stage {
   pointer-events: none;
 }
-.ym-plane.is-behind {
-  z-index: 2;
+.is-live .ym-arrow:not(:disabled) {
+  pointer-events: auto;
 }
-.ym-plane img {
+/* without the live scene: the same pages, flat */
+.ym-flat {
   position: absolute;
-  top: 0;
-  left: 0;
-  max-width: none;
-  transform-origin: 0 0;
-  visibility: hidden;
-  will-change: transform;
+  inset: 6% 0;
+  display: flex;
+  justify-content: center;
 }
-.ym-plane.is-set img {
-  visibility: visible;
+.ym-flat img {
+  width: auto;
+  max-width: 48%;
+  height: 100%;
+  object-fit: contain;
+}
+.is-live .ym-flat {
+  display: none;
+}
+.ym-arrow {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 88px;
+  margin-top: -44px;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    transform 0.35s var(--pp-ease),
+    opacity 0.35s ease;
+}
+.ym-arrow svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ym-arrow.is-prev {
+  left: max(8px, 50% - 740px);
+}
+.ym-arrow.is-next {
+  right: max(8px, 50% - 740px);
+}
+.ym-arrow.is-prev:hover {
+  transform: translateX(-5px);
+}
+.ym-arrow.is-next:hover {
+  transform: translateX(5px);
+}
+.ym-arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+.ym-strip {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: safe center;
+  gap: 10px;
+  padding-inline: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ym-strip::-webkit-scrollbar {
+  display: none;
+}
+.ym-strip button {
+  position: relative;
+  flex: none;
+  width: 100px;
+  height: 72px;
+  cursor: pointer;
+}
+/* ten pages in one picture: a spread shows two of them, a cover only one */
+.ym-strip button::before {
+  content: '';
+  position: absolute;
+  inset: 8px 4px 12px;
+  background: url('/projects/youmid/book/strip.webp') calc((var(--n) * 2 - 1) * -46px) 0 / 460px 100%;
+  opacity: 0.7;
+  transition:
+    transform 0.35s var(--pp-ease),
+    opacity 0.35s ease;
+}
+.ym-strip button:first-child::before {
+  left: 50%;
+  background-position-x: 0;
+}
+.ym-strip button:last-child::before {
+  right: 50%;
+}
+.ym-strip button::after {
+  content: '';
+  position: absolute;
+  inset: auto 4px 2px;
+  height: 2px;
+  background: #fff;
+  transform: scaleX(0);
+  transition: transform 0.45s var(--pp-ease);
+}
+.ym-strip button:first-child::after {
+  left: 50%;
+}
+.ym-strip button:last-child::after {
+  right: 50%;
+}
+.ym-strip button:hover::before,
+.ym-strip [aria-current]::before {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+.ym-strip [aria-current]::after {
+  transform: none;
+}
+.ym-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-/* the cover and a few lines, on the bird's own teal */
-.ym-end {
-  position: relative;
-  z-index: 5;
-  background: var(--teal);
-  color: #fff;
-}
-.ym-end .pp-wrap {
+/* ---------- mockups */
+.pp.ym > section.ym-shots {
   display: grid;
-  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-  gap: 72px;
-  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 72px;
 }
-.ym-end img {
+.ym-shots img {
   display: block;
   width: 100%;
   height: auto;
-  margin-block: -46px 56px;
-  box-shadow: 0 24px 40px -10px rgb(10 40 40 / 0.5);
+  border-radius: var(--pp-round);
 }
-.ym-end .pp-wrap > div {
-  padding-block: 64px;
+.ym-shots img:first-child {
+  grid-column: 1 / -1;
 }
-.ym-end p {
-  max-width: 34em;
-  font-size: 19px;
-  line-height: 1.85;
-}
-.ym-end dl {
+.ym-facts {
   display: grid;
   gap: 12px;
-  max-width: 30em;
-  margin-top: 34px;
+  margin-block: 48px 0;
 }
-.ym-end dl > div {
+.ym-facts > div {
   display: grid;
   grid-template-columns: 110px 1fr;
   gap: 16px;
+  max-width: 34em;
   padding-bottom: 12px;
-  border-bottom: 1px solid rgb(255 255 255 / 0.28);
+  border-bottom: 1px solid rgb(70 48 20 / 0.2);
 }
-.ym-end dt {
-  color: #cfe6e4;
+.ym-facts dt {
+  color: #6a6153;
 }
 
-@media (max-width: 760px) {
-  .ym-sky {
-    padding-bottom: 96px;
-  }
+@media (max-width: 767.98px) {
   .ym-title {
-    padding-top: 20px;
+    padding-block: 20px 26px;
   }
-  .ym-row {
-    padding-top: 26px;
+  .ym-film {
+    aspect-ratio: 4 / 5;
+    max-height: none;
   }
-  .ym-row + .ym-row {
-    padding-top: 150px;
+  .pp.ym > section.ym-table {
+    padding-block: 28px 20px;
   }
-  .ym-row-1::before {
-    top: 62px;
-    height: 84px;
+  .ym-stage {
+    height: min(98vw, 440px);
   }
-  .ym-sheet {
-    width: calc(100% - 16px);
+  .ym-arrow {
+    top: auto;
+    bottom: -4px;
   }
-  .ym-row .ym-sheet {
-    left: 0;
+  .ym-strip {
+    justify-content: safe center;
+    gap: 2px;
+    padding-inline: 12px;
   }
-  .ym-hint {
-    margin-inline: 24px;
-  }
-  .ym-trail path {
-    stroke-width: 2.6;
-  }
-  .ym-end .pp-wrap {
+  .pp.ym > section.ym-shots {
     grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .ym-end img {
-    width: 62%;
-    margin-block: -40px 0;
-  }
-  .ym-end .pp-wrap > div {
-    padding-block: 34px 48px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ym-trail path {
-    opacity: 1;
-    transition: none;
+    gap: 14px;
+    margin-top: 40px;
   }
 }
