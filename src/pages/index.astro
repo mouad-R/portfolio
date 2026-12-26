@@ -123,7 +123,10 @@ const shot = (i: number, n: number) => ({
             <span class="pp-pic"><img src={first.still} alt="" /></span>
             <span class="pp-cap">
               <strong data-ar={first.ar?.title}>{first.title}</strong>
-              <span data-ar={first.ar?.category}>{first.category}</span>
+              <span>
+                <span data-ar={first.ar?.category}>{first.category}</span>{' '}
+                <b>{first.year}</b>
+              </span>
             </span>
           </a>
           <div class="pp-thumbs">

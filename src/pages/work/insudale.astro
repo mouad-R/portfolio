@@ -1,0 +1,128 @@
+---
+export const prerender = true;
+// Insudale: the yellow line of the film leaves the edge of each frame, crosses the page and comes in by the next one,
+// until it draws the drop of the logo. Any frame opens the film at its own second.
+import '~/assets/styles/paper.css';
+import '~/assets/styles/light-work.css';
+import '~/components/insudale/insudale.css';
+import Layout from '~/layouts/PageLayout.astro';
+import Crafts from '~/components/work/Crafts.astro';
+import Shot from '~/components/insudale/Shot.astro';
+import PaperHeader from '~/components/home/PaperHeader.astro';
+import PaperFooter from '~/components/home/PaperFooter.astro';
+import WorkEnd from '~/components/work/WorkEnd.astro';
+import { hero, shots } from '~/components/insudale/content';
+import { projects, type Project } from '~/data/projects';
+import { projectsAr } from '~/data/projects-ar';
+
+const slug = 'insudale';
+const project = projects.find((p) => p.slug === slug) as Project;
+const ar = projectsAr[slug];
+const dir = `/projects/${slug}`;
+
+const metadata = {
+  title: `${project.title} · Mouad Rouini`,
+  description: project.description,
+  openGraph: { images: [{ url: project.thumbnail }] },
+};
+---
+
+<Layout metadata={metadata} theme="paper">
+  <PaperHeader slot="header" />
+  <article class="pp lw in" data-insudale data-film={`${dir}/film.mp4`}>
+    <header class="in-hero">
+      <div class="pp-wrap in-title">
+        <div>
+          <h1 data-ar={ar.title}>{project.title}</h1>
+          <p data-ar={ar.category}>{project.category}</p>
+        </div>
+        <p class="in-year"><span data-ar="سنة الإنتاج">Produced in</span>{' '}<b>{project.year}</b></p>
+      </div>
+      <figure class="in-shot is-carousel" data-shot data-out={JSON.stringify(hero.out)}>
+        <a class="in-pic" href={`${dir}/film.mp4`} data-at="0">
+          <img
+            src={`${dir}/shots/carousel-0.webp`}
+            width="1600"
+            height="900"
+            alt={hero.alt.en}
+            data-alt-ar={hero.alt.ar}
+            fetchpriority="high"
+          />
+          <video
+            data-src={`${dir}/shots/carousel.mp4`}
+            muted
+            playsinline
+            preload="none"
+            aria-hidden="true"
+            tabindex="-1"></video>
+          <span class="in-play">
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4.8v10.4L11 6z"></path></svg>
+            <span data-ar="شاهد الفيلم">Watch the film</span>
+            <small>1:33</small>
+          </span>
+        </a>
+      </figure>
+    </header>
+
+    <Crafts slug={slug} class="pp-wrap" />
+
+    <div class="pp-wrap in-head" data-clear>
+      <h2 data-ar="اتبع الخيط">Follow the line</h2>
+      <p
+        data-ar="اثنا عشر كادرًا من الفيلم. الخيط يغادر كل كادر من حافته ويكمل طريقه على الصفحة إلى الكادر التالي. اضغط أي كادر ليبدأ الفيلم من عنده."
+      >
+        Twelve frames from the film. The line leaves the edge of one and crosses the page to the next. Press any frame
+        to start the film there.
+      </p>
+    </div>
+
+    <div class="in-set">
+      <div class="in-row is-one"><Shot shot={shots.corridor} /></div>
+      <div class="in-row is-two"><Shot shot={shots.vials} /></div>
+      <div class="in-row is-three">
+        <Shot shot={shots.glass} side />
+        <Shot shot={shots.inspect} />
+      </div>
+      <div class="in-row is-four"><Shot shot={shots.hq} /></div>
+      <div class="in-row is-five">
+        <Shot shot={shots.lab} />
+        <Shot shot={shots.tray} side />
+      </div>
+      <div class="in-row is-six">
+        <Shot shot={shots.box} side />
+        <Shot shot={shots.labels} />
+      </div>
+      <div class="in-row is-seven"><Shot shot={shots.fork} side /></div>
+      <div class="in-row is-last"><Shot shot={shots.letters} last /></div>
+    </div>
+
+    <dialog class="in-cinema" aria-label={project.title}>
+      <video controls playsinline preload="none">
+        <track kind="subtitles" srclang="en" label="English" src={`${dir}/en.vtt`} />
+        <track kind="subtitles" srclang="ar" label="العربية" src={`${dir}/ar.vtt`} />
+      </video>
+      <button type="button" aria-label="Close" data-ar-label="إغلاق">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg>
+      </button>
+    </dialog>
+
+    <WorkEnd slug={slug} />
+  </article>
+  <PaperFooter slot="footer" />
+</Layout>
+
+<script>
+  import { start } from '~/scripts/work/insudale';
+
+  let stop: (() => void) | null = null;
+  const boot = () => {
+    stop?.();
+    const root = document.querySelector<HTMLElement>('[data-insudale]');
+    stop = root ? start(root) : null;
+  };
+  document.addEventListener('astro:page-load', boot);
+  document.addEventListener('astro:before-swap', () => {
+    stop?.();
+    stop = null;
+  });
+</script>

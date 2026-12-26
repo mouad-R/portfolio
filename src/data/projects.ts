@@ -205,6 +205,21 @@ export const projects: Project[] = [
     media: [],
   },
   {
+    slug: 'insudale',
+    title: 'Insudale',
+    category: 'Corporate film for an insulin plant',
+    categoryKey: 'motion',
+    year: '2023',
+    role: 'Filming, editing and motion graphics',
+    specs: '',
+    description:
+      'A 2023 film for Saidal, the public pharmaceutical group in Algeria, about its insulin Insudale. One yellow line runs through the plant, from the corridor to the finished vial.',
+    thumbnail: '/projects/insudale/thumb.webp',
+    videoPreview: '/projects/insudale/preview.mp4',
+    mediaGap: 'md',
+    media: [],
+  },
+  {
     slug: 'youmid',
     title: 'Youmid',
     category: 'Travel agency brochure',

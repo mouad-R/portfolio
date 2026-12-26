@@ -445,6 +445,14 @@ html:not(.lang-ar) .pp-play {
 .pp-cap > span {
   color: var(--c-muted);
 }
+.pp-cap b {
+  margin-inline-start: 2px;
+  color: var(--c-heading);
+  font-weight: 600;
+}
+.pp-cap b:empty {
+  display: none;
+}
 
 /* ---------- what do you want to make */
 .pp-want-grid {

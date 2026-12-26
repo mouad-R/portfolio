@@ -56,7 +56,9 @@ const filters = ['every' as const, ...kinds.map((k) => k.id)];
               </span>
               <span class="pp-cap">
                 <strong data-ar={w.ar?.title}>{w.title}</strong>
-                <span data-ar={w.ar?.category}>{w.category}</span>
+                <span>
+                  <span data-ar={w.ar?.category}>{w.category}</span> {w.year && <b>{w.year}</b>}
+                </span>
               </span>
             </a>
           ))

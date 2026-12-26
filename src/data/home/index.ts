@@ -6,7 +6,7 @@ import { projectsAr } from '~/data/projects-ar';
 type KindId = 'launch' | 'brandad' | 'explain' | 'event' | 'shoot' | 'identity';
 const kindList: { id: KindId; works: string[] }[] = [
   { id: 'launch', works: ['omraty', 'radd', 'nuqta-app'] },
-  { id: 'brandad', works: ['milkoss', 'clinkora'] },
+  { id: 'brandad', works: ['milkoss', 'clinkora', 'insudale'] },
   { id: 'explain', works: ['qatra', 'other-line', 'blue-economy'] },
   { id: 'event', works: [] },
   { id: 'shoot', works: ['saad', 'ph-talk', 'omraty'] },
@@ -21,6 +21,7 @@ const workList = [
   'nuqta-app',
   'ph-talk',
   'milkoss',
+  'insudale',
   'radd',
   'blue-economy',
   'saad',
@@ -41,6 +42,9 @@ const media: Record<string, { still?: string; small?: string; wide?: string; foc
   'other-line': { focus: '50% 34%' },
 };
 
+// Older works say their year on the cards too, so nobody takes them for recent ones.
+const dated = ['insudale'];
+
 const work = (slug: string) => {
   const p = projects.find((x) => x.slug === slug) as Project;
   const m = media[slug] ?? {};
@@ -51,6 +55,7 @@ const work = (slug: string) => {
     title: p.title,
     category: p.category,
     ar: projectsAr[slug],
+    year: dated.includes(slug) ? p.year : '',
     still,
     small: m.small ?? still,
     wide: m.wide ?? still,

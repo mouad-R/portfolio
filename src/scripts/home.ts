@@ -9,6 +9,7 @@ type Work = {
   title: string;
   category: string;
   ar?: { title?: string; category?: string };
+  year: string;
   still: string;
   clips: string[];
 };
@@ -212,7 +213,7 @@ function chooser(player: ReturnType<typeof clipPlayer> | undefined, calm: boolea
   const pic = stage?.querySelector<HTMLElement>('.pp-pic');
   const img = pic?.querySelector('img');
   if (!stage || !pic || !img || !player) return;
-  const [title, category] = all('.pp-cap > *', stage);
+  const [title, category, year] = all('.pp-cap > strong, .pp-cap > span > *', stage);
   let turn = 0;
 
   const say = (el: HTMLElement, en: string, ar?: string) => {
@@ -233,6 +234,7 @@ function chooser(player: ReturnType<typeof clipPlayer> | undefined, calm: boolea
     stage.href = work.href;
     say(title, work.title, work.ar?.title);
     say(category, work.category, work.ar?.category);
+    year.textContent = work.year;
     if (!calm) {
       const canvas = document.createElement('canvas');
       pic.append(canvas);

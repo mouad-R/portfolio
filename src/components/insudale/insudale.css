@@ -1,0 +1,401 @@
+/* Insudale: the pale blue-grey of the laboratory, the navy of the film's figures and its yellow line. */
+html:has(.in) {
+  --lab: #dde1eb;
+}
+.in {
+  --navy: #143a59;
+  --line: #efd347;
+}
+.in,
+html[data-theme='paper']:has(.in),
+html[data-theme='paper']:has(.in) body,
+html:has(.in) .pp-bar::before {
+  background: var(--lab);
+}
+html:has(.in) .pp-bar::after {
+  display: none;
+}
+.in {
+  position: relative;
+  color: #1d3144;
+}
+.in h1,
+.in h2 {
+  color: var(--navy);
+}
+
+/* the line lives under the pictures, in one canvas for each stretch between two of them */
+.in-line {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+.in > * {
+  position: relative;
+  z-index: 1;
+}
+.in > .in-line {
+  position: absolute;
+  z-index: 0;
+}
+
+/* ---------- pictures */
+.in-shot {
+  position: relative;
+}
+.in-pic {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--pp-round);
+  background: #c3c9d8;
+  aspect-ratio: 16 / 9;
+}
+.in-pic:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 5px;
+}
+.in-pic img,
+.in-pic video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.in-pic video {
+  visibility: hidden;
+}
+.in-shot.is-live video {
+  visibility: visible;
+}
+.in-from,
+.in-play {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  direction: ltr;
+  color: var(--navy);
+  font-weight: 600;
+  line-height: 1;
+}
+.in-from svg,
+.in-play svg {
+  fill: currentColor;
+}
+.in-from {
+  right: 12px;
+  bottom: 12px;
+  gap: 7px;
+  height: 32px;
+  padding-inline: 12px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.92);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.in-from svg {
+  width: 9px;
+  height: 9px;
+}
+.in-pic:hover .in-from,
+.in-pic:focus-visible .in-from {
+  opacity: 1;
+}
+.in-shot figcaption {
+  max-width: 34em;
+  margin-top: 14px;
+  color: #40566a;
+  font-size: 17px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+/* ---------- the first one, with the title above it */
+.in-title {
+  padding-top: 12px;
+}
+.in-title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.in-title p {
+  margin-top: 2px;
+  color: #40566a;
+}
+/* the film is an older one, so its year is the largest thing in the title */
+.in-title .in-year {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0;
+}
+.in-year b {
+  color: var(--navy);
+  font-size: 108px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.74;
+}
+.in-hero .in-shot {
+  width: min(76vw, 1240px, calc((100svh - 232px) * 16 / 9));
+  margin: 22px auto 0;
+  left: 2vw;
+}
+.in-play {
+  left: 50%;
+  bottom: 26px;
+  gap: 12px;
+  height: 54px;
+  padding-inline: 26px;
+  border-radius: 27px;
+  background: var(--line);
+  font-size: 17px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: background-color 0.2s;
+}
+.lang-ar .in-play {
+  direction: rtl;
+}
+.lang-ar .in-play svg {
+  transform: scaleX(-1);
+}
+.in-pic:hover .in-play {
+  background: #fff;
+}
+.in-play svg {
+  width: 13px;
+  height: 13px;
+}
+.in-play small {
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.in .cr {
+  --cr-ink: var(--navy);
+  --cr-on: #c79a00;
+  --cr-soft: #4c6073;
+  --cr-line: rgb(20 58 89 / 0.2);
+  --cr-tile: var(--navy);
+  --cr-tile-ink: #f6e27a;
+  padding-block: 84px 0;
+}
+.in-head {
+  padding-top: 110px;
+}
+.in-head h2 {
+  margin-bottom: 8px;
+}
+.in-head p {
+  max-width: 38em;
+  color: #40566a;
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+/* ---------- the set. The line reads from right to left in the film, so the places are the same in both languages. */
+.in-set {
+  --gap: clamp(150px, 13vw, 210px);
+  display: grid;
+  gap: var(--gap);
+  max-width: 1680px;
+  margin: var(--gap) auto 0;
+  direction: ltr;
+}
+.lang-ar .in-set figcaption {
+  margin-left: auto;
+  direction: rtl;
+}
+.in-row {
+  display: grid;
+  align-items: end;
+}
+.is-one {
+  padding-inline: 17% 17%;
+}
+.is-two {
+  padding-inline: 8% 30%;
+}
+.is-three {
+  grid-template-columns: 24% 57%;
+  gap: 5%;
+  padding-inline: 7% 7%;
+}
+.is-four {
+  padding-inline: 13% 11%;
+}
+.is-five {
+  grid-template-columns: 57fr 24fr;
+  gap: 5%;
+  padding-inline: 7% 7%;
+}
+.is-six {
+  grid-template-columns: 25fr 57fr;
+  gap: 4%;
+  padding-inline: 7% 7%;
+}
+.is-seven {
+  padding-inline: 38% 20%;
+}
+/* the small ones sit across the line, which passes behind them */
+.is-glass .in-pic,
+.is-tray .in-pic {
+  aspect-ratio: 1;
+}
+.is-box .in-pic {
+  aspect-ratio: 5 / 4;
+}
+.is-glass img {
+  object-position: 92% 0;
+}
+.is-tray img {
+  object-position: 57% 0;
+}
+.is-box img {
+  object-position: 6% 0;
+}
+.is-glass {
+  align-self: center;
+}
+.is-tray {
+  align-self: center;
+}
+
+/* ---------- the last one: closed until the line has drawn the drop */
+/* half of its height is still empty paper when it comes up */
+.in-row.is-last {
+  margin-top: calc(var(--gap) * -0.6);
+}
+.is-last .in-pic {
+  border-radius: 0;
+  background: none;
+}
+.is-last .in-over {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.in .is-last figcaption {
+  margin-inline: auto;
+  padding-inline: 24px;
+  text-align: center;
+}
+
+/* ---------- the film */
+.in-cinema {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: clamp(0px, 4vw, 64px);
+  background: #0c1f30;
+}
+.in-cinema[open] {
+  display: grid;
+  place-items: center;
+}
+.in-cinema::backdrop {
+  background: #0c1f30;
+}
+.in-cinema video {
+  width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.in-cinema button {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 23px;
+  background: #fff;
+  cursor: pointer;
+}
+.in-cinema button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+@media (hover: none) {
+  .in-from {
+    opacity: 1;
+  }
+}
+@media (max-width: 760px) {
+  .in-title .in-year {
+    display: grid;
+    justify-items: end;
+    gap: 9px;
+  }
+  .in-year span {
+    font-size: 14px;
+    line-height: 1;
+  }
+  .in-year b {
+    font-size: 54px;
+  }
+  .in-hero .in-shot {
+    left: 0;
+    width: auto;
+    margin: 18px 26px 0;
+  }
+  .in-play {
+    bottom: 14px;
+    height: 46px;
+    padding-inline: 20px;
+    font-size: 16px;
+  }
+  .in .cr {
+    padding-top: 56px;
+  }
+  .in-head {
+    padding-top: 72px;
+  }
+  .in-set {
+    --gap: 92px;
+  }
+  .in-row.in-row {
+    grid-template-columns: 1fr;
+    gap: var(--gap);
+    padding-inline: 26px;
+  }
+  .in-row .is-side {
+    width: 68%;
+    justify-self: center;
+  }
+  .in-row.is-last {
+    padding-inline: 0;
+  }
+  .in-row.is-last {
+    margin-top: 0;
+  }
+  .in-shot figcaption {
+    margin-top: 10px;
+    font-size: 16px;
+  }
+  .in-from {
+    right: 8px;
+    bottom: 8px;
+    height: 28px;
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+}

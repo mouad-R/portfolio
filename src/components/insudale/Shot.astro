@@ -1,0 +1,40 @@
+---
+// One frame of the film. With `side` it is a still the line passes behind; `last` is the one the drop opens onto.
+import { clock, type Shot } from './content';
+
+interface Props {
+  shot: Shot;
+  side?: boolean;
+  last?: boolean;
+}
+const { shot, side, last } = Astro.props;
+const src = `/projects/insudale/shots/${shot.id}`;
+---
+
+<figure
+  class:list={['in-shot', `is-${shot.id}`, side && 'is-side']}
+  data-shot={side ? undefined : ''}
+  data-last={last ? '' : undefined}
+  data-in={shot.in && JSON.stringify(shot.in)}
+  data-out={shot.out && JSON.stringify(shot.out)}
+>
+  <a class="in-pic" href="/projects/insudale/film.mp4" data-at={shot.at}>
+    <img
+      src={`${src}.webp`}
+      srcset={`${src}-s.webp 860w, ${src}.webp 1600w`}
+      sizes={side ? '(max-width: 760px) 70vw, 420px' : last ? '100vw' : '(max-width: 760px) 100vw, 66vw'}
+      width="1600"
+      height="900"
+      alt={shot.alt.en}
+      data-alt-ar={shot.alt.ar}
+      loading="lazy"
+      decoding="async"
+    />
+    {!side && <video data-src={`${src}.mp4`} muted playsinline preload="none" aria-hidden="true" tabindex="-1" />}
+    <span class="in-from" aria-hidden="true">
+      <svg viewBox="0 0 12 12"><path d="M2.4.8v10.4L11 6z"></path></svg>
+      {clock(shot.at)}
+    </span>
+  </a>
+  {shot.say && <figcaption data-ar={shot.say.ar}>{shot.say.en}</figcaption>}
+</figure>

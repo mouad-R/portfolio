@@ -66,6 +66,10 @@ export const icons = {
     move: 'ease',
     d: '<path d="M8 37C24 37 22 11 40 11"/><path d="M8 32.5l4.5 4.5L8 41.5 3.5 37zM40 6.5l4.5 4.5-4.5 4.5-4.5-4.5z"/><circle class="on dot" cx="0" cy="0" r="3.2"/>',
   },
+  track: {
+    move: 'nod',
+    d: '<path d="M6 15V6h9M33 6h9v9M42 33v9h-9M15 42H6v-9"/><circle cx="24" cy="24" r="8"/><path class="on" d="M24 13v22M13 24h22"/>',
+  },
   direct: {
     move: 'clap',
     d: '<rect x="6" y="20" width="36" height="22" rx="3"/><path d="M6 27h36"/><path class="on" d="M7 17l33-9"/>',
@@ -308,6 +312,48 @@ export const crafts: Record<string, Crafts> = {
         icon: 'voice',
         name: b('Sound', 'الصوت'),
         text: b('Narration in Algerian Arabic, with French subtitles.', 'تعليق باللهجة الجزائرية، مع ترجمة فرنسية.'),
+      },
+    ],
+  },
+  // Mouad's roles, as he gave them on 2026-12-26: filming, editing and graphics. The year is on the page on purpose: it is an older film.
+  insudale: {
+    lead: b(
+      'A film I made in 2023 for the public group Saidal, about the insulin it produces in Constantine. I took care of the filming, the editing and the motion graphics. A single yellow line enters the plant and passes through every stage, up to the finished vial.',
+      'فيلم أنجزتُه سنة 2023 لمجمع صيدال العمومي، عن الأنسولين الذي ينتجه في قسنطينة. توليتُ التصوير والمونتاج والموشن غرافيك. خيط أصفر واحد يدخل المصنع ويمر بكل مرحلة، حتى القارورة الجاهزة.'
+    ),
+    tools: ['ae', 'pr'],
+    parts: [
+      {
+        icon: 'shoot',
+        name: b('Filming', 'التصوير'),
+        text: b(
+          'Corridors, filling lines and laboratory, inside the working plant.',
+          'الممرات وخطوط التعبئة والمختبر، داخل المصنع أثناء العمل.'
+        ),
+      },
+      {
+        icon: 'edit',
+        name: b('Editing', 'المونتاج'),
+        text: b(
+          'Each shot hands the line to the next, so the stages read as one movement.',
+          'كل لقطة تسلّم الخيط للتالية، فتتصل المراحل في حركة واحدة.'
+        ),
+      },
+      {
+        icon: 'motion',
+        name: b('Motion graphics', 'الموشن غرافيك'),
+        text: b(
+          'A line that leads the eye, a map and figures that arrive with the voice.',
+          'خيط يقود العين، وخريطة وأرقام تصل مع التعليق.'
+        ),
+      },
+      {
+        icon: 'track',
+        name: b('Camera tracking', 'تتبّع حركة الكاميرا'),
+        text: b(
+          'The line holds its place in the room while the camera moves.',
+          'يثبت الخيط في مكانه داخل المصنع والكاميرا تتحرك.'
+        ),
       },
     ],
   },
