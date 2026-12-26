@@ -10,6 +10,7 @@ const flat = new Set([
   'scene',
   'mscene',
   'night',
+  'nightsky',
   'film1',
   'film2',
   'film3',
@@ -76,9 +77,11 @@ try {
     await (
       n === 'paper'
         ? img.greyscale().webp({ lossless: true, effort: 6 })
-        : flat.has(n)
-          ? img.flatten().webp({ quality: 74, effort: 6 })
-          : img.webp({ quality: 80, alphaQuality: 80, effort: 6 })
+        : n === 'grain'
+          ? img.webp({ lossless: true, effort: 6 })
+          : flat.has(n)
+            ? img.flatten().webp({ quality: 74, effort: 6 })
+            : img.webp({ quality: 80, alphaQuality: 80, effort: 6 })
     ).toFile(f);
     console.log(n, width, height, Math.round(fs.statSync(f).size / 1024) + 'KB');
   }

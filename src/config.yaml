@@ -11,7 +11,7 @@ metadata:
   title:
     default: Mouad Rouini · Director, motion and graphic designer
     template: '%s' # every page title already carries the name
-  description: 'Director, motion and graphic designer in Algiers with 11 years of experience in video, motion graphics, color grading, 3D and brand design.'
+  description: 'Director, motion and graphic designer from Algeria with 11 years of experience in directing, filming, editing, motion graphics and design.'
   robots:
     index: true
     follow: true

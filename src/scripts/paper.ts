@@ -13,6 +13,19 @@ export const loaded = async (img: HTMLImageElement) => {
   return img;
 };
 
+/** Runs once, when the element is well inside the screen. */
+export function whenSeen(el: Element, run: () => void, margin = '0px 0px -30% 0px') {
+  const io = new IntersectionObserver(
+    (es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      run();
+    },
+    { rootMargin: margin }
+  );
+  io.observe(el);
+}
+
 /* ---------- grain: an image that can be shown in part, as grain spreading from the light at its upper right */
 export function grain(canvas: HTMLCanvasElement, img: HTMLImageElement, scale: number) {
   const w = Math.max(1, Math.round(canvas.clientWidth * scale));

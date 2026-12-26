@@ -2,7 +2,7 @@
 // The statement of a work, its parts with an icon each, and its tools. The words and drawings are in data/crafts.ts.
 // Each page gives its own colours in its css: --cr-ink, --cr-on (the accent), --cr-soft, --cr-line, --cr-tile, --cr-tile-ink.
 // A page that already opens with a statement of its own passes it in the slot.
-import { Icon } from 'astro-icon/components';
+import ToolMark from './ToolMark.astro';
 import { crafts, icons, tools } from '~/data/crafts';
 
 interface Props {
@@ -11,7 +11,6 @@ interface Props {
 }
 const { slug, class: className } = Astro.props;
 const { lead, note, parts, tools: used } = crafts[slug];
-const kit = used.map((id) => tools[id]);
 ---
 
 <div class:list={['cr', className]}>
@@ -21,16 +20,18 @@ const kit = used.map((id) => tools[id]);
       {note && <small data-ar={note.ar}>{note.en}</small>}
     </div>
     {
-      kit.length > 0 && (
+      used.length > 0 && (
         <div class="cr-tools">
           <span class="sr-only" id="cr-tools" data-ar="الأدوات">
             Tools
           </span>
           <ul aria-labelledby="cr-tools">
-            {kit.map((t) => (
+            {used.map((id) => (
               <li>
-                <span aria-hidden="true">{'icon' in t ? <Icon name={t.icon} /> : t.mark}</span>
-                {t.name}
+                <span aria-hidden="true">
+                  <ToolMark id={id} />
+                </span>
+                {tools[id].name}
               </li>
             ))}
           </ul>

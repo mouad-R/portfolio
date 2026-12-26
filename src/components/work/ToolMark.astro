@@ -1,0 +1,20 @@
+---
+// The mark of a program: two letters, a brand icon, or a small drawing of our own (data/crafts.ts).
+import { Icon } from 'astro-icon/components';
+import { tools } from '~/data/crafts';
+
+interface Props {
+  id: keyof typeof tools;
+}
+const tool = tools[Astro.props.id];
+---
+
+{
+  'icon' in tool ? (
+    <Icon name={tool.icon} />
+  ) : 'd' in tool ? (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" set:html={tool.d} />
+  ) : (
+    tool.mark
+  )
+}

@@ -227,32 +227,6 @@ html:not(.lang-ar) .pp-frame {
   inset: 0;
   height: 100%;
 }
-.pp-offers {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 40px 24px;
-}
-.pp-offer-pic {
-  display: block;
-}
-.pp-offers .pp-pic {
-  aspect-ratio: 16 / 10;
-}
-.pp-offers h3 {
-  margin-block: 18px 6px;
-}
-.pp-offers li {
-  color: var(--c-muted);
-}
-.pp-tools {
-  margin-top: 10px;
-  font-size: 14px;
-  text-align: start;
-}
-html.lang-ar .pp-tools {
-  text-align: right;
-}
-
 /* the staircase: a plain line over each step until the script draws the real one */
 .pp-stairs {
   --drop: 46px;
@@ -458,9 +432,6 @@ html.lang-ar .pp-direct ul {
     grid-template-columns: minmax(0, 1fr) minmax(0, 38%);
     align-items: start;
   }
-  .pp-offers {
-    grid-template-columns: 1fr 1fr;
-  }
   .pp-stairs {
     display: block;
     max-width: 620px;
@@ -539,26 +510,6 @@ html.lang-ar .pp-direct ul {
   }
   .pp-me .pp-btn {
     align-self: flex-start;
-  }
-  .pp-offers {
-    grid-template-columns: 1fr;
-    gap: 26px;
-  }
-  .pp-offers article {
-    display: grid;
-    grid-template-columns: 42% 1fr;
-    gap: 16px;
-  }
-  .pp-offers .pp-pic {
-    aspect-ratio: 1;
-  }
-  .pp-offers h3 {
-    margin-block: 0 4px;
-    font-size: 19px;
-  }
-  .pp-offers li,
-  .pp-tools {
-    font-size: 14px;
   }
   .pp-who.is-end > .pp-wrap {
     grid-template-columns: 1fr;

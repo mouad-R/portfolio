@@ -6,6 +6,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import Outline from '~/components/home/Outline.astro';
 import PaperHeader from '~/components/home/PaperHeader.astro';
 import PaperFooter from '~/components/home/PaperFooter.astro';
+import Five from '~/components/home/Five.astro';
 import { kinds, featured } from '~/data/home';
 import { socialLinks } from '~/data/site';
 import { translations } from '~/utils/translations';
@@ -15,7 +16,7 @@ const t = translations.en;
 const metadata = {
   title: 'Mouad Rouini · Director, motion and graphic designer',
   description:
-    'Director, motion and graphic designer in Algiers with 11 years of experience in video, motion graphics, color grading, 3D and brand design.',
+    'Director, motion and graphic designer from Algeria with 11 years of experience in directing, filming, editing, motion graphics and design.',
 };
 
 const first = kinds[0].works[0];
@@ -45,7 +46,7 @@ const shot = (i: number, n: number) => ({
             url: 'https://mouadrouini.space',
             jobTitle: 'Director, motion and graphic designer',
             description: metadata.description,
-            address: { '@type': 'PostalAddress', addressLocality: 'Algiers', addressCountry: 'DZ' },
+            address: { '@type': 'PostalAddress', addressCountry: 'DZ' },
             sameAs: socialLinks.map((s) => s.href),
           },
         ],
@@ -71,7 +72,7 @@ const shot = (i: number, n: number) => ({
         <img class="w-ground" src="/home/ground.webp" alt="" loading="lazy" />
         <img class="w-arcs" src="/home/arcs.webp" alt="" loading="lazy" />
         <i class="w-pencil"></i>
-        <div class="w-frame">
+        <div class="w-frame" data-reel="/reel/reel-loop.mp4" data-reel-small="/reel/reel-loop-small.mp4">
           <img src="/home/scene.webp" alt="" loading="lazy" />
           <img class="w-trail" src="/home/trail.webp" alt="" loading="lazy" />
           <img class="w-ball" src="/home/ball.webp" alt="" loading="lazy" />
@@ -80,7 +81,7 @@ const shot = (i: number, n: number) => ({
       <div class="pp-world is-tall" data-world="tall" aria-hidden="true">
         <img class="w-arcs" src="/home/marc.webp" alt="" loading="lazy" />
         <i class="w-pencil"></i>
-        <div class="w-frame">
+        <div class="w-frame" data-reel="/reel/reel-loop.mp4" data-reel-small="/reel/reel-loop-small.mp4">
           <img src="/home/mscene.webp" alt="" loading="lazy" />
           <img class="w-trail" src="/home/mtrail.webp" alt="" loading="lazy" />
           <img class="w-ball" src="/home/ball.webp" alt="" loading="lazy" />
@@ -89,7 +90,10 @@ const shot = (i: number, n: number) => ({
       <button type="button" class="pp-reel" id="reel-open">
         <span class="pp-play">
           <i aria-hidden="true"></i>
-          <span data-i18n="home.reel">{t['home.reel']}</span>
+          <span>
+            <b data-i18n="home.reel">{t['home.reel']}</b>
+            <small data-i18n="home.reel.sound">{t['home.reel.sound']}</small>
+          </span>
         </span>
       </button>
       <script is:inline>
@@ -248,21 +252,47 @@ const shot = (i: number, n: number) => ({
       </ol>
     </section>
 
-    <!-- Who I am -->
-    <section class="pp-who">
-      <img class="pp-night" src="/home/night.webp" alt="" loading="lazy" />
-      <div class="pp-wrap">
-        <img class="pp-photo" src="/home/mouad.webp" width="750" height="900" alt="Mouad Rouini" loading="lazy" />
-        <div>
-          <h2><Outline id="who" /></h2>
-          <p data-i18n="home.bio">{t['home.bio']}</p>
+    <!-- Who I am: one person, five crafts, and the same ball in all of them -->
+    <section class="pp-who is-five">
+      <div class="pp-sky">
+        <img class="pp-night" src="/home/nightsky.webp" alt="" loading="lazy" />
+        <div class="pp-wrap pp-bio">
+          <img class="pp-photo" src="/home/mouad.webp" width="750" height="900" alt="Mouad Rouini" loading="lazy" />
+          <div>
+            <h2><Outline id="who" /></h2>
+            <p data-i18n="home.bio">{t['home.bio']}</p>
+            <a href="/contact" class="pp-btn is-light" data-i18n="home.write">{t['home.write']}</a>
+          </div>
         </div>
-        <a href="/contact" class="pp-btn is-light" data-i18n="home.write">{t['home.write']}</a>
       </div>
+      <div class="pp-wrap"><Five /></div>
     </section>
 
     <dialog class="pp-player" id="reel-player" aria-label="Reel">
-      <video data-src="/reel/showreel.mp4" controls playsinline preload="none"></video>
+      <div class="pp-screen">
+        <video data-src="/reel/showreel.mp4" data-small="/reel/showreel-720.mp4" playsinline preload="none"></video>
+        <div class="pp-controls" dir="ltr">
+          <button type="button" data-do="play" aria-label="Play or pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="c-play" d="M8 5.5v13l10.5-6.5z"></path>
+              <path class="c-pause" d="M8.5 6v12M15.5 6v12"></path>
+            </svg>
+          </button>
+          <input type="range" min="0" max="1000" value="0" aria-label="Position in the reel" />
+          <button type="button" data-do="sound" aria-label="Sound on or off">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 10v4h3l4 3.5v-11L8 10z"></path>
+              <path class="c-loud" d="M15.5 9.5a3.6 3.6 0 0 1 0 5M18 7.5a6.6 6.6 0 0 1 0 9"></path>
+              <path class="c-mute" d="M16 10l4 4M20 10l-4 4"></path>
+            </svg>
+          </button>
+          <button type="button" data-do="full" aria-label="Full screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5H5v4M15 5h4v4M9 19H5v-4M15 19h4v-4"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
       <form method="dialog">
         <button aria-label="Close" autofocus>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>

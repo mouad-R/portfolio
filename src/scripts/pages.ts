@@ -1,22 +1,9 @@
 // Motion of the works, about and contact pages. Same rule as the home page: the HTML is the finished page,
 // and this file only takes things away before it draws them. A pencil drawing is what is not made yet; colour is what is.
-import { all, clamp, clips, grain, loaded, sleep, spray } from './paper';
+import { all, clamp, clips, grain, loaded, sleep, spray, whenSeen } from './paper';
 import { pencil, type Points } from './pencil';
 
 const isArabic = () => document.documentElement.classList.contains('lang-ar');
-
-/** Runs once, when the element is well inside the screen. */
-function whenSeen(el: Element, run: () => void, margin = '0px 0px -30% 0px') {
-  const io = new IntersectionObserver(
-    (es) => {
-      if (!es.some((e) => e.isIntersecting)) return;
-      io.disconnect();
-      run();
-    },
-    { rootMargin: margin }
-  );
-  io.observe(el);
-}
 
 /* ---------- works: choosing a kind. What leaves goes as grain, what stays walks to its new place, what comes is sprayed on. */
 function filter(calm: boolean) {

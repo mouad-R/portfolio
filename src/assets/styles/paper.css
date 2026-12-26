@@ -354,33 +354,63 @@ html:not(.lang-ar) .pp-world {
 .pp-play {
   position: absolute;
   bottom: 20px;
-  left: 22px;
+  left: 20px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  color: #fff;
+  gap: 14px;
+  border-radius: 999px;
+  padding: 7px;
+  padding-inline-end: 26px;
+  background: #fff;
+  color: var(--c-text);
+  text-align: start;
+  box-shadow: 0 10px 30px rgb(10 8 20 / 28%);
+  transition: transform 0.45s var(--pp-ease);
 }
-html:not(.lang-ar) .pp-play {
-  right: auto;
-  left: 22px;
+.pp-play b,
+.pp-play small {
+  display: block;
+  line-height: 1.35;
 }
+.pp-play b {
+  font-size: 18px;
+  font-weight: 600;
+}
+.pp-play small {
+  color: #5d636d;
+  font-size: 13px;
+}
+/* the play button is the ball itself */
 .pp-play i {
   display: grid;
-  width: 44px;
-  height: 44px;
+  width: 52px;
+  height: 52px;
   place-items: center;
   border-radius: 50%;
-  background: #fff;
-  transition: transform 0.45s var(--pp-ease);
+  background: url('/home/ball.webp') center / 112%;
 }
 .pp-play i::after {
   content: '';
-  margin-left: 3px;
-  border-block: 7px solid transparent;
-  border-left: 11px solid #16181e;
+  margin-left: 4px;
+  border-block: 9px solid transparent;
+  border-left: 14px solid #16181e;
 }
-.pp-reel:hover .pp-play i {
-  transform: scale(1.14);
+.pp-reel:hover .pp-play {
+  transform: scale(1.05);
+}
+.w-reel {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.w-reel video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* the English page mirrors the drawn world; the reel itself must stay the right way round */
+html:not(.lang-ar) .w-reel video {
+  transform: scaleX(-1);
 }
 
 @media (min-width: 1200px) {
@@ -809,6 +839,47 @@ html:not(.lang-ar) .pp-night {
   height: auto;
   border-radius: var(--pp-round);
 }
+/* on the home page: the sky holds who he is, the near hill what he does (paper-five.css) */
+.pp-who.is-five > .pp-wrap {
+  display: block;
+  min-height: 0;
+}
+.pp-sky {
+  position: relative;
+}
+.pp-sky > .pp-night {
+  height: calc(100% + 230px);
+  object-position: 23% 0;
+}
+/* the moon keeps clear of the words: nearer the edge, and out of the sky where they need all of it */
+@media (max-width: 1339.98px) {
+  .pp-sky > .pp-night {
+    object-position: 36% 0;
+  }
+}
+@media (max-width: 1199.98px) {
+  .pp-sky > .pp-night {
+    object-position: 66% 0;
+  }
+}
+.pp-bio {
+  position: relative;
+  display: grid;
+  grid-template-columns: 216px minmax(0, 590px);
+  gap: 40px;
+  align-items: center;
+  padding-top: 56px;
+}
+.pp-who .pp-bio h2 {
+  margin-bottom: 12px;
+  font-size: 34px;
+}
+.pp-bio p {
+  text-wrap: pretty;
+}
+.pp-bio .pp-btn {
+  margin-top: 20px;
+}
 
 /* ---------- reel player */
 .pp-player {
@@ -819,16 +890,90 @@ html:not(.lang-ar) .pp-night {
   padding: clamp(12px, 5vw, 72px);
   background: #101116;
 }
+/* the site's paper, laid over the dark room while the reel itself is on paper */
+.pp-player::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--c-bg) url('/home/paper.webp') 0 0 / 220px;
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.pp-player.is-paper::before {
+  opacity: 1;
+}
+.pp-player > * {
+  position: relative;
+}
 .pp-player[open] {
   display: grid;
   place-items: center;
 }
+.pp-screen {
+  --line: #fff;
+  width: min(1120px, 100%, (100dvh - 150px) * 16 / 9);
+}
+.is-paper .pp-screen {
+  --line: #16181e;
+}
 .pp-player video {
+  display: block;
   border-radius: var(--pp-round);
-  width: min(1120px, 100%);
-  max-height: 100%;
+  width: 100%;
   aspect-ratio: 16 / 9;
   background: #000;
+  cursor: pointer;
+}
+.pp-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  margin-inline: -10px;
+}
+.pp-player .pp-controls button {
+  flex: none;
+  background: none;
+}
+.pp-player .pp-controls svg {
+  stroke: var(--line);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  transition: stroke 0.45s;
+}
+.pp-controls .c-play {
+  fill: var(--line);
+}
+.pp-player:not(.is-paused) .c-play,
+.is-paused .c-pause,
+.pp-player:not(.is-mute) .c-mute,
+.is-mute .c-loud {
+  display: none;
+}
+.pp-controls input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0 6px;
+  appearance: none;
+  background:
+    linear-gradient(var(--line), var(--line)) 0 50% / var(--at, 0%) 2px no-repeat,
+    linear-gradient(rgb(140 146 156 / 45%), rgb(140 146 156 / 45%)) 0 50% / 100% 2px no-repeat;
+  cursor: pointer;
+}
+.pp-controls input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 65% 30%, #ffd9a0, #f08a45 55%, #b8442f);
+}
+.pp-controls input::-moz-range-thumb {
+  border: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 65% 30%, #ffd9a0, #f08a45 55%, #b8442f);
 }
 .pp-player form {
   position: absolute;
@@ -850,6 +995,19 @@ html:not(.lang-ar) .pp-night {
   stroke: #16181e;
   stroke-width: 1.8;
   stroke-linecap: round;
+}
+/* the edge of the picture melts into the page */
+.pp-player.is-paper video {
+  background: var(--c-bg);
+  mask:
+    linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent) intersect,
+    linear-gradient(transparent, #000 12%, #000 88%, transparent);
+}
+.pp-player.is-paper form button {
+  background: #16181e;
+}
+.pp-player.is-paper form svg {
+  stroke: #fff;
 }
 
 /* ---------- below 1200 px: text first, then the reel with the ball falling into it from above */
@@ -915,17 +1073,30 @@ html:not(.lang-ar) .pp-night {
     height: calc(238 * var(--m));
   }
   .pp-play {
-    right: 16px;
-    bottom: 14px;
+    right: 12px;
+    bottom: 12px;
     left: auto;
+    gap: 10px;
+    padding: 5px;
+    padding-inline-end: 18px;
+  }
+  .pp-play i {
+    width: 42px;
+    height: 42px;
+  }
+  .pp-play b {
+    font-size: 15px;
+  }
+  .pp-play small {
+    font-size: 12px;
   }
   .lang-ar .pp-play {
-    right: 16px;
+    right: 12px;
     left: auto;
   }
   html:not(.lang-ar) .pp-play {
     right: auto;
-    left: 16px;
+    left: 12px;
   }
   .pp-want-grid {
     grid-template-columns: 1fr;
@@ -1069,8 +1240,33 @@ html:not(.lang-ar) .pp-night {
     gap: 22px;
     padding-block: 44px;
   }
+  .pp-who.is-five {
+    background: #16213f;
+  }
+  .pp-who.is-five > .pp-wrap {
+    padding-block: 0;
+  }
+  .pp-sky > .pp-night {
+    height: 560px;
+    object-position: 21% 0;
+    mask-image: linear-gradient(#000 62%, transparent);
+  }
+  .pp-bio {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-top: 40px;
+  }
+  .pp-who .pp-bio h2 {
+    font-size: min(28px, (100vw - 40px) / 12.6);
+  }
+  html:not(.lang-ar) .pp-who .pp-bio h2 {
+    font-size: 25px;
+  }
+  .pp-bio p {
+    font-size: 16px;
+  }
   .pp-photo {
-    width: 190px;
+    width: 172px;
   }
   .pp-who .pp-btn {
     justify-self: start;

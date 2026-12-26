@@ -1,0 +1,543 @@
+/* The five crafts: on the night hills of the home page, and in ink on /about (.is-full).
+   --k is the size of the drawings, --u one of their pixels. data/home/five.ts has their numbers. */
+.pp-five {
+  --k: 1;
+  --u: calc(var(--k) * 1px);
+  --way: 1;
+  --f-ink: #e9effb;
+  --f-blue: #7ea3da;
+  --f-soft: #b7c3dc;
+  --f-sun: #f08a45;
+  --f-node: #17223f;
+  position: relative;
+  z-index: 0;
+}
+.lang-ar .pp-five {
+  --way: -1;
+}
+.pp-five.is-full {
+  --f-ink: #2b2f38;
+  --f-blue: #4a93d6;
+  --f-soft: var(--c-muted);
+  --f-node: #f7f8f7;
+}
+
+/* ---------- the ground */
+.f-hill,
+.f-ground {
+  position: absolute;
+  z-index: -1;
+  top: 106px;
+  width: 260%;
+  inset-inline-start: -80%;
+  pointer-events: none;
+}
+.lang-ar :is(.f-hill, .f-ground) {
+  transform: scaleX(-1);
+}
+.f-hill {
+  bottom: 0;
+  clip-path: var(--hill);
+  background:
+    url('/home/grain.webp') 0 0 / 154px,
+    radial-gradient(1100px 420px at 61% 0, #1c2b52, #111b36 55%, #0b1124);
+}
+.f-ground {
+  height: 80px;
+  fill: none;
+  stroke: var(--f-ink);
+  stroke-width: 1.5;
+}
+.f-line {
+  position: absolute;
+  z-index: -1;
+  max-width: none;
+  pointer-events: none;
+}
+.is-drawn .f-ground,
+.is-drawn .f-lines {
+  display: none;
+}
+
+/* ---------- the five */
+.f-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.f-list > li {
+  padding-inline-end: 24px;
+}
+.f-name {
+  position: relative;
+  display: block;
+  padding-top: 182px;
+}
+.f-list h3 {
+  margin-bottom: 4px;
+  font-size: 20px;
+}
+.f-list p {
+  max-width: 15em;
+  color: var(--f-soft);
+  font-size: 15px;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+/* ---------- a drawing: the sheet starts at the side the text starts at, so Arabic mirrors it */
+.f-art {
+  position: absolute;
+  top: var(--dy);
+  width: calc(200 * var(--u));
+  height: calc(162 * var(--u));
+  inset-inline-start: 0;
+}
+.f-draw,
+.f-draw svg,
+.f-sheet {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lang-ar .f-draw {
+  transform: scaleX(-1);
+}
+.f-lines path {
+  fill: none;
+  stroke: var(--f-ink);
+  stroke-width: 1.5;
+}
+.f-lines .is-thin {
+  stroke-width: 1;
+}
+.f-lines .is-blue {
+  stroke: var(--f-blue);
+  stroke-width: 1;
+}
+.f-letter {
+  fill: var(--f-ink);
+}
+.f-letter rect {
+  fill: var(--f-node);
+  stroke: var(--f-blue);
+  stroke-width: 3.4;
+}
+.lang-ar .f-letter.is-en,
+html:not(.lang-ar) .f-letter.is-ar {
+  display: none;
+}
+.f-ball {
+  position: absolute;
+  top: calc((127 - var(--y)) * var(--u));
+  width: calc(38 * var(--u));
+  height: calc(38 * var(--u));
+  inset-inline-start: calc((var(--x) - 19) * var(--u));
+}
+.f-ball > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* lit by the moon, which stands at the end of the line */
+.lang-ar .pp-five:not(.is-full) .f-ball > * {
+  transform: scaleX(-1);
+}
+.f-needle {
+  position: absolute;
+  top: calc(86 * var(--u));
+  width: 2px;
+  height: calc(63 * var(--u));
+  border-radius: 1px;
+  background: var(--f-sun);
+  inset-inline-start: calc(92 * var(--u) - 1px);
+}
+
+/* only set by the script: the lines come out behind the ball, then its place takes the colour */
+.is-half .f-draw {
+  mask-image: linear-gradient(
+    90deg,
+    #000 calc((var(--front) - 16) * var(--u)),
+    transparent calc((var(--front) + 4) * var(--u))
+  );
+}
+.is-half .f-needle {
+  clip-path: inset(0 -2px 100%);
+}
+.is-half .f-needle.is-on {
+  clip-path: inset(0 -2px);
+  transition: clip-path 0.16s ease-out;
+}
+.is-dry .f-ball > img {
+  visibility: hidden;
+}
+.f-run {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.f-run canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  transform: translate(-50%, -50%);
+}
+
+/* ---------- programs */
+.f-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.f-tools li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--f-soft);
+  font-family: 'Archivo', sans-serif;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.f-tools li > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgb(233 239 251 / 13%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+}
+.f-tools svg {
+  width: 20px;
+  height: 20px;
+}
+.pp-five:not(.is-full) > .f-tools {
+  justify-content: space-between;
+  margin-top: 40px;
+  padding-block: 24px 40px;
+  border-top: 1px solid rgb(183 195 220 / 22%);
+}
+.is-full .f-tools li > span {
+  background: #e4e8ec;
+  color: var(--c-text);
+}
+
+/* ---------- pointing at a craft lights its programs; directing leads all of them */
+.f-tools li,
+.f-tools li > span {
+  transition:
+    opacity 0.35s ease,
+    color 0.35s ease,
+    background-color 0.35s ease;
+}
+.pp-five:has(li:not([data-craft='directing']) > a:is(:hover, :focus-visible)) > .f-tools li {
+  opacity: 0.4;
+}
+.pp-five:has([data-craft='directing'] > a:is(:hover, :focus-visible)) > .f-tools li,
+.pp-five:has([data-craft='camera'] > a:is(:hover, :focus-visible)) > .f-tools [data-of='camera'],
+.pp-five:has([data-craft='edit'] > a:is(:hover, :focus-visible)) > .f-tools [data-of='edit'],
+.pp-five:has([data-craft='motion'] > a:is(:hover, :focus-visible)) > .f-tools [data-of='motion'],
+.pp-five:has([data-craft='design'] > a:is(:hover, :focus-visible)) > .f-tools [data-of='design'] {
+  color: #fff;
+  opacity: 1;
+}
+.pp-five:has([data-craft='directing'] > a:is(:hover, :focus-visible)) > .f-tools li > span,
+.pp-five:has([data-craft='camera'] > a:is(:hover, :focus-visible)) > .f-tools [data-of='camera'] > span,
+.pp-five:has([data-craft='edit'] > a:is(:hover, :focus-visible)) > .f-tools [data-of='edit'] > span,
+.pp-five:has([data-craft='motion'] > a:is(:hover, :focus-visible)) > .f-tools [data-of='motion'] > span,
+.pp-five:has([data-craft='design'] > a:is(:hover, :focus-visible)) > .f-tools [data-of='design'] > span {
+  background: var(--f-sun);
+  color: #2b0d16;
+}
+
+/* ---------- /about: each craft goes on with what it covers, a work and its programs, level with its neighbours */
+.is-full .f-list {
+  grid-template-rows: auto auto auto auto;
+}
+.is-full .f-list > li {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  align-content: start;
+  gap: 0;
+  scroll-margin-top: 90px;
+}
+.f-proof {
+  margin-top: 18px;
+}
+.f-proof .pp-pic {
+  aspect-ratio: 16 / 10;
+}
+/* a bright picture keeps its edge on the paper */
+.f-proof .pp-pic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(20 24 34 / 10%);
+}
+.f-covers {
+  margin-top: 14px;
+}
+.f-covers li {
+  color: var(--c-text);
+  font-size: 15px;
+  line-height: 1.75;
+}
+.is-full .f-list .f-tools {
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* ---------- and the ball does once what the craft does: takes the planned way, closes like an iris, runs along
+   the timeline, falls and comes back, jumps on its letter */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .f-list > li:hover .f-art:not(.is-half) > .f-ball {
+    animation: 1.5s linear var(--go, none);
+  }
+  [data-craft='directing']:hover .f-art:not(.is-half) > .f-ball {
+    animation:
+      1.7s linear f-over,
+      1.7s linear f-hop;
+  }
+  [data-craft='camera'] {
+    --go: f-iris;
+  }
+  [data-craft='edit'] {
+    --go: f-run;
+  }
+  [data-craft='edit']:hover .f-art:not(.is-half) > .f-needle {
+    animation: 1.5s linear f-run;
+  }
+  [data-craft='motion'] {
+    --go: f-fall;
+  }
+  [data-craft='design'] {
+    --go: f-jump;
+  }
+}
+@keyframes f-over {
+  0% {
+    translate: 0;
+  }
+  30%,
+  46% {
+    translate: calc(69 * var(--way) * var(--u));
+    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+  }
+  100% {
+    translate: 0;
+  }
+}
+@keyframes f-hop {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1);
+  }
+  15% {
+    transform: translateY(calc(-36 * var(--u)));
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33);
+  }
+  30%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes f-iris {
+  0%,
+  60%,
+  100% {
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.62, 0.02, 0.16, 1);
+  }
+  26% {
+    scale: 0.42;
+    animation-timing-function: cubic-bezier(0.62, 0.02, 0.16, 1);
+  }
+}
+@keyframes f-run {
+  0%,
+  100% {
+    translate: 0;
+    animation-timing-function: cubic-bezier(0.62, 0.02, 0.16, 1);
+  }
+  42%,
+  52% {
+    translate: calc(66 * var(--way) * var(--u));
+    animation-timing-function: cubic-bezier(0.62, 0.02, 0.16, 1);
+  }
+}
+@keyframes f-fall {
+  0% {
+    translate: 0;
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33);
+  }
+  20% {
+    translate: 0 calc(67 * var(--u));
+    animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1);
+  }
+  40%,
+  100% {
+    translate: 0;
+  }
+}
+@keyframes f-jump {
+  0% {
+    translate: 0;
+    animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1);
+  }
+  13% {
+    translate: 0 calc(-22 * var(--u));
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33);
+  }
+  26%,
+  100% {
+    translate: 0;
+  }
+}
+
+/* ---------- below 1200 px: one under the other, every drawing on a line of its own */
+@media (max-width: 1199.98px) {
+  .pp-five {
+    --k: 0.8;
+    padding-top: 26px;
+  }
+  .is-full {
+    padding-top: 0;
+  }
+  .f-hill {
+    top: var(--floor, calc(26px + 147 * var(--u)));
+    width: 100vw;
+    clip-path: none;
+    inset-inline-start: calc(50% - 50vw);
+  }
+  .f-ground {
+    display: none;
+  }
+  .f-list {
+    display: block;
+  }
+  .f-list > li {
+    padding: 0;
+  }
+  .f-list > li + li {
+    margin-top: 14px;
+  }
+  .f-name {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    column-gap: 20px;
+    padding: 0 0 calc(34 * var(--u));
+  }
+  .f-art {
+    position: relative;
+    top: 0;
+    grid-row: 1 / 3;
+    align-self: end;
+    margin-bottom: calc(-34 * var(--u));
+  }
+  .f-list h3 {
+    align-self: end;
+  }
+  .f-list p {
+    max-width: none;
+  }
+  .pp-five:not(.is-full) > .f-tools {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 18px 6px;
+    margin-top: 6px;
+    padding-block: 28px 40px;
+    border-top: 0;
+  }
+  .pp-five:not(.is-full) > .f-tools li {
+    flex-direction: column;
+    gap: 7px;
+    font-size: 12px;
+  }
+  .pp-five:not(.is-full) > .f-tools li > span {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    font-size: 17px;
+  }
+  .is-full .f-list > li {
+    display: grid;
+    grid-template-rows: auto;
+    grid-template-columns: 300px minmax(0, 1fr);
+    column-gap: 24px;
+  }
+  .is-full .f-list > li + li {
+    margin-top: 40px;
+  }
+  .is-full .f-name {
+    grid-column: 1 / -1;
+  }
+  .f-proof {
+    grid-row: 2 / 4;
+    margin-top: 14px;
+  }
+  .f-covers {
+    margin-top: 8px;
+  }
+  .is-full .f-list .f-tools {
+    flex-flow: row wrap;
+    align-self: end;
+    margin-top: 10px;
+  }
+}
+@media (max-width: 767.98px) {
+  .pp-five {
+    --k: 0.66;
+  }
+  .f-name {
+    column-gap: 16px;
+  }
+  .f-list h3 {
+    font-size: 19px;
+  }
+  .pp-five:not(.is-full) > .f-tools {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .is-full .f-list > li {
+    grid-template-columns: 40% minmax(0, 1fr);
+    column-gap: 16px;
+  }
+  .is-full .f-proof .pp-pic {
+    aspect-ratio: 1;
+  }
+  .f-covers li {
+    font-size: 14px;
+  }
+  .is-full .f-list .f-tools {
+    gap: 8px 14px;
+  }
+  .is-full .f-list .f-tools li {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .is-full .f-list .f-tools li > span {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 359.98px) {
+  .pp-five:not(.is-full) > .f-tools {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

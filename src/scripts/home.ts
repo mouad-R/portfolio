@@ -2,7 +2,7 @@
 // The finished page is what the HTML shows; this file only takes things away before it draws them.
 
 import { film, ridge, type Stage } from './film';
-import { all, clamp, clipPlayer, clips, loaded, sleep, spray } from './paper';
+import { all, clamp, clipPlayer, clips, inOut, loaded, sleep, spray } from './paper';
 
 type Work = {
   href: string;
@@ -123,6 +123,49 @@ function tall(): World {
   };
 }
 
+/** The reel plays silently in the frame once the ball has jumped into it; it rests off screen and behind the big player. */
+const loop = {
+  video: null as HTMLVideoElement | null,
+  /** The opening the reel is seen through: a circle as big as the ball, then the whole frame. */
+  hole: null as HTMLElement | null,
+  on: false,
+  seen: true,
+  held: false,
+  sync() {
+    if (!this.video || !this.on) return;
+    if (this.seen && !this.held) this.video.play().catch(() => {});
+    else this.video.pause();
+  },
+};
+
+/** The silent copy, ready to start at once; nothing comes back where the browser does not allow it. */
+async function silentReel(host: HTMLElement, src: string) {
+  const hole = document.createElement('div');
+  const video = document.createElement('video');
+  video.muted = video.loop = video.playsInline = true;
+  video.setAttribute('muted', '');
+  video.setAttribute('playsinline', '');
+  video.preload = 'auto';
+  video.tabIndex = -1;
+  hole.className = 'w-reel';
+  video.src = src;
+  hole.append(video);
+  host.append(hole);
+  try {
+    await video.play();
+    video.pause();
+    video.currentTime = 0;
+    await new Promise<void>((done) => {
+      if (video.readyState > 3) done();
+      else video.addEventListener('canplaythrough', () => done(), { once: true });
+    });
+    return { video, hole };
+  } catch {
+    hole.remove();
+    return null;
+  }
+}
+
 async function hero(alive: () => boolean) {
   const world = all('[data-world]').find((w) => getComputedStyle(w).display !== 'none');
   if (!world) return;
@@ -152,8 +195,46 @@ async function hero(alive: () => boolean) {
   const canvas = document.createElement('canvas');
   let live: ReturnType<typeof film> = null;
 
+  // A moment after it lands inside, the ball presses itself into the ground and jumps at the visitor: the reel is in it.
+  const [w, h] = stage.size;
+  const cover = Math.hypot(w, h) / 2 + 6;
+  const jump = { from: Infinity, press: 0.2, fly: 0.95 };
+  const box = world.querySelector<HTMLElement>('.w-frame');
+  const leap = (time: number, p: Pose) => {
+    const press =
+      Math.sin(clamp((time - jump.from) / jump.press) * Math.PI * 0.5) * (time < jump.from + jump.press ? 1 : 0);
+    const t = clamp((time - jump.from - jump.press) / jump.fly);
+    // Every moment multiplies its size, so it grows like a thing coming nearer; it leaves softly and arrives softly.
+    const size = r * Math.pow(cover / r, t * t * (3 - 2 * t));
+    const [x0, y0] = [p.x - frame[0], p.y - frame[1]];
+    return {
+      x: x0 + (w / 2 - x0) * inOut(t),
+      y: y0 + (h / 2 - y0) * inOut(t) - 34 * Math.sin(Math.PI * t) * (1 - t),
+      size,
+      press,
+      t,
+    };
+  };
+
   const pose = (time: number) => {
-    const p = when(time);
+    const p = when(Math.min(time, jump.from + jump.press));
+    if (time > jump.from) {
+      const l = leap(time, p);
+      const [sx, sy] = [1 + l.press * 0.14, 1 - l.press * 0.17];
+      live?.draw(time - entry, { x: l.x, y: l.y + l.press * r * 0.17, r: l.size, turn: p.turn - l.t * 1.4, sx, sy });
+      const hole = loop.hole;
+      if (!hole || !box) return;
+      const k = box.clientWidth / w;
+      hole.style.clipPath =
+        l.t < 1 ? `circle(${(l.size * k).toFixed(1)}px at ${(l.x * k).toFixed(1)}px ${(l.y * k).toFixed(1)}px)` : '';
+      hole.style.opacity = inOut(clamp((l.size / r - 1.3) / 3)).toFixed(3);
+      // The reel starts while the ball is still pressed down, so its first pictures are ready before they are seen.
+      if (!loop.on) {
+        loop.on = true;
+        loop.sync();
+      }
+      return;
+    }
     // A soft ball flattens for a twentieth of a second when it lands, less at every landing.
     const hit = Math.max(0, ...landings.map((l, n) => (1 - Math.abs(time - l) / 0.055) * (1 - n * 0.28)));
     const [sx, sy] = [1 + hit * 0.11, 1 - hit * 0.13];
@@ -184,8 +265,24 @@ async function hero(alive: () => boolean) {
   all('[data-world]').forEach((w) => w.classList.remove('is-waiting'));
 
   let seen = true;
-  const io = new IntersectionObserver((es) => (seen = es[es.length - 1].isIntersecting));
+  loop.on = false;
+  loop.video = null;
+  loop.hole = null;
+  const io = new IntersectionObserver((es) => {
+    seen = loop.seen = es[es.length - 1].isIntersecting;
+    loop.sync();
+  });
   io.observe(world);
+  const wideWorld = world.dataset.world === 'wide';
+  const src = (wideWorld ? box?.dataset.reel : box?.dataset.reelSmall) ?? box?.dataset.reel;
+  const saving = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (live && box && src && !saving)
+    silentReel(box, src).then((reel) => {
+      if (!reel) return;
+      loop.video = reel.video;
+      loop.hole = reel.hole;
+      jump.from = Math.max(time, landings[landings.length - 1] + 0.6);
+    });
   let time = 0;
   let before = 0;
   const step = (now: number) => {
@@ -194,7 +291,13 @@ async function hero(alive: () => boolean) {
       live?.end();
       return;
     }
-    const resting = time > total;
+    if (time > jump.from + jump.press + jump.fly) {
+      live?.end();
+      live = null;
+      canvas.remove();
+      return;
+    }
+    const resting = time > total && time < jump.from;
     if (resting && !live) return;
     requestAnimationFrame(step);
     // Once the ball rests only the light and the haze move: thirty pictures a second are enough, and none off screen.
@@ -323,15 +426,47 @@ function steps(alive: () => boolean) {
 /* ---------- reel player */
 function reel() {
   const dialog = document.getElementById('reel-player') as HTMLDialogElement | null;
-  const video = dialog?.querySelector('video');
-  if (!dialog || !video) return;
+  const video = dialog?.querySelector('video') as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
+  const seek = dialog?.querySelector<HTMLInputElement>('.pp-controls input');
+  if (!dialog || !video || !seek) return;
+  // The reel opens and ends on the site's own paper, so the room around it is paper then, and dark in between.
+  const room = () => {
+    const t = video.currentTime;
+    dialog.classList.toggle('is-paper', t < 3.45 || t > 56.9);
+    dialog.classList.toggle('is-paused', video.paused);
+    dialog.classList.toggle('is-mute', video.muted);
+    const part = video.duration ? t / video.duration : 0;
+    seek.style.setProperty('--at', `${(part * 100).toFixed(2)}%`);
+    if (!seek.matches(':active')) seek.value = String(Math.round(part * 1000));
+    if (dialog.open) requestAnimationFrame(room);
+  };
   document.getElementById('reel-open')?.addEventListener('click', () => {
-    if (!video.src) video.src = video.dataset.src || '';
+    const small = matchMedia('(max-width: 820px)').matches;
+    if (!video.src) video.src = (small && video.dataset.small) || video.dataset.src || '';
+    dialog.classList.add('is-paper');
     dialog.showModal();
+    loop.held = true;
+    loop.sync();
     video.currentTime = 0;
     video.play().catch(() => {});
+    room();
   });
-  dialog.addEventListener('close', () => video.pause());
+  const toggle = () => (video.paused ? video.play().catch(() => {}) : video.pause());
+  video.addEventListener('click', toggle);
+  dialog.querySelector('[data-do="play"]')?.addEventListener('click', toggle);
+  dialog.querySelector('[data-do="sound"]')?.addEventListener('click', () => (video.muted = !video.muted));
+  dialog.querySelector('[data-do="full"]')?.addEventListener('click', () => {
+    if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
+    else video.webkitEnterFullscreen?.();
+  });
+  seek.addEventListener('input', () => {
+    if (video.duration) video.currentTime = (Number(seek.value) / 1000) * video.duration;
+  });
+  dialog.addEventListener('close', () => {
+    video.pause();
+    loop.held = false;
+    loop.sync();
+  });
   dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
 }
 

@@ -110,6 +110,12 @@ export const tools = {
   pr: { name: 'Premiere Pro', mark: 'Pr' },
   ps: { name: 'Photoshop', mark: 'Ps' },
   ai: { name: 'Illustrator', mark: 'Ai' },
+  lr: { name: 'Lightroom', mark: 'Lr' },
+  // three drops around one point, drawn for this site
+  resolve: {
+    name: 'DaVinci Resolve',
+    d: '<path d="M12 11.4C9.3 9.8 8.1 8 8.1 6.2a3.9 3.9 0 0 1 7.8 0C15.9 8 14.7 9.8 12 11.4z"/><path transform="rotate(120 12 12.9)" d="M12 11.4C9.3 9.8 8.1 8 8.1 6.2a3.9 3.9 0 0 1 7.8 0C15.9 8 14.7 9.8 12 11.4z"/><path transform="rotate(240 12 12.9)" d="M12 11.4C9.3 9.8 8.1 8 8.1 6.2a3.9 3.9 0 0 1 7.8 0C15.9 8 14.7 9.8 12 11.4z"/>',
+  },
   blender: { name: 'Blender', icon: 'tabler:brand-blender' },
   python: { name: 'Python', icon: 'tabler:brand-python' },
   js: { name: 'JavaScript', icon: 'tabler:brand-javascript' },

@@ -1,0 +1,140 @@
+---
+// The five crafts with the same ball in each: on the night hills of the home page, and in ink on /about (`full`),
+// where each craft also shows what it covers, a work that proves it and its programs.
+// The drawings are in data/home/five.ts, the motion in scripts/five.ts. What is written here is the finished picture.
+import '~/assets/styles/paper-five.css';
+import ToolMark from '~/components/work/ToolMark.astro';
+import { tools } from '~/data/crafts';
+import { workOf } from '~/data/home';
+import { crest, five, LAND, LETTER, SHEET, stand, type Craft } from '~/data/home/five';
+import type from '~/data/home/type.json';
+import { translations } from '~/utils/translations';
+import Outline from './Outline.astro';
+
+interface Props {
+  full?: boolean;
+}
+const { full = false } = Astro.props;
+const t = translations.en;
+
+// Which programs belong to which craft; directing leads all of them.
+const kit: Record<Craft['id'], (keyof typeof tools)[]> = {
+  directing: [],
+  camera: ['lr'],
+  edit: ['pr', 'resolve'],
+  motion: ['ae', 'blender'],
+  design: ['ps', 'ai'],
+};
+const proof = { directing: 'saad', camera: 'ph-talk', edit: 'omraty', motion: 'other-line', design: 'smart-land' };
+const covers = (id: string) => [1, 2, 3, 4].map((n) => `about.svc.${id}.${n}`).filter((k) => k in t);
+
+const land = Array.from({ length: 131 }, (_, i) => LAND.from + ((LAND.to - LAND.from) * i) / 130);
+const part = (u: number) => ((u - LAND.from) / (LAND.to - LAND.from)) * 100;
+const hill = land.map((u) => `${part(u).toFixed(2)}% ${(40 + crest(u)).toFixed(1)}px`).join(',');
+const line = land.map((u, i) => `${i ? 'L' : 'M'}${part(u).toFixed(2)} ${(40 + crest(u)).toFixed(1)}`).join('');
+const letters = (['ar', 'en'] as const).map((lang) => ({ lang, d: type.dot[lang][0].d, ...LETTER[lang] }));
+---
+
+<div class:list={['pp-five', full && 'is-full']} data-five>
+  {!full && <div class="f-hill" style={`--hill:polygon(${hill},100% 100%,0 100%)`} aria-hidden="true" />}
+  <svg class="f-ground" viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d={line} vector-effect="non-scaling-stroke"></path>
+  </svg>
+  <ul class="f-list">
+    {
+      five.map((c, i) => {
+        const [x, y] = c.ball;
+        const work = workOf(proof[c.id]);
+        const Name = full ? 'div' : 'a';
+        return (
+          <li id={full ? c.id : undefined} data-craft={c.id} style={`--dy:${stand(i).toFixed(1)}px`}>
+            <Name class="f-name" href={full ? undefined : `/about#${c.id}`}>
+              <span class="f-art" style={`--x:${x};--y:${y}`} aria-hidden="true">
+                <span class="f-draw">
+                  <svg viewBox={`0 ${-SHEET.up} ${SHEET.w} ${SHEET.up + SHEET.down}`}>
+                    <g class="f-lines">
+                      {c.lines.map(([kind, d]) => (
+                        <path class={`is-${kind}`} d={d} />
+                      ))}
+                    </g>
+                    {c.id === 'design' &&
+                      letters.map((l) => (
+                        <g class={`f-letter is-${l.lang}`} transform={l.at}>
+                          <path d={l.d} />
+                          {l.nodes.map(([a, b]) => (
+                            <rect x={a - 7} y={b - 7} width="14" height="14" />
+                          ))}
+                        </g>
+                      ))}
+                  </svg>
+                </span>
+                {c.id === 'edit' && <i class="f-needle" />}
+                <span class="f-ball">
+                  <img src="/home/ball.webp" width="190" height="190" alt="" />
+                </span>
+              </span>
+              <h3>
+                <Outline id={c.id} />
+              </h3>
+              <p data-i18n={`home.${c.id}.d`}>{t[`home.${c.id}.d`]}</p>
+            </Name>
+            {full && (
+              <>
+                <a href={work.href} class="f-proof" data-clips={JSON.stringify(work.clips.slice(-1))}>
+                  <span class="pp-pic">
+                    <img src={work.still} alt="" loading="lazy" />
+                  </span>
+                  <span class="sr-only" data-ar={work.ar?.title}>
+                    {work.title}
+                  </span>
+                </a>
+                <ul class="f-covers">
+                  {covers(c.id).map((k) => (
+                    <li data-i18n={k}>{t[k]}</li>
+                  ))}
+                </ul>
+                <ul class="f-tools">
+                  {kit[c.id].map((id) => (
+                    <li>
+                      <span aria-hidden="true">
+                        <ToolMark id={id} />
+                      </span>
+                      {tools[id].name}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </li>
+        );
+      })
+    }
+  </ul>
+  {
+    !full && (
+      <>
+        <span class="sr-only" id="five-tools" data-i18n="home.tools">
+          {t['home.tools']}
+        </span>
+        <ul class="f-tools" aria-labelledby="five-tools">
+          {five.flatMap((c) =>
+            kit[c.id].map((id) => (
+              <li data-of={c.id}>
+                <span aria-hidden="true">
+                  <ToolMark id={id} />
+                </span>
+                {tools[id].name}
+              </li>
+            ))
+          )}
+        </ul>
+      </>
+    )
+  }
+</div>
+
+<script>
+  import { initFive } from '~/scripts/five';
+  initFive();
+  document.addEventListener('astro:page-load', initFive);
+</script>

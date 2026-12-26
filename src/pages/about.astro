@@ -7,7 +7,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import Outline from '~/components/home/Outline.astro';
 import PaperHeader from '~/components/home/PaperHeader.astro';
 import PaperFooter from '~/components/home/PaperFooter.astro';
-import { workOf } from '~/data/home';
+import Five from '~/components/home/Five.astro';
 import { translations } from '~/utils/translations';
 
 const t = translations.en;
@@ -15,17 +15,9 @@ const t = translations.en;
 const metadata = {
   title: 'About · Mouad Rouini',
   description:
-    'Mouad Rouini, director, motion and graphic designer in Algiers with 11 years of experience in video, motion graphics, color grading, 3D and brand design.',
+    'Mouad Rouini, director, motion and graphic designer from Algeria with 11 years of experience in directing, filming, editing, motion graphics and design.',
 };
 
-// Each service is shown by a work that proves it. `n` points to its four lines in about.svc.N.*
-// Tools: the software actually installed and used on the workstation.
-const offers = [
-  { id: 'motion', n: 1, work: workOf('other-line'), tools: 'After Effects, Premiere Pro, Audition' },
-  { id: 'film', n: 2, work: workOf('saad'), tools: 'DaVinci Resolve, Lightroom' },
-  { id: 'space', n: 3, work: workOf('nuqta-app'), tools: 'Blender, Cinema 4D, Octane' },
-  { id: 'design', n: 4, work: workOf('smart-land'), tools: 'Illustrator, Photoshop, InDesign' },
-] as const;
 const steps = ['step1', 'step2', 'step3', 'step4', 'step5'] as const;
 const facts = ['home.remote', 'about.profileAvailVal'];
 ---
@@ -57,37 +49,10 @@ const facts = ['home.remote', 'about.profileAvailVal'];
       </script>
     </section>
 
+    <!-- The five crafts, each with what it covers, a work that proves it and its programs -->
     <section class="pp-wrap">
-      <h2><Outline id="offer" /></h2>
-      <div class="pp-offers">
-        {
-          offers.map((o) => (
-            <article>
-              <a href={o.work.href} class="pp-offer-pic" data-clips={JSON.stringify(o.work.clips.slice(-1))}>
-                <span class="pp-pic">
-                  <img src={o.work.still} alt="" loading="lazy" />
-                </span>
-                <span class="sr-only" data-ar={o.work.ar?.title}>
-                  {o.work.title}
-                </span>
-              </a>
-              <div>
-                <h3>
-                  <Outline id={o.id} />
-                </h3>
-                <ul>
-                  {[1, 2, 3, 4].map((i) => (
-                    <li data-i18n={`about.svc.${o.n}.${i}`}>{t[`about.svc.${o.n}.${i}`]}</li>
-                  ))}
-                </ul>
-                <p class="pp-tools" dir="ltr">
-                  {o.tools}
-                </p>
-              </div>
-            </article>
-          ))
-        }
-      </div>
+      <h2><Outline id="five" /></h2>
+      <Five full />
     </section>
 
     <!-- The five stages as a drawn staircase: the ball comes down it and takes colour at the last step -->
