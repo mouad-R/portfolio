@@ -98,7 +98,7 @@ export const projects: Project[] = [
   {
     slug: 'qatra',
     title: 'Qatra',
-    category: '3D film about a drop of water, personal project',
+    category: '3D social media video about a drop of water',
     categoryKey: '3d',
     year: '2026',
     role: 'Concept, design, 3D animation and sound',

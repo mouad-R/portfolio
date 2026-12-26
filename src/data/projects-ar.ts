@@ -13,7 +13,7 @@ export interface ProjectAr {
 export const projectsAr: Record<string, ProjectAr> = {
   qatra: {
     title: 'قطرة',
-    category: 'فيلم ثلاثي الأبعاد عن رحلة الماء، مشروع شخصي',
+    category: 'فيديو سوشل ميديا ثلاثي الأبعاد عن رحلة الماء',
     role: 'الفكرة والتصميم والتحريك ثلاثي الأبعاد والصوت',
     specs: 'Blender، Python، مقاس طولي',
     description:

@@ -385,7 +385,7 @@ export const crafts: Record<string, Crafts> = {
       'A vertical film about desalinated water in Saudi Arabia, made for the phone: 22 seconds, nine places and a camera that never stops flying.',
       'فيلم طولي للهاتف عن الماء المحلّى في السعودية: 22 ثانية، وتسعة أماكن، وكاميرا لا تتوقف عن الطيران.'
     ),
-    note: b('Personal project. Voice-over by ElevenLabs.', 'مشروع شخصي، والتعليق الصوتي من ElevenLabs.'),
+    note: b('Social media video. Voice-over by ElevenLabs.', 'فيديو سوشل ميديا، والتعليق الصوتي من ElevenLabs.'),
     tools: ['blender', 'python'],
     parts: [
       {
