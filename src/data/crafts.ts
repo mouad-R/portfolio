@@ -441,7 +441,7 @@ export const crafts: Record<string, Crafts> = {
     ],
   },
   'other-line': {
-    note: b('Personal project. Voice-over by ElevenLabs.', 'مشروع شخصي، والتعليق الصوتي من ElevenLabs.'),
+    note: b('Voice-over by ElevenLabs.', 'التعليق الصوتي من ElevenLabs.'),
     tools: ['ae'],
     parts: [
       {

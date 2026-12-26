@@ -10,7 +10,7 @@ export interface Bi {
 export interface CaseStudy {
   /** Self-initiated work for a fictional brand. Shown with a clear note on the page. */
   concept?: boolean;
-  client: Bi;
+  client?: Bi;
   /** The finished film, shown first with sound and controls. */
   film?: { src: string; poster: string; duration: string };
   sections: { title: Bi; body: Bi }[];
@@ -34,7 +34,6 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
   // the other line too: src/pages/work/other-line.astro
   'other-line': {
-    client: { en: 'Personal project', ar: 'مشروع شخصي' },
     film: film('other-line', '0:50'),
     sections: [],
     stills: [],

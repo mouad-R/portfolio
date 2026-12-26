@@ -130,7 +130,7 @@ export const projects: Project[] = [
   {
     slug: 'other-line',
     title: 'The Other Line',
-    category: 'Animated explainer, personal project',
+    category: 'Animated explainer',
     categoryKey: 'motion',
     year: '2026',
     role: 'Concept, design and animation',

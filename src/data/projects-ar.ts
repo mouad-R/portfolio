@@ -29,7 +29,7 @@ export const projectsAr: Record<string, ProjectAr> = {
   },
   'other-line': {
     title: 'الطابور الآخر',
-    category: 'فيلم شرح متحرك، مشروع شخصي',
+    category: 'فيلم شرح متحرك',
     role: 'الفكرة والتصميم والتحريك',
     specs: 'After Effects، تحريك ثنائي الأبعاد، لحن أصلي',
     description: 'فيلم شرح من 50 ثانية: لماذا يتحرك الطابور الآخر أسرع دائماً؟ والحل البسيط: طابور واحد للجميع.',
