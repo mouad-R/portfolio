@@ -6,15 +6,25 @@ import { projectsAr } from '~/data/projects-ar';
 type KindId = 'launch' | 'brandad' | 'explain' | 'event' | 'shoot' | 'identity';
 const kindList: { id: KindId; works: string[] }[] = [
   { id: 'launch', works: ['radd', 'nuqta-app'] },
-  { id: 'brandad', works: [] },
-  { id: 'explain', works: ['other-line'] },
+  { id: 'brandad', works: ['milkoss', 'clinkora'] },
+  { id: 'explain', works: ['other-line', 'blue-economy'] },
   { id: 'event', works: [] },
   { id: 'shoot', works: ['saad'] },
-  { id: 'identity', works: ['smart-land'] },
+  { id: 'identity', works: ['smart-land', 'youmid'] },
 ];
 const featuredList = ['nuqta-app', 'saad', 'smart-land'];
 // The works page: these first, in this order; any other project follows by itself. The first one is the widest.
-const workList = ['other-line', 'nuqta-app', 'radd', 'saad', 'smart-land'];
+const workList = [
+  'other-line',
+  'nuqta-app',
+  'milkoss',
+  'radd',
+  'blue-economy',
+  'saad',
+  'clinkora',
+  'youmid',
+  'smart-land',
+];
 
 // Stills and clips chosen for this page; without an entry the project's own thumbnail and preview are used.
 const media: Record<string, { still?: string; small?: string; wide?: string; focus?: string; clips?: string[] }> = {

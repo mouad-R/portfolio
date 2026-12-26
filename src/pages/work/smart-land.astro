@@ -1,0 +1,158 @@
+---
+export const prerender = true;
+
+import '~/assets/styles/paper.css';
+import '~/assets/styles/light-work.css';
+import '~/components/smart-land/smart-land.css';
+import Layout from '~/layouts/PageLayout.astro';
+import PaperHeader from '~/components/home/PaperHeader.astro';
+import PaperFooter from '~/components/home/PaperFooter.astro';
+import WorkEnd from '~/components/work/WorkEnd.astro';
+import tiles from '~/components/smart-land/tiles.json';
+import { projects, type Project } from '~/data/projects';
+import { projectsAr } from '~/data/projects-ar';
+
+const SLUG = 'smart-land';
+const BASE = `/projects/${SLUG}/`;
+const project = projects.find((p) => p.slug === SLUG) as Project;
+const ar = projectsAr[SLUG];
+const metadata = {
+  title: `${project.title} · Mouad Rouini`,
+  description: project.description,
+  openGraph: { images: [{ url: project.thumbnail }] },
+};
+
+// An Arabic book: page 1 is the front of the first leaf, and leaves turn from left to right.
+const page = (n: number) => `${BASE}book/${String(n).padStart(2, '0')}.webp`;
+const leaves = Array.from({ length: 10 }, (_, i) => ({ front: page(i * 2 + 1), back: page(i * 2 + 2) }));
+const walls = [
+  {
+    id: 'furniture',
+    en: 'Smart Furniture City, Aleppo',
+    ar: 'مدينة الأثاث الصناعية الذكية، حلب',
+  },
+  {
+    id: 'wool',
+    en: 'Smart Wool City, Hama',
+    ar: 'مدينة الصوف الصناعية الذكية، حماة',
+  },
+];
+---
+
+<Layout metadata={metadata} theme="paper">
+  <PaperHeader slot="header" />
+  <article class="pp lw sl">
+    <header class="pp-wrap lw-top">
+      <h1>{project.title}</h1>
+      <p class="sl-lead" data-ar={ar.description}>{project.description}</p>
+    </header>
+
+    <section class="sl-profile" aria-labelledby="sl-book">
+      <svg class="sl-mark" viewBox="0 0 1000 1101" aria-hidden="true">
+        {tiles.map((t) => <path d={t.d} class={`is-${t.tone}`} data-x={t.x} data-y={t.y} />)}
+      </svg>
+      <div class="pp-wrap">
+        <h2 id="sl-book" data-ar="الملف التعريفي">Company profile</h2>
+        <div class="sl-book" data-book data-at="0" dir="ltr" style="--shift:25%">
+          {
+            leaves.map((l, i) => (
+              <div class="sl-leaf" style={`z-index:${20 - i}`} data-leaf>
+                <img class="is-front" src={l.front} alt="" loading={i < 2 ? 'eager' : 'lazy'} />
+                <img class="is-back" src={l.back} alt="" loading={i < 2 ? 'eager' : 'lazy'} />
+              </div>
+            ))
+          }
+          <button type="button" class="sl-side is-next" data-turn="1" tabindex="-1" aria-hidden="true"></button>
+          <button type="button" class="sl-side is-prev" data-turn="-1" tabindex="-1" aria-hidden="true"></button>
+        </div>
+        <div class="sl-turn">
+          <button type="button" data-turn="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+            <span data-ar="السابق">Back</span>
+          </button>
+          <output data-pages dir="ltr">1 / 20</output>
+          <button type="button" data-turn="1">
+            <span data-ar="اقلب الصفحة">Turn the page</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pp-wrap sl-walls" aria-labelledby="sl-wall">
+      <h2 id="sl-wall" data-ar="الجداريات">Wall graphics</h2>
+      {
+        walls.map((w) => (
+          <figure data-wall>
+            <div class="sl-wall" dir="ltr" tabindex="0" role="group" aria-label={w.en}>
+              <img
+                src={`${BASE}print/${w.id}.webp`}
+                srcset={`${BASE}print/${w.id}-s.webp 1400w, ${BASE}print/${w.id}.webp 3200w`}
+                sizes="(max-width: 767px) 250vw, 1296px"
+                width="3200"
+                height="1600"
+                alt={w.en}
+                loading="lazy"
+                draggable="false"
+              />
+            </div>
+            <figcaption>
+              <span data-ar={w.ar}>{w.en}</span>
+              <button type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="10.5" cy="10.5" r="6.5" />
+                  <path d="M15.5 15.5 21 21M7.5 10.5h6" />
+                  <path class="is-plus" d="M10.5 7.5v6" />
+                </svg>
+                <span class="is-in" data-ar="تقريب">
+                  Zoom in
+                </span>
+                <span class="is-out" data-ar="إظهار الكل">
+                  Show all
+                </span>
+              </button>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </section>
+
+    <section class="sl-cards" aria-labelledby="sl-card">
+      <div class="pp-wrap">
+        <h2 id="sl-card" data-ar="بطاقات العمل">Business cards</h2>
+        <button type="button" class="sl-card">
+          <span class="sl-shadow"></span>
+          <span class="sl-turner">
+            <img
+              src={`${BASE}print/card-front.webp`}
+              width="1000"
+              height="600"
+              alt=""
+              loading="lazy"
+              draggable="false"
+            />
+            <img
+              class="is-back"
+              src={`${BASE}print/card-back.webp`}
+              width="1000"
+              height="600"
+              alt=""
+              loading="lazy"
+              draggable="false"
+            />
+          </span>
+        </button>
+        <p data-ar="اسحب البطاقة أو اضغط عليها لتقلبها.">Drag the card, or press it, to turn it over.</p>
+      </div>
+    </section>
+
+    <WorkEnd slug={SLUG} />
+  </article>
+  <PaperFooter slot="footer" />
+</Layout>
+
+<script>
+  import { initSmartLand } from '~/scripts/smart-land';
+  initSmartLand();
+  document.addEventListener('astro:page-load', initSmartLand);
+</script>

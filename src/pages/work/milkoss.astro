@@ -1,0 +1,179 @@
+---
+export const prerender = true;
+// Milkoss Choco: the tiger comes up out of the chocolate, then the two films, then the pack to turn by hand.
+import '~/assets/styles/paper.css';
+import '~/assets/styles/light-work.css';
+import '~/components/milkoss/milkoss.css';
+import Layout from '~/layouts/PageLayout.astro';
+import PaperHeader from '~/components/home/PaperHeader.astro';
+import PaperFooter from '~/components/home/PaperFooter.astro';
+import WorkEnd from '~/components/work/WorkEnd.astro';
+import { projects, type Project } from '~/data/projects';
+import { projectsAr } from '~/data/projects-ar';
+
+const slug = 'milkoss';
+const project = projects.find((p) => p.slug === slug) as Project;
+const ar = projectsAr[slug];
+const dir = `/projects/${slug}`;
+const cut = `${dir}/cut`;
+
+const metadata = {
+  title: `${project.title} · Mouad Rouini`,
+  description: project.description,
+  openGraph: { images: [{ url: project.thumbnail }] },
+};
+const films = [
+  { src: 'film-1.mp4', poster: 'a3.webp', en: 'The tiger jumps out', ar: 'النمر يقفز من العلبة' },
+  { src: 'film-2.mp4', poster: 'b5.webp', en: 'The first sip', ar: 'الرشفة الأولى' },
+];
+const facts = [
+  { key: 'work.client', en: 'Client', v: { en: 'Hodna Lait', ar: 'حضنة' } },
+  { ar: 'المدة', en: 'Length', v: { en: '16 s and 14 s', ar: '16 ثانية و14 ثانية' } },
+  { key: 'work.year', en: 'Year', v: { en: project.year, ar: project.year } },
+];
+const faces = [
+  { id: 'front', at: 0, en: 'French front', ar: 'الوجه الفرنسي' },
+  { id: 'right', at: -90, en: 'Nutrition', ar: 'القيم الغذائية' },
+  { id: 'back', at: -180, en: 'Arabic front', ar: 'الوجه العربي' },
+  { id: 'left', at: -270, en: 'Ingredients', ar: 'المكونات' },
+];
+const loose = ['pod', 'bean-1', 'bean-2', 'bean-3', 'bean-4', 'bean-5', 'bean-6'];
+---
+
+<Layout metadata={metadata} theme="paper">
+  <PaperHeader slot="header" />
+  <article class="pp lw mk">
+    <header class="mk-hero">
+      <div class="pp-wrap mk-title">
+        <h1 data-ar={ar.title}>{project.title}</h1>
+        <p data-ar={ar.category}>{project.category}</p>
+      </div>
+      <button type="button" class="mk-tiger" aria-label="Play the tiger again" data-ar-label="أعد حركة النمر">
+        <span class="mk-lift">
+          <img src={`${cut}/tiger.webp`} width="960" height="810" alt="" fetchpriority="high" />
+          <canvas width="960" height="810" hidden></canvas>
+          <video src={`${cut}/tiger.mp4`} muted playsinline preload="auto" aria-hidden="true"></video>
+        </span>
+      </button>
+      <svg class="mk-wave" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+        <path class="mk-gold" d="M0 74C240 10 420 24 720 92S1220 150 1440 60V300H0z"></path>
+        <path class="mk-choco" d="M0 88C240 24 420 38 720 106S1220 164 1440 74V300H0z"></path>
+      </svg>
+    </header>
+
+    <div class="mk-dark">
+      <div class="pp-wrap mk-films">
+        {
+          films.map((f) => (
+            <figure>
+              <video
+                src={`${dir}/${f.src}`}
+                poster={`${dir}/${f.poster}`}
+                controls
+                playsinline
+                preload="none"
+                aria-label={f.en}
+              />
+              <figcaption data-ar={f.ar}>{f.en}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <div class="pp-wrap lw-about">
+        <p data-ar={ar.description}>{project.description}</p>
+        <dl>
+          {
+            facts.map((f) => (
+              <div>
+                <dt data-i18n={f.key} data-ar={f.ar}>
+                  {f.en}
+                </dt>
+                <dd data-ar={f.v.ar}>{f.v.en}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+
+    <div class="mk-leap" aria-hidden="true">
+      <svg viewBox="0 0 1440 170" preserveAspectRatio="none">
+        <path class="mk-gold" d="M0 0H1440V66C1240 150 1010 158 720 96S250 30 0 118z"></path>
+        <path class="mk-choco" d="M0 0H1440V52C1240 136 1010 144 720 82S250 16 0 104z"></path>
+      </svg>
+      <img src={`${cut}/leap.webp`} width="1000" height="885" alt="" loading="lazy" />
+    </div>
+
+    <div class="pp-wrap mk-pack">
+      <div class="mk-say">
+        <h2 data-ar="العلبة من كل جهة">The pack, all the way round</h2>
+        <p data-ar="علبة الفيلمين بوجهها الفرنسي ووجهها العربي. اسحبها لتدور.">
+          The pack from both films, with its French front and its Arabic one. Drag it to turn it.
+        </p>
+        <div class="mk-faces" role="group" aria-label="Sides of the pack">
+          {
+            faces.map((f, i) => (
+              <button type="button" data-at={f.at} aria-pressed={i === 0 ? 'true' : 'false'} data-ar={f.ar}>
+                {f.en}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <div
+        class="mk-stage"
+        role="slider"
+        tabindex="0"
+        aria-label="Turn the pack"
+        aria-valuemin="0"
+        aria-valuemax="359"
+        aria-valuenow="0"
+      >
+        <img
+          class="mk-splash"
+          src={`${cut}/splash.webp`}
+          width="1600"
+          height="900"
+          alt=""
+          loading="lazy"
+          draggable="false"
+        />
+        <div class="mk-room">
+          <div class="mk-box">
+            {
+              faces.map((f) => (
+                <span class={`mk-face is-${f.id}`}>
+                  <img src={`${cut}/pack-${f.id}.webp`} alt="" loading="lazy" draggable="false" />
+                  <i />
+                </span>
+              ))
+            }
+            <span class="mk-face is-top"></span>
+          </div>
+        </div>
+        <img
+          class="mk-splash is-front"
+          src={`${cut}/splash-front.webp`}
+          width="1600"
+          height="900"
+          alt=""
+          loading="lazy"
+          draggable="false"
+        />
+        {
+          loose.map((n) => (
+            <img class={`mk-bean is-${n}`} src={`${cut}/${n}.webp`} alt="" loading="lazy" draggable="false" />
+          ))
+        }
+      </div>
+    </div>
+
+    <WorkEnd slug={slug} />
+  </article>
+  <PaperFooter slot="footer" />
+</Layout>
+
+<script>
+  import { initMilkoss } from '~/scripts/work/milkoss';
+  initMilkoss();
+</script>

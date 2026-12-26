@@ -1,0 +1,105 @@
+---
+export const prerender = true;
+// Youmid: the plane printed on the services spread leaves the paper and flies from one spread to the next.
+import '~/assets/styles/paper.css';
+import '~/assets/styles/light-work.css';
+import '~/components/youmid/youmid.css';
+import Layout from '~/layouts/PageLayout.astro';
+import PaperHeader from '~/components/home/PaperHeader.astro';
+import PaperFooter from '~/components/home/PaperFooter.astro';
+import WorkEnd from '~/components/work/WorkEnd.astro';
+import { projects, type Project } from '~/data/projects';
+import { projectsAr } from '~/data/projects-ar';
+
+const slug = 'youmid';
+const project = projects.find((p) => p.slug === slug) as Project;
+const ar = projectsAr[slug];
+const dir = `/projects/${slug}`;
+
+const metadata = {
+  title: `${project.title} · Mouad Rouini`,
+  description: project.description,
+  openGraph: { images: [{ url: project.thumbnail }] },
+};
+const sheets = [
+  { id: 'services', en: 'Our services', ar: 'صفحتا الخدمات' },
+  { id: 'malaysia', en: 'The route to Malaysia', ar: 'المسار إلى ماليزيا' },
+  { id: 'destinations', en: 'The destinations', ar: 'الوجهات' },
+];
+const facts = [
+  { key: 'work.client', en: 'Client', v: { en: 'Youmid Tour and Travel', ar: 'يوميد للسياحة والسفر' } },
+  { en: 'Format', ar: 'العمل', v: { en: 'Company brochure, in French', ar: 'كتيّب تعريفي بالفرنسية' } },
+];
+---
+
+<Layout metadata={metadata} theme="paper">
+  <PaperHeader slot="header" />
+  <article class="pp lw ym">
+    <div class="ym-sky">
+      <header class="pp-wrap ym-title">
+        <h1 data-ar={ar.title}>{project.title}</h1>
+        <p data-ar={ar.category}>{project.category}</p>
+      </header>
+      <svg class="ym-trail" aria-hidden="true"></svg>
+      {
+        sheets.map((s, i) => (
+          <div class={`ym-row ym-row-${i + 1}`}>
+            <div class="ym-sheet">
+              <img
+                src={`${dir}/${s.id}.webp`}
+                srcset={`${dir}/${s.id}-s.webp 1200w, ${dir}/${s.id}.webp 2400w`}
+                sizes="(max-width: 760px) 100vw, 1060px"
+                width="2400"
+                height="1350"
+                alt={s.en}
+                fetchpriority={i ? undefined : 'high'}
+                loading={i ? 'lazy' : undefined}
+              />
+              {i === 2 && (
+                <img class="ym-globe" src={`${dir}/globe.webp`} width="1000" height="1028" alt="" loading="lazy" />
+              )}
+            </div>
+            {i === 0 && (
+              <p class="ym-hint" data-ar="مرّر إلى الأسفل: الطائرة تغادر الورقة وتكمل مسارها.">
+                Scroll down: the plane leaves the paper and flies its route.
+              </p>
+            )}
+          </div>
+        ))
+      }
+      <div class="ym-plane" aria-hidden="true">
+        <img class="ym-shade" src={`${dir}/plane-shadow.webp`} width="440" height="490" alt="" />
+        <img class="ym-body" src={`${dir}/plane.webp`} width="1000" height="1139" alt="" />
+      </div>
+    </div>
+
+    <div class="ym-end">
+      <div class="pp-wrap">
+        <img src={`${dir}/cover.webp`} width="1000" height="1125" alt="" loading="lazy" />
+        <div>
+          <p data-ar={ar.description}>{project.description}</p>
+          <dl>
+            {
+              facts.map((f) => (
+                <div>
+                  <dt data-i18n={f.key} data-ar={f.ar}>
+                    {f.en}
+                  </dt>
+                  <dd data-ar={f.v.ar}>{f.v.en}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <WorkEnd slug={slug} />
+  </article>
+  <PaperFooter slot="footer" />
+</Layout>
+
+<script>
+  import { initYoumid } from '~/scripts/work/youmid';
+  initYoumid();
+</script>

@@ -1,0 +1,801 @@
+/* Blue economy: a model sheet on paper. Navy, vest orange and sea blue all come from the film. */
+.be {
+  --navy: #1f2d63;
+  --vest: #e0622b;
+  --sea: #cfe6f1;
+}
+.be h2 {
+  margin-bottom: 8px;
+}
+
+/* ---------- opening: the boat on the water, Mehdi in front */
+.be-hero {
+  position: relative;
+  height: clamp(520px, 84svh, 800px);
+  margin-top: -92px;
+  overflow: clip;
+}
+.be-scene,
+.be-sea {
+  position: absolute;
+  inset: 0;
+}
+.be-sea {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+.be-near {
+  --m: linear-gradient(transparent 69%, #000 73%);
+  mask-image: var(--m);
+  -webkit-mask-image: var(--m);
+  animation: be-swell 7s ease-in-out infinite alternate;
+}
+.be-sail {
+  position: absolute;
+  bottom: 21%;
+  left: 27%;
+  width: min(48%, 700px);
+  animation: be-arrive 3.4s cubic-bezier(0.16, 0.6, 0.2, 1) both;
+}
+.be-ship-img {
+  width: 100%;
+  transform-origin: 50% 82%;
+  animation: be-bob 6s ease-in-out infinite alternate;
+}
+.be-mehdi {
+  position: absolute;
+  bottom: -12%;
+  left: 7%;
+  height: 92%;
+  animation: be-step 1.7s cubic-bezier(0.16, 0.7, 0.2, 1) both;
+}
+.be-title {
+  position: relative;
+  padding-top: clamp(130px, 21svh, 190px);
+}
+.be .be-title h1 {
+  max-width: 9.5em;
+  color: var(--navy);
+  font-size: clamp(30px, 3.5vw, 50px);
+  line-height: 1.32;
+}
+.be-title p {
+  margin-top: 8px;
+  color: var(--navy);
+  font-size: 18px;
+}
+html:not(.lang-ar) .be-title {
+  display: grid;
+  grid-template-columns: min(100%, clamp(290px, 33.6vw, 480px));
+  justify-content: right;
+  justify-items: left;
+}
+@keyframes be-arrive {
+  from {
+    transform: translateX(46vw);
+  }
+}
+@keyframes be-step {
+  from {
+    transform: translateX(-120%);
+  }
+}
+@keyframes be-bob {
+  from {
+    transform: translateY(5px) rotate(-1.1deg);
+  }
+  to {
+    transform: translateY(-6px) rotate(1.3deg);
+  }
+}
+@keyframes be-swell {
+  from {
+    transform: translateY(4px) scale(1.01);
+  }
+  to {
+    transform: translateY(-5px) scale(1.01);
+  }
+}
+
+/* ---------- the film */
+.be-film {
+  max-width: 1120px;
+  padding-top: 64px;
+}
+.be-film video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--pp-round);
+  background: #000;
+}
+
+/* ---------- Mehdi's sheet */
+.be-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 0.8fr);
+  gap: 40px;
+  align-items: center;
+  padding: 48px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--pp-round);
+  background: #ecebe9;
+}
+.be-faces p {
+  max-width: 24em;
+  color: var(--c-muted);
+}
+.be-heads {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 34px;
+}
+.be-heads img {
+  width: 100%;
+  transition: transform 0.9s var(--pp-ease);
+  transform-origin: 50% 100%;
+}
+.be-heads img:hover {
+  transform: scale(1.14);
+}
+.be-turn {
+  display: grid;
+  justify-items: center;
+}
+.be-stage {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  width: 100%;
+  height: 560px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  /* height lines of a model sheet: head, chest, belt, knee, ground */
+  background: repeating-linear-gradient(#0000 0 111px, #c9c7c3 111px 112px);
+}
+.be-stage.is-held {
+  cursor: grabbing;
+}
+.be-stage img {
+  width: auto;
+  height: 548px;
+}
+.be-hint {
+  position: absolute;
+  bottom: -14px;
+  width: 210px;
+  height: 30px;
+  border: 2px solid var(--vest);
+  border-radius: 50%;
+  border-top-color: #0000;
+  pointer-events: none;
+}
+.be-hint::before,
+.be-hint::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  width: 9px;
+  height: 9px;
+  border: solid var(--vest);
+  border-width: 2px 0 0 2px;
+}
+.be-hint::before {
+  left: 12px;
+  transform: rotate(8deg);
+}
+.be-hint::after {
+  right: 12px;
+  transform: scaleX(-1) rotate(8deg);
+}
+.be-views {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 30px;
+}
+.be-views button {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 92px;
+  padding: 10px 4px 8px;
+  border: 1px solid #c9c7c3;
+  border-radius: var(--pp-round);
+  font-size: 14px;
+  transition:
+    background 0.5s,
+    border-color 0.5s;
+}
+.be-views img {
+  width: auto;
+  height: 64px;
+}
+.be-views button:hover {
+  border-color: var(--navy);
+}
+.be-views button[aria-pressed='true'] {
+  border-color: var(--navy);
+  background: #fff;
+}
+.be-gear {
+  display: grid;
+  gap: 14px;
+}
+.be-flip {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 16px;
+  border: 1px solid #c9c7c3;
+  border-radius: var(--pp-round);
+  background: #f5f4f2;
+  text-align: start;
+  perspective: 700px;
+  transition: border-color 0.5s;
+}
+.be-flip:hover {
+  border-color: var(--navy);
+}
+.be-flip-in {
+  display: grid;
+  flex: none;
+  width: 104px;
+  height: 118px;
+  transform-style: preserve-3d;
+  transition: transform 1s var(--pp-ease);
+}
+.be-flip-in img {
+  grid-area: 1 / 1;
+  place-self: center;
+  max-width: 100%;
+  max-height: 118px;
+  width: auto;
+  backface-visibility: hidden;
+}
+.be-flip-in img + img {
+  transform: rotateY(180deg);
+}
+.be-flip[aria-pressed='true'] .be-flip-in {
+  transform: rotateY(180deg);
+}
+
+/* ---------- the crew, on their deck */
+.be-crew {
+  padding-top: 96px;
+}
+.be-deck {
+  position: relative;
+  height: 660px;
+  margin-top: 4px;
+  overflow: clip;
+  background:
+    url('/projects/blue-economy/deck.svg') 50% 100% / max(100%, 1100px) 25.4% no-repeat,
+    linear-gradient(#0000, var(--sea) 34%, #9fcbe0 56%);
+}
+.be-rail {
+  position: absolute;
+  inset: 53% 0 25%;
+  border-top: 17px solid #f3f1ec;
+  background:
+    linear-gradient(#0003, #0000 22%, #0000 70%, #0003),
+    linear-gradient(90deg, #f3f1ec26 0 12px, #0002 12px 15px, #0000 15px) 60px 0 / 236px 100%,
+    #2b6b55;
+  box-shadow: 0 9px 14px #5a432655;
+}
+.be-prop {
+  position: absolute;
+  width: auto;
+  pointer-events: none;
+}
+.be-prop.is-coil {
+  z-index: 2;
+  bottom: 92px;
+  left: calc(50% + min(3vw, 44px));
+  height: 74px;
+}
+.be-prop.is-crate {
+  z-index: 4;
+  bottom: 0;
+  left: calc(50% + min(25vw, 370px));
+  height: 126px;
+}
+.be-boss {
+  position: absolute;
+  bottom: 44.6%;
+  margin: 0;
+}
+.be-boss img {
+  width: auto;
+  height: 340px;
+  transition: transform 1.3s var(--pp-ease);
+}
+.be-boss figcaption {
+  position: absolute;
+  z-index: 3;
+  bottom: -58px;
+  left: 50%;
+  translate: -50% 0;
+  color: #fff;
+  white-space: nowrap;
+}
+.is-owner {
+  left: calc(50% + min(4vw, 58px));
+}
+.is-rais {
+  left: calc(50% + min(24vw, 350px));
+}
+.be-crew:not(.is-in) .is-owner img {
+  transform: translateX(-60px);
+}
+.be-crew:not(.is-in) .is-rais img {
+  transform: translateX(60px);
+}
+.be-hand {
+  position: absolute;
+  z-index: 3;
+  bottom: 22px;
+  display: grid;
+  justify-items: center;
+  align-items: end;
+  width: 300px;
+  height: 540px;
+}
+.be-hand img {
+  width: auto;
+  height: 448px;
+  margin-bottom: 50px;
+  filter: drop-shadow(0 9px 5px #5a432640);
+  transition: filter 0.5s;
+}
+.be-hand img[src*='seated'] {
+  height: 358px;
+}
+.be-hand:hover img {
+  filter: drop-shadow(0 9px 5px #5a432640) brightness(1.07);
+}
+.is-bald {
+  left: calc(50% - min(44vw, 640px));
+}
+.is-curly {
+  left: calc(50% - min(23vw, 330px));
+}
+.be-act {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px 8px;
+  border-radius: 99px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.be-act::after {
+  /* two small arrows: tap to see him do something else */
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6a5 5 0 0 0-9-1.8M2 8a5 5 0 0 0 9 1.8M3 1v3.2h3.2M11 13V9.8H7.800'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transition: rotate 0.9s var(--pp-ease);
+}
+.be-hand:hover .be-act::after {
+  rotate: 180deg;
+}
+
+/* ---------- the boat */
+.be-boat {
+  padding-top: 96px;
+}
+.be-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 3.4fr) minmax(0, 1fr);
+  gap: 5%;
+  align-items: end;
+  margin-top: 40px;
+  padding: 0 2% 30px;
+}
+.be-plan figure {
+  position: relative;
+  margin: 0;
+}
+.be-plan img {
+  width: 100%;
+  height: auto;
+}
+.be-side > img,
+.be-stern > img {
+  transform-origin: 50% 80%;
+  animation: be-bob 7s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.be-stern > img {
+  animation-duration: 5.6s;
+  animation-delay: -3s;
+}
+.be-boat.is-near .be-plan img {
+  animation-play-state: running;
+}
+.be-note {
+  position: absolute;
+  display: block;
+  height: 1px;
+  background: var(--navy);
+  transform: scaleX(0);
+  transform-origin: 0 0;
+  transition: transform 1.1s var(--pp-ease) 0.3s;
+}
+.be-note::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -3px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--vest);
+}
+.be-note > span {
+  position: absolute;
+  bottom: 5px;
+  right: 0;
+  color: var(--navy);
+  font-size: 15px;
+  white-space: nowrap;
+}
+.is-in .be-note {
+  transform: none;
+}
+.be-note.is-crane {
+  top: 34.5%;
+  left: 76.6%;
+  width: 17%;
+}
+.be-side {
+  container-type: inline-size;
+  width: 100%;
+}
+.be-note.is-number {
+  top: 105%;
+  left: 86.4%;
+  width: 13.6%;
+}
+.be-note.is-number::before {
+  inset-block-start: calc(-15.6cqw - 3px);
+  left: -3px;
+}
+.be-note.is-number::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 15.6cqw;
+  background: var(--navy);
+}
+.be-weather {
+  position: relative;
+  margin-top: 52px;
+}
+.be-frames {
+  position: relative;
+  aspect-ratio: 21 / 9;
+  overflow: clip;
+  border-radius: var(--pp-round);
+}
+.be-frames img {
+  position: absolute;
+  inset: -3%;
+  width: 106%;
+  max-width: none;
+  height: 106%;
+  object-fit: cover;
+  animation: be-heave 9s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.is-near .be-frames img {
+  animation-play-state: running;
+}
+@keyframes be-heave {
+  from {
+    transform: rotate(-0.7deg) scale(1.02);
+  }
+  to {
+    transform: rotate(0.7deg) scale(1.05);
+  }
+}
+.be-tabs {
+  position: absolute;
+  z-index: 4;
+  inset-inline-start: 24px;
+  bottom: 24px;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 99px;
+  background: #fff;
+}
+.be-tabs button {
+  padding: 6px 18px 7px;
+  border-radius: 99px;
+  color: var(--navy);
+  transition:
+    background 0.6s,
+    color 0.6s;
+}
+.be-tabs button:hover {
+  background: #e6e9f3;
+}
+.be-tabs button[aria-pressed='true'] {
+  background: var(--navy);
+  color: #fff;
+}
+
+/* ---------- five habits */
+.be-habits {
+  padding-top: 96px;
+}
+.be-row {
+  display: flex;
+  gap: 10px;
+  height: 460px;
+  margin-top: 22px;
+}
+.be-habit {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--pp-round);
+  text-align: start;
+  transition: flex-grow 1.1s var(--pp-ease);
+}
+.be-habit.is-open {
+  flex-grow: 6.4;
+}
+.be-habit img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  translate: -50% 0;
+  transition: filter 1.4s ease;
+}
+.be-habit.is-tidy img {
+  translate: -46% 0;
+}
+.be-habit.is-clean:not(.is-open) img,
+.be-habit.is-clean img {
+  translate: -38% 0;
+}
+.be-habit.is-light img {
+  translate: -44% 0;
+  filter: brightness(1.15);
+}
+.be-habit.is-light:not(.is-open) img {
+  filter: brightness(0.45);
+}
+.be-habit::after {
+  content: '';
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(#0000, #101a3dcc);
+}
+.be-habit > span {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 20px;
+  bottom: 18px;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.be-habit.is-open > span {
+  font-size: 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .be *,
+  .be *::before,
+  .be *::after {
+    animation: none !important;
+    transition-duration: 0.01s !important;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .be-sheet {
+    grid-template-columns: 1fr 1fr;
+    padding: 32px;
+  }
+  .be-turn {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .be-hero {
+    height: 640px;
+  }
+  .be-title {
+    padding-top: 112px;
+  }
+  html:not(.lang-ar) .be-title {
+    justify-content: left;
+  }
+  .be-title p {
+    font-size: 16px;
+  }
+  .be-sail {
+    bottom: 24%;
+    left: 26%;
+    width: 92%;
+  }
+  .be-mehdi {
+    bottom: -8%;
+    left: -6%;
+    height: 66%;
+  }
+  .be-film {
+    padding-top: 32px;
+  }
+  .be-sheet {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    width: 100%;
+    padding: 34px 20px;
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .be-stage {
+    height: 460px;
+    background: repeating-linear-gradient(#0000 0 91px, #c9c7c3 91px 92px);
+  }
+  .be-stage img {
+    height: 450px;
+  }
+  .be-views button {
+    width: 78px;
+  }
+  .be-gear {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .be-flip {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 6px;
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: center;
+  }
+  .be-flip-in {
+    width: 78px;
+    height: 88px;
+  }
+  .be-flip-in img {
+    max-height: 88px;
+  }
+  .be-crew,
+  .be-boat,
+  .be-habits {
+    padding-top: 64px;
+  }
+  /* the bosses on the rail, the hands on the deck below them */
+  .be-deck {
+    height: 760px;
+    background:
+      url('/projects/blue-economy/deck.svg') 50% 100% / 1100px 45% no-repeat,
+      linear-gradient(#0000, var(--sea) 20%, #9fcbe0 40%);
+  }
+  .be-rail {
+    inset: 33.5% 0 44.8%;
+  }
+  .be-prop.is-coil {
+    bottom: 270px;
+    left: 34%;
+    height: 50px;
+  }
+  .be-prop.is-crate {
+    display: none;
+  }
+  .be-boss {
+    bottom: 64.4%;
+  }
+  .be-boss img {
+    height: 226px;
+  }
+  .be-boss figcaption {
+    bottom: -44px;
+    font-size: 14px;
+  }
+  .is-owner {
+    left: 12%;
+  }
+  .is-rais {
+    left: 54%;
+  }
+  .be-hand {
+    width: 50%;
+    height: 430px;
+  }
+  .be-hand img {
+    height: 330px;
+  }
+  .be-hand img[src*='seated'] {
+    height: 264px;
+  }
+  .is-bald {
+    left: 0;
+  }
+  .is-curly {
+    left: 49%;
+  }
+  .be-act {
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+  .be-plan {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 0;
+  }
+  .be-stern {
+    width: 44%;
+  }
+  .be-note > span {
+    font-size: 13px;
+  }
+  .be-note.is-crane {
+    width: 21%;
+  }
+  .be-note.is-number {
+    left: 80%;
+    width: 20%;
+  }
+  .be-weather {
+    width: 100vw;
+    margin: 36px calc(50% - 50vw) 0;
+  }
+  .be-frames {
+    border-radius: 0;
+    aspect-ratio: 4 / 3;
+  }
+  .be-tabs {
+    inset-inline-start: 20px;
+    bottom: 18px;
+  }
+  .be-row {
+    flex-direction: column;
+    height: 620px;
+  }
+  .be-habit.is-open {
+    flex-grow: 3.6;
+  }
+  .be-habit img {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    translate: none !important;
+  }
+  .be-habit > span {
+    bottom: 12px;
+  }
+  .be-habit::after {
+    inset: 0;
+    background: linear-gradient(#0000 30%, #101a3dcc);
+  }
+}

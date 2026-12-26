@@ -1,0 +1,275 @@
+---
+export const prerender = true;
+// "Slips and Falls on Board": the film, then the drawings it was made from, laid out as a model sheet.
+import '~/assets/styles/paper.css';
+import '~/assets/styles/light-work.css';
+import '~/components/blue-economy/blue-economy.css';
+import Layout from '~/layouts/PageLayout.astro';
+import PaperHeader from '~/components/home/PaperHeader.astro';
+import PaperFooter from '~/components/home/PaperFooter.astro';
+import WorkEnd from '~/components/work/WorkEnd.astro';
+import { projects, type Project } from '~/data/projects';
+import { projectsAr } from '~/data/projects-ar';
+
+const slug = 'blue-economy';
+const project = projects.find((p) => p.slug === slug) as Project;
+const ar = projectsAr[slug];
+const dir = `/projects/${slug}`;
+const cast = `${dir}/cast`;
+
+const metadata = {
+  title: `${project.title} · Mouad Rouini`,
+  description: project.description,
+  openGraph: { images: [{ url: project.thumbnail }] },
+};
+const facts = [
+  {
+    key: 'work.client',
+    en: 'Client',
+    v: { en: 'Économie Bleue programme, Algeria', ar: 'برنامج الاقتصاد الأزرق، الجزائر' },
+  },
+  { ar: 'المدة', en: 'Length', v: { en: '1:13', ar: '1:13' } },
+  { key: 'work.year', en: 'Year', v: { en: project.year, ar: project.year } },
+];
+const views = [
+  { src: 'mehdi-front', en: 'Front', ar: 'أمام' },
+  { src: 'mehdi-quarter', en: 'Three-quarter', ar: 'ثلاثة أرباع' },
+  { src: 'mehdi-side', en: 'Side', ar: 'جانب' },
+  { src: 'mehdi-back', en: 'Back', ar: 'خلف' },
+];
+const gear = [
+  { a: 'gear-vest', b: 'gear-vestb', en: 'Flotation vest', ar: 'سترة الطفو' },
+  { a: 'gear-glove2', b: 'gear-glove1', en: 'Work gloves', ar: 'قفازات العمل' },
+  { a: 'gear-boot', b: 'gear-sole', en: 'Non-slip boots', ar: 'حذاء ضد الانزلاق' },
+];
+const hands = [
+  {
+    id: 'bald',
+    poses: [
+      { src: 'bald-rope', en: 'Coils the rope', ar: 'يلف الحبال' },
+      { src: 'bald-hose', en: 'Washes the deck', ar: 'يغسل السطح' },
+      { src: 'bald-coffee', en: 'Takes his break', ar: 'يأخذ استراحته' },
+    ],
+  },
+  {
+    id: 'curly',
+    poses: [
+      { src: 'curly-sweep', en: 'Clears the water', ar: 'يزيح الماء' },
+      { src: 'curly-vest', en: 'Puts on his vest', ar: 'يلبس سترته' },
+      { src: 'curly-seated', en: 'Rests between hauls', ar: 'يرتاح بين رميتين' },
+    ],
+  },
+];
+const seas = [
+  { src: 'sea-storm', en: 'Storm', ar: 'عاصفة' },
+  { src: 'sea-clearing', en: 'Clearing', ar: 'انفراج' },
+  { src: 'sea-calm', en: 'Calm', ar: 'هدوء' },
+];
+const habits = [
+  { id: 'tidy', en: 'A tidy boat', ar: 'ترتيب السفينة' },
+  { id: 'clean', en: 'A clean deck', ar: 'تنظيف السفينة' },
+  { id: 'light', en: 'Good light', ar: 'إضاءة جيدة' },
+  { id: 'boots', en: 'Non-slip boots', ar: 'أحذية ضد الانزلاق' },
+  { id: 'rest', en: 'Time to rest', ar: 'احترام أوقات الراحة' },
+];
+---
+
+<Layout metadata={metadata} theme="paper">
+  <PaperHeader slot="header" />
+  <article class="pp lw be">
+    <header class="be-hero">
+      <div class="be-scene" aria-hidden="true">
+        <img class="be-sea" src={`${dir}/sea.webp`} alt="" />
+        <div class="be-sail">
+          <img class="be-ship-img" src={`${cast}/ship-side.webp`} alt="" />
+        </div>
+        <img class="be-sea be-near" src={`${dir}/sea.webp`} alt="" />
+        <img class="be-mehdi" src={`${cast}/mehdi-hero.webp`} alt="" />
+      </div>
+      <div class="pp-wrap be-title">
+        <h1 data-ar={ar.title}>{project.title}</h1>
+        <p data-ar={ar.category}>{project.category}</p>
+      </div>
+    </header>
+
+    <div class="pp-wrap be-film">
+      <video
+        src={`${dir}/film.mp4`}
+        poster={`${dir}/3.webp`}
+        controls
+        playsinline
+        preload="none"
+        aria-label={project.title}></video>
+      <div class="lw-about">
+        <p data-ar={ar.description}>{project.description}</p>
+        <dl>
+          {
+            facts.map((f) => (
+              <div>
+                <dt data-i18n={f.key} data-ar={f.ar}>
+                  {f.en}
+                </dt>
+                <dd data-ar={f.v.ar}>{f.v.en}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+
+    <div class="pp-wrap be-sheet" data-watch>
+      <div class="be-faces">
+        <h2 data-ar="مهدي">Mehdi</h2>
+        <p data-ar="صياد منذ عشر سنوات، وبطل الحلقة. ظهر في الفيلم كله من هذه الورقة.">
+          A fisherman for ten years, and the lead of the episode. Every shot of him starts from this sheet.
+        </p>
+        <div class="be-heads">
+          {[1, 2, 3].map((n) => <img src={`${cast}/head-${n}.webp`} alt="" loading="lazy" />)}
+        </div>
+      </div>
+
+      <div class="be-turn">
+        <div
+          class="be-stage"
+          role="slider"
+          tabindex="0"
+          aria-label="Turn Mehdi around"
+          aria-valuemin="0"
+          aria-valuemax="5"
+          aria-valuenow="1"
+        >
+          <img
+            src={`${cast}/mehdi-quarter.webp`}
+            width="425"
+            height="1300"
+            alt="Mehdi, full figure"
+            draggable="false"
+            loading="lazy"
+          />
+          <span class="be-hint" aria-hidden="true"></span>
+        </div>
+        <div class="be-views">
+          {
+            views.map((v, i) => (
+              <button type="button" data-view={i} aria-pressed={i === 1 ? 'true' : 'false'}>
+                <img src={`${cast}/${v.src}.webp`} alt="" loading="lazy" />
+                <span data-ar={v.ar}>{v.en}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="be-gear">
+        {
+          gear.map((g) => (
+            <button type="button" class="be-flip" aria-pressed="false">
+              <span class="be-flip-in">
+                <img src={`${cast}/${g.a}.webp`} alt="" loading="lazy" />
+                <img src={`${cast}/${g.b}.webp`} alt="" loading="lazy" />
+              </span>
+              <span class="be-flip-name" data-ar={g.ar}>
+                {g.en}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="be-crew" data-watch>
+      <div class="pp-wrap">
+        <h2 data-ar="الطاقم">The crew</h2>
+      </div>
+      <div class="be-deck">
+        <figure class="be-boss is-owner">
+          <img src={`${cast}/owner.webp`} alt="" loading="lazy" />
+          <figcaption data-ar="صاحب السفينة">The owner</figcaption>
+        </figure>
+        <figure class="be-boss is-rais">
+          <img src={`${cast}/rais.webp`} alt="" loading="lazy" />
+          <figcaption data-ar="الرايس">The captain</figcaption>
+        </figure>
+        <div class="be-rail" aria-hidden="true"></div>
+        <img class="be-prop is-coil" src={`${cast}/coil.webp`} alt="" loading="lazy" />
+        <img class="be-prop is-crate" src={`${cast}/crate.webp`} alt="" loading="lazy" />
+        {
+          hands.map((h) => (
+            <button type="button" class:list={['be-hand', `is-${h.id}`]} data-poses={JSON.stringify(h.poses)}>
+              <img src={`${cast}/${h.poses[0].src}.webp`} alt="" loading="lazy" />
+              <span class="be-act">
+                <span data-ar={h.poses[0].ar}>{h.poses[0].en}</span>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="pp-wrap be-boat" data-watch>
+      <h2 data-ar="السفينة">The boat</h2>
+      <div class="be-plan">
+        <figure class="be-side">
+          <img
+            src={`${cast}/ship-side.webp`}
+            width="1936"
+            height="938"
+            alt="The trawler from the side"
+            loading="lazy"
+          />
+          <span class="be-note is-crane"><span data-ar="رافعة الشباك">Net crane</span></span>
+          <span class="be-note is-number"><span data-ar="رقم التسجيل">Registration</span></span>
+        </figure>
+        <figure class="be-stern">
+          <img src={`${cast}/ship-stern.webp`} width="516" height="1000" alt="The trawler from behind" loading="lazy" />
+        </figure>
+      </div>
+      <div class="be-weather">
+        <div class="be-frames">
+          {
+            seas.map((s, i) => (
+              <img
+                src={`${dir}/${s.src}.webp`}
+                alt=""
+                loading="lazy"
+                class:list={{ 'is-on': i === 2 }}
+                style={`z-index:${i === 2 ? 2 : 1}`}
+              />
+            ))
+          }
+        </div>
+        <div class="be-tabs">
+          {
+            seas.map((s, i) => (
+              <button type="button" aria-pressed={i === 2 ? 'true' : 'false'} data-ar={s.ar}>
+                {s.en}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="pp-wrap be-habits" data-watch>
+      <h2 data-ar="خمس عادات تمنع السقوط">Five habits that prevent a fall</h2>
+      <div class="be-row">
+        {
+          habits.map((h, i) => (
+            <button type="button" class:list={['be-habit', `is-${h.id}`, { 'is-open': i === 0 }]}>
+              <img src={`${dir}/habit-${h.id}.webp`} alt="" loading="lazy" />
+              <span data-ar={h.ar}>{h.en}</span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <WorkEnd slug={slug} />
+  </article>
+  <PaperFooter slot="footer" />
+</Layout>
+
+<script>
+  import { initBlueEconomy } from '~/scripts/work/blue-economy';
+  initBlueEconomy();
+</script>

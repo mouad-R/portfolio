@@ -8,13 +8,14 @@ import { caseStudies } from '~/data/case-studies';
 import { getEmbedUrl } from '~/utils/media';
 
 export function getStaticPaths() {
-  // nuqta, the other line and radd have pages of their own: nuqta-app.astro, other-line.astro and radd.astro
+  // Projects with a page of their own are not built here
+  const ownPage = ['nuqta-app', 'other-line', 'radd', 'smart-land', 'blue-economy', 'milkoss', 'clinkora', 'youmid'];
   return projects
     .map((project, index) => ({
       params: { slug: project.slug },
       props: { project, nextProject: projects[(index + 1) % projects.length] },
     }))
-    .filter((page) => !['nuqta-app', 'other-line', 'radd'].includes(page.params.slug));
+    .filter((page) => !ownPage.includes(page.params.slug));
 }
 
 interface Props {

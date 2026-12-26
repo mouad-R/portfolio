@@ -1,0 +1,178 @@
+/* Short project pages on the white paper: the film on a band of its own colour, a few lines, then stills. */
+.lw h1 {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.lw-top {
+  padding-top: 26px;
+}
+.lw-top p {
+  margin-top: 4px;
+  color: var(--c-muted);
+}
+.lw-band {
+  margin-top: 26px;
+  padding-block: 44px;
+  background: var(--band);
+}
+.lw-films video {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  border-radius: var(--pp-round);
+  background: #000;
+  object-fit: cover;
+}
+.lw-films:not(.is-two) {
+  max-width: 1120px;
+}
+.lw-films.is-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.lw-films figcaption {
+  margin-top: 10px;
+  color: #fff;
+}
+.lw-about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px 64px;
+  padding-block: 56px;
+}
+.lw-about > p {
+  max-width: 34em;
+  font-size: 19px;
+  line-height: 1.85;
+}
+.lw-about dl {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.lw-about dl > div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--c-line);
+}
+.lw-about dt {
+  color: var(--c-muted);
+}
+.lw-stills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.lw-stills img {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--pp-round);
+  aspect-ratio: var(--ratio);
+  object-fit: cover;
+}
+.lw-stills.is-strip > :first-child {
+  grid-column: 1 / -1;
+}
+.lw-stills.is-strip {
+  grid-template-columns: repeat(3, 1fr);
+}
+.lw-stills.is-bento {
+  grid-template-columns: repeat(6, 1fr);
+}
+.lw-stills.is-bento > * {
+  grid-column: span 2;
+}
+.lw-stills.is-bento > :nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
+/* ---------- the end */
+.lw-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding-block: 88px 56px;
+}
+.lw-next {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.lw-next img {
+  width: 168px;
+  border-radius: var(--pp-round);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.lw-next small,
+.lw-next strong {
+  display: block;
+}
+.lw-next small {
+  color: var(--c-muted);
+  font-size: 15px;
+}
+.lw-next strong {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.lw-next:hover strong,
+.lw-all:hover {
+  color: var(--pp-blue);
+}
+.lw-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.lw-all {
+  padding-block: 9px;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+@media (max-width: 767.98px) {
+  .lw h1 {
+    font-size: 30px;
+  }
+  .lw-top {
+    padding-top: 14px;
+  }
+  .lw-band {
+    padding-block: 24px;
+  }
+  .lw-films.is-two,
+  .lw-about {
+    grid-template-columns: 1fr;
+  }
+  .lw-about {
+    padding-block: 36px;
+  }
+  .lw-about > p {
+    font-size: 17px;
+  }
+  .lw-stills.lw-stills {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .lw-stills.lw-stills > * {
+    grid-column: auto;
+  }
+  .lw-stills.is-strip > :nth-child(-n + 2),
+  .lw-stills.is-bento > :first-child {
+    grid-column: 1 / -1;
+  }
+  .lw-end {
+    padding-block: 60px 36px;
+  }
+  .lw-next img {
+    width: 120px;
+  }
+}

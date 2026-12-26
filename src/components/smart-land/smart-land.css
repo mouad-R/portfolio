@@ -1,0 +1,346 @@
+/* Smart Land: the profile on the group's navy, the walls on white, the cards on the table. */
+.sl {
+  --navy: #1a2b4c;
+}
+.sl-lead {
+  max-width: 44em;
+}
+.pp.sl h2 {
+  margin-bottom: 28px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* ---------- the profile */
+.pp.sl > section.sl-profile {
+  margin-top: 30px;
+  position: relative;
+  padding-block: 26px 34px;
+  background: var(--navy);
+  color: #fff;
+  overflow: clip;
+}
+.sl-profile .pp-wrap {
+  position: relative;
+}
+.pp.sl .sl-profile h2 {
+  margin-bottom: 18px;
+}
+/* the group's mark, in the blues of its cards: its tiles come together behind the book */
+.sl .sl-mark {
+  position: absolute;
+  top: 50%;
+  left: max(-60px, 50% - 820px);
+  width: auto;
+  height: 108%;
+  overflow: visible;
+  stroke: none;
+  transform: translateY(-50%);
+}
+/* always on the side the heading leaves free */
+html:not(.lang-ar) .sl-mark {
+  right: max(-60px, 50% - 820px);
+  left: auto;
+}
+.sl-mark .is-a {
+  fill: #64a6cf;
+}
+.sl-mark .is-b {
+  fill: #3d7dbf;
+}
+.sl-mark .is-c {
+  fill: #2b5290;
+}
+.sl-book {
+  position: relative;
+  width: min(100%, 1040px, (100svh - 384px) * 1.905);
+  min-width: min(100%, 560px);
+  margin-inline: auto;
+  aspect-ratio: 1133.86 / 595.28;
+  perspective: 2600px;
+  transform: translateX(var(--shift));
+  transition: transform 0.9s var(--pp-ease);
+}
+.sl-leaf {
+  position: absolute;
+  inset: 0 50% 0 0;
+  transform-origin: 100% 50%;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.45, 0.05, 0.3, 1);
+}
+.sl-leaf.is-turned {
+  transform: rotateY(180deg);
+}
+.sl-leaf img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  background: #fff;
+}
+.sl-leaf .is-back {
+  transform: rotateY(180deg);
+}
+/* the fold: each page darkens towards the spine */
+.sl-leaf::before,
+.sl-leaf::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  backface-visibility: hidden;
+  background: linear-gradient(to left, rgb(10 18 36 / 34%), rgb(10 18 36 / 8%) 5%, transparent 14%);
+  pointer-events: none;
+}
+.sl-leaf::after {
+  transform: rotateY(180deg);
+}
+.sl-side {
+  position: absolute;
+  z-index: 100;
+  inset-block: 0;
+  width: 50%;
+  cursor: pointer;
+}
+.sl-side.is-next {
+  left: 0;
+}
+.sl-side.is-prev {
+  right: 0;
+}
+.sl-side:disabled {
+  visibility: hidden;
+}
+.sl-turn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 22px;
+}
+.sl-turn output {
+  min-width: 84px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.sl-turn button,
+.sl-walls figcaption button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 18px;
+  white-space: nowrap;
+  border-radius: 3px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+.sl-turn button {
+  background: #fff;
+  color: var(--navy);
+}
+.sl-turn button:hover {
+  background: #d9e4f5;
+}
+.sl-turn button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+/* the arrows point where the leaf goes, in both languages */
+html:not(.lang-ar) .sl-turn {
+  flex-direction: row-reverse;
+}
+html:not(.lang-ar) .sl-turn button {
+  flex-direction: row-reverse;
+}
+.sl svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- the walls */
+.sl-walls {
+  display: grid;
+  gap: 40px;
+}
+.pp.sl .sl-walls h2 {
+  margin-bottom: -14px;
+}
+/* they are met at an angle in the dark, then straight on with the lights up */
+.sl-walls figure {
+  --near: 1;
+  perspective: 1700px;
+}
+.sl-wall {
+  position: relative;
+  transform: rotateY(calc((1 - var(--near)) * var(--side, 1) * 30deg));
+  transform-origin: calc(50% - var(--side, 1) * 50%) 50%;
+  overflow: hidden;
+  border-radius: var(--pp-round);
+  aspect-ratio: 2;
+  box-shadow:
+    0 1px 2px rgb(26 43 76 / 14%),
+    0 18px 40px -22px rgb(26 43 76 / 45%);
+  cursor: zoom-in;
+}
+.sl-wall img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+.sl-walls figure:nth-of-type(2) {
+  --side: -1;
+}
+.sl-wall::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 120% at 50% -20%, rgb(20 32 58 / 0.4), rgb(14 23 44 / 0.94));
+  opacity: calc(1 - var(--near));
+  pointer-events: none;
+}
+.is-near .sl-wall::after {
+  display: none;
+}
+.is-near .sl-wall {
+  transform: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  cursor: grab;
+  scrollbar-width: none;
+}
+.is-near .sl-wall:active {
+  cursor: grabbing;
+}
+.is-near .sl-wall img {
+  width: 230%;
+}
+.sl-walls figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+}
+.sl-walls figcaption button {
+  flex: none;
+  background: var(--navy);
+  color: #fff;
+}
+.sl-walls figcaption button:hover {
+  background: var(--pp-blue);
+}
+.sl-walls figure:not(.is-near) .is-out,
+.is-near .is-in,
+.is-near .is-plus {
+  display: none;
+}
+
+/* ---------- the card */
+.pp.sl > section.sl-cards {
+  margin-top: 84px;
+  padding-block: 56px 60px;
+  background: #6f93b8;
+  color: #fff;
+  overflow: clip;
+}
+.pp.sl .sl-cards h2 {
+  margin-bottom: 0;
+}
+.sl-card {
+  display: block;
+  position: relative;
+  width: min(580px, 100%);
+  margin: 34px auto 0;
+  perspective: 1500px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.sl-card.is-held {
+  cursor: grabbing;
+}
+.sl-card:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 22px;
+}
+.sl-turner {
+  display: block;
+  position: relative;
+  aspect-ratio: 5 / 3;
+  transform: rotateX(var(--rx, 6deg)) rotateY(var(--ry, -18deg));
+  transform-style: preserve-3d;
+}
+.sl-turner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 3.4%/5.6%;
+  backface-visibility: hidden;
+  filter: brightness(var(--lit, 1));
+}
+.sl-turner .is-back {
+  transform: rotateY(180deg);
+}
+.sl-shadow {
+  position: absolute;
+  inset: 88% 2% -16%;
+  background: radial-gradient(closest-side, rgb(16 28 54 / 0.62), transparent);
+  transform: scaleX(var(--wide, 1));
+}
+.sl-cards p {
+  margin-top: 64px;
+  text-align: center;
+}
+
+@media (max-width: 767.98px) {
+  .pp.sl h2 {
+    margin-bottom: 20px;
+    font-size: 23px;
+  }
+  .pp.sl > section.sl-profile {
+    margin-top: 22px;
+    padding-block: 24px 30px;
+  }
+  .sl-profile .sl-book {
+    width: 100%;
+  }
+  .sl-turn {
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .sl-turn button {
+    padding-inline: 12px;
+  }
+  .sl-walls {
+    gap: 30px;
+  }
+  .is-near .sl-wall img {
+    width: 340%;
+  }
+  .pp.sl > section.sl-cards {
+    margin-top: 60px;
+    padding-block: 40px 44px;
+  }
+  .sl-cards p {
+    margin-top: 44px;
+  }
+  .sl .sl-mark {
+    left: -34%;
+    height: 104%;
+  }
+  html:not(.lang-ar) .sl .sl-mark {
+    right: -34%;
+    left: auto;
+  }
+}

@@ -1,0 +1,24 @@
+---
+// The end of a light project page: the next project, and a way to write.
+import { projects } from '~/data/projects';
+import { projectsAr } from '~/data/projects-ar';
+import { translations } from '~/utils/translations';
+
+const { slug } = Astro.props as { slug: string };
+const t = translations.en;
+const next = projects[(projects.findIndex((p) => p.slug === slug) + 1) % projects.length];
+---
+
+<nav class="lw-end pp-wrap" aria-label="Next project">
+  <a href={`/work/${next.slug}`} class="lw-next">
+    <img src={next.thumbnail} alt="" loading="lazy" />
+    <span>
+      <small data-i18n="work.nextProject">{t['work.nextProject']}</small>
+      <strong data-ar={projectsAr[next.slug]?.title}>{next.title}</strong>
+    </span>
+  </a>
+  <span class="lw-links">
+    <a href="/work" class="lw-all" data-i18n="work.backToAll">{t['work.backToAll']}</a>
+    <a href="/contact" class="pp-btn" data-i18n="home.write">{t['home.write']}</a>
+  </span>
+</nav>

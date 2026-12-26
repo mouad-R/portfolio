@@ -1,0 +1,133 @@
+---
+export const prerender = true;
+// Clinkora: the country model from the film, built again by driving the cement truck; then the film; then the mark.
+import '~/assets/styles/paper.css';
+import '~/assets/styles/light-work.css';
+import '~/components/clinkora/clinkora.css';
+import Layout from '~/layouts/PageLayout.astro';
+import PaperHeader from '~/components/home/PaperHeader.astro';
+import PaperFooter from '~/components/home/PaperFooter.astro';
+import WorkEnd from '~/components/work/WorkEnd.astro';
+import { projects, type Project } from '~/data/projects';
+import { projectsAr } from '~/data/projects-ar';
+
+const slug = 'clinkora';
+const project = projects.find((p) => p.slug === slug) as Project;
+const ar = projectsAr[slug];
+const dir = `/projects/${slug}`;
+const map = `${dir}/map`;
+
+const metadata = {
+  title: `${project.title} · Mouad Rouini`,
+  description: project.description,
+  openGraph: { images: [{ url: project.thumbnail }] },
+};
+const facts = [
+  {
+    key: 'work.client',
+    en: 'Client',
+    v: { en: 'Clinkora, by Capital Al Sharq', ar: 'كلينكورا، من كابيتال الشرق' },
+  },
+  { ar: 'المدة', en: 'Length', v: { en: '1:39', ar: '1:39' } },
+  { key: 'work.year', en: 'Year', v: { en: project.year, ar: project.year } },
+];
+const wheels = [8.16, 17.34, 26.23, 62.36, 89.31];
+---
+
+<Layout metadata={metadata} theme="paper">
+  <PaperHeader slot="header" />
+  <article class="pp lw ck">
+    <header class="ck-hero">
+      <div class="pp-wrap ck-title">
+        <h1 data-ar={ar.title}>{project.title}</h1>
+        <p data-ar={ar.category}>{project.category}</p>
+      </div>
+      <div class="ck-map" data-src={map}>
+        <img src={`${map}/land.webp`} width="1960" height="1129" alt="" fetchpriority="high" />
+        <canvas width="1960" height="1129" aria-hidden="true"></canvas>
+      </div>
+      <div class="pp-wrap">
+        <div
+          class="ck-road"
+          role="slider"
+          tabindex="0"
+          aria-label="Drive the truck to build the country"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <span class="ck-sand"></span>
+          <span class="ck-paved"></span>
+          <span class="ck-truck">
+            <img src={`${map}/truck.webp`} width="900" height="276" alt="" draggable="false" />
+            {
+              wheels.map((x, i) => (
+                <img
+                  class="ck-wheel"
+                  src={`${map}/wheel-${i === 4 ? 'b' : 'a'}.webp`}
+                  style={`left:${x}%`}
+                  width="120"
+                  height="120"
+                  alt=""
+                  draggable="false"
+                />
+              ))
+            }
+          </span>
+        </div>
+        <p class="ck-hint" data-ar="اسحب الشاحنة: الطرق والمباني تتبعها.">
+          Drag the truck: the roads and the buildings follow it.
+        </p>
+      </div>
+    </header>
+
+    <div class="ck-film">
+      <div class="pp-wrap">
+        <video
+          src={`${dir}/film.mp4`}
+          poster={`${dir}/5.webp`}
+          controls
+          playsinline
+          preload="none"
+          aria-label={project.title}></video>
+        <div class="lw-about">
+          <p data-ar={ar.description}>{project.description}</p>
+          <dl>
+            {
+              facts.map((f) => (
+                <div>
+                  <dt data-i18n={f.key} data-ar={f.ar}>
+                    {f.en}
+                  </dt>
+                  <dd data-ar={f.v.ar}>{f.v.en}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="pp-wrap ck-mark">
+      <button type="button" aria-label="Clinkora">
+        <svg viewBox="0 0 290 392" aria-hidden="true">
+          <path fill="#262f34"></path><path fill="#6c7174"></path>
+          <path fill="#262f34"></path><path fill="#6c7174"></path>
+          <path fill="#262f34"></path><path fill="#f07721"></path>
+        </svg>
+        <span><img src={`${map}/wordmark.webp`} width="1250" height="180" alt="" loading="lazy" /></span>
+      </button>
+      <p data-ar="شعار كلينكورا يرتفع مثل بناية: كل طابق يرفع الذي فوقه. اضغط عليه ليُبنى من جديد.">
+        The Clinkora mark goes up like a building: each floor lifts the one above it. Press it to build it again.
+      </p>
+    </div>
+
+    <WorkEnd slug={slug} />
+  </article>
+  <PaperFooter slot="footer" />
+</Layout>
+
+<script>
+  import { initClinkora } from '~/scripts/work/clinkora';
+  initClinkora();
+</script>
