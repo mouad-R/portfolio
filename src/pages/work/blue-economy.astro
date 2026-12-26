@@ -5,6 +5,7 @@ import '~/assets/styles/paper.css';
 import '~/assets/styles/light-work.css';
 import '~/components/blue-economy/blue-economy.css';
 import Layout from '~/layouts/PageLayout.astro';
+import Crafts from '~/components/work/Crafts.astro';
 import PaperHeader from '~/components/home/PaperHeader.astro';
 import PaperFooter from '~/components/home/PaperFooter.astro';
 import WorkEnd from '~/components/work/WorkEnd.astro';
@@ -22,15 +23,6 @@ const metadata = {
   description: project.description,
   openGraph: { images: [{ url: project.thumbnail }] },
 };
-const facts = [
-  {
-    key: 'work.client',
-    en: 'Client',
-    v: { en: 'Économie Bleue programme, Algeria', ar: 'برنامج الاقتصاد الأزرق، الجزائر' },
-  },
-  { ar: 'المدة', en: 'Length', v: { en: '1:13', ar: '1:13' } },
-  { key: 'work.year', en: 'Year', v: { en: project.year, ar: project.year } },
-];
 const views = [
   { src: 'mehdi-front', en: 'Front', ar: 'أمام' },
   { src: 'mehdi-quarter', en: 'Three-quarter', ar: 'ثلاثة أرباع' },
@@ -100,21 +92,7 @@ const habits = [
         playsinline
         preload="none"
         aria-label={project.title}></video>
-      <div class="lw-about">
-        <p data-ar={ar.description}>{project.description}</p>
-        <dl>
-          {
-            facts.map((f) => (
-              <div>
-                <dt data-i18n={f.key} data-ar={f.ar}>
-                  {f.en}
-                </dt>
-                <dd data-ar={f.v.ar}>{f.v.en}</dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
+      <Crafts slug={slug} />
     </div>
 
     <div class="pp-wrap be-sheet" data-watch>

@@ -5,6 +5,7 @@ import '~/assets/styles/paper.css';
 import '~/assets/styles/light-work.css';
 import '~/components/milkoss/milkoss.css';
 import Layout from '~/layouts/PageLayout.astro';
+import Crafts from '~/components/work/Crafts.astro';
 import PaperHeader from '~/components/home/PaperHeader.astro';
 import PaperFooter from '~/components/home/PaperFooter.astro';
 import WorkEnd from '~/components/work/WorkEnd.astro';
@@ -25,11 +26,6 @@ const metadata = {
 const films = [
   { src: 'film-1.mp4', poster: 'a3.webp', en: 'The tiger jumps out', ar: 'النمر يقفز من العلبة' },
   { src: 'film-2.mp4', poster: 'b5.webp', en: 'The first sip', ar: 'الرشفة الأولى' },
-];
-const facts = [
-  { key: 'work.client', en: 'Client', v: { en: 'Hodna Lait', ar: 'حضنة' } },
-  { ar: 'المدة', en: 'Length', v: { en: '16 s and 14 s', ar: '16 ثانية و14 ثانية' } },
-  { key: 'work.year', en: 'Year', v: { en: project.year, ar: project.year } },
 ];
 const faces = [
   { id: 'front', at: 0, en: 'French front', ar: 'الوجه الفرنسي' },
@@ -79,21 +75,7 @@ const loose = ['pod', 'bean-1', 'bean-2', 'bean-3', 'bean-4', 'bean-5', 'bean-6'
           ))
         }
       </div>
-      <div class="pp-wrap lw-about">
-        <p data-ar={ar.description}>{project.description}</p>
-        <dl>
-          {
-            facts.map((f) => (
-              <div>
-                <dt data-i18n={f.key} data-ar={f.ar}>
-                  {f.en}
-                </dt>
-                <dd data-ar={f.v.ar}>{f.v.en}</dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
+      <Crafts slug={slug} class="pp-wrap" />
     </div>
 
     <div class="mk-leap" aria-hidden="true">

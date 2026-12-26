@@ -1,0 +1,341 @@
+---
+// The statement of a work, its parts with an icon each, and its tools. The words and drawings are in data/crafts.ts.
+// Each page gives its own colours in its css: --cr-ink, --cr-on (the accent), --cr-soft, --cr-line, --cr-tile, --cr-tile-ink.
+// A page that already opens with a statement of its own passes it in the slot.
+import { Icon } from 'astro-icon/components';
+import { crafts, icons, tools } from '~/data/crafts';
+
+interface Props {
+  slug: string;
+  class?: string;
+}
+const { slug, class: className } = Astro.props;
+const { lead, note, parts, tools: used } = crafts[slug];
+const kit = used.map((id) => tools[id]);
+---
+
+<div class:list={['cr', className]}>
+  <div class="cr-in">
+    <div class="cr-lead">
+      <slot>{lead && <p data-ar={lead.ar}>{lead.en}</p>}</slot>
+      {note && <small data-ar={note.ar}>{note.en}</small>}
+    </div>
+    {
+      kit.length > 0 && (
+        <div class="cr-tools">
+          <span class="sr-only" id="cr-tools" data-ar="الأدوات">
+            Tools
+          </span>
+          <ul aria-labelledby="cr-tools">
+            {kit.map((t) => (
+              <li>
+                <span aria-hidden="true">{'icon' in t ? <Icon name={t.icon} /> : t.mark}</span>
+                {t.name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+    <ul class="cr-parts" style={`--n:${parts.length}`} data-n={parts.length}>
+      {
+        parts.map((p) => (
+          <li class={`cr-${icons[p.icon].move}`}>
+            <svg viewBox="0 0 48 48" aria-hidden="true" set:html={icons[p.icon].d} />
+            <h3 data-ar={p.name.ar}>{p.name.en}</h3>
+            <p data-ar={p.text.ar}>{p.text.en}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style is:global>
+  /* the plain dark page; the accent is the tan of the chairs in the Saad film */
+  .cr {
+    --cr-ink: var(--c-heading);
+    --cr-on: #e08d57;
+    --cr-soft: #a9a7a2;
+    --cr-line: var(--c-line);
+    --cr-tile: #2b2d30;
+    --cr-tile-ink: var(--c-heading);
+    container-type: inline-size;
+  }
+  .cr-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 56px 80px;
+  }
+  .cr-lead > p {
+    max-width: 30em;
+    font-size: 23px;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+  .cr-lead > small {
+    display: block;
+    margin-top: 16px;
+    color: var(--cr-soft);
+    font-size: 15px;
+  }
+  .cr-tools ul {
+    display: flex;
+    gap: 18px;
+    padding-top: 8px;
+  }
+  .cr-tools li {
+    display: grid;
+    justify-items: center;
+    gap: 9px;
+    width: 76px;
+    color: var(--cr-soft);
+    font-family: var(--font-latin, inherit);
+    font-size: 13px;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .cr-tools li > span {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: var(--cr-tile);
+    color: var(--cr-tile-ink);
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .cr-tools svg {
+    width: 30px;
+    height: 30px;
+  }
+  .cr-parts {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(var(--n), 1fr);
+    border-top: 1px solid var(--cr-line);
+  }
+  .cr-parts li {
+    padding: 30px 22px 4px;
+    border-inline-start: 1px solid var(--cr-line);
+  }
+  .cr-parts li:first-child {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+  .cr-parts svg {
+    display: block;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 18px;
+    margin-inline-start: -5px;
+    fill: none;
+    stroke: var(--cr-ink);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .cr-parts .on {
+    stroke: var(--cr-on);
+    stroke-width: 2.2;
+  }
+  .cr-parts .dot {
+    fill: var(--cr-on);
+    stroke: none;
+  }
+  .cr-parts h3 {
+    margin-bottom: 6px;
+    color: inherit;
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+  .cr-parts p {
+    max-width: 19em;
+    color: var(--cr-soft);
+    font-size: 16px;
+    line-height: 1.65;
+    text-wrap: balance;
+  }
+
+  /* the accent does what the craft does: records, cuts, eases, claps */
+  .cr-ease .on {
+    offset-path: path('M8 37C24 37 22 11 40 11');
+    offset-distance: 50%;
+  }
+  :is(.cr-nod, .cr-swell, .cr-clap) .on {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .cr-clap .on {
+    transform-origin: 0 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cr-parts li:hover .on {
+      animation: 1.5s cubic-bezier(0.62, 0.02, 0.16, 1) var(--move);
+    }
+  }
+  .cr-blink {
+    --move: cr-blink;
+  }
+  .cr-nod {
+    --move: cr-nod;
+  }
+  .cr-slide {
+    --move: cr-slide;
+  }
+  .cr-fall {
+    --move: cr-fall;
+  }
+  .cr-swell {
+    --move: cr-swell;
+  }
+  .cr-cut {
+    --move: cr-cut;
+  }
+  .cr-ease {
+    --move: cr-ease;
+  }
+  .cr-swap {
+    --move: cr-swap;
+  }
+  .cr-clap {
+    --move: cr-clap;
+  }
+  @keyframes cr-blink {
+    25%,
+    75% {
+      opacity: 0.2;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes cr-nod {
+    50% {
+      transform: rotate(-12deg);
+    }
+  }
+  @keyframes cr-slide {
+    50% {
+      transform: translateX(-6px);
+    }
+  }
+  @keyframes cr-fall {
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+  @keyframes cr-swell {
+    50% {
+      transform: scaleY(0.4);
+    }
+  }
+  @keyframes cr-cut {
+    50% {
+      transform: translateX(24px);
+    }
+  }
+  @keyframes cr-ease {
+    25% {
+      offset-distance: 0%;
+    }
+    75% {
+      offset-distance: 100%;
+    }
+  }
+  @keyframes cr-swap {
+    25% {
+      transform: translateX(-9px);
+    }
+    75% {
+      transform: translateX(9px);
+    }
+  }
+  @keyframes cr-clap {
+    30% {
+      transform: rotate(-13deg);
+    }
+    60% {
+      transform: rotate(0deg);
+    }
+  }
+
+  @container (max-width: 1100px) {
+    .cr-parts[data-n='6'] {
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 34px;
+    }
+    .cr-parts[data-n='6'] li:nth-child(4) {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+  }
+  @container (max-width: 1000px) {
+    .cr-in:has(.cr-tools li:nth-child(4)) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 44px;
+    }
+  }
+  @container (max-width: 820px) {
+    .cr-in.cr-in {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 34px;
+    }
+    .cr-lead > p {
+      font-size: 20px;
+    }
+    .cr-parts.cr-parts {
+      grid-template-columns: 1fr;
+      row-gap: 0;
+    }
+    .cr-parts.cr-parts li {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      column-gap: 18px;
+      padding: 18px 0;
+      border: 0;
+      border-bottom: 1px solid var(--cr-line);
+    }
+    .cr-parts svg {
+      grid-row: 1 / 3;
+      width: 44px;
+      height: 44px;
+      margin: 2px 0 0;
+    }
+    .cr-parts h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .cr-parts p {
+      max-width: none;
+    }
+    .cr-tools {
+      order: 1;
+    }
+    .cr-tools ul {
+      padding: 0;
+    }
+  }
+  @container (max-width: 480px) {
+    .cr-tools ul:has(li:nth-child(5)) {
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .cr-tools li {
+      width: 62px;
+      font-size: 12px;
+    }
+    .cr-tools li > span {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      font-size: 20px;
+    }
+  }
+</style>

@@ -5,6 +5,7 @@ import '~/assets/styles/paper.css';
 import '~/assets/styles/light-work.css';
 import '~/components/youmid/youmid.css';
 import Layout from '~/layouts/PageLayout.astro';
+import Crafts from '~/components/work/Crafts.astro';
 import PaperHeader from '~/components/home/PaperHeader.astro';
 import PaperFooter from '~/components/home/PaperFooter.astro';
 import WorkEnd from '~/components/work/WorkEnd.astro';
@@ -29,10 +30,6 @@ const spreads = [
   { en: 'The route to Malaysia', ar: 'المسار إلى ماليزيا' },
   { en: 'The destinations', ar: 'الوجهات' },
   { en: 'Back cover', ar: 'الغلاف الخلفي' },
-];
-const facts = [
-  { key: 'work.client', en: 'Client', v: { en: 'Youmid Tour and Travel', ar: 'يوميد للسياحة والسفر' } },
-  { en: 'Format', ar: 'العمل', v: { en: 'Company brochure, in French', ar: 'كتيّب تعريفي بالفرنسية' } },
 ];
 ---
 
@@ -100,18 +97,7 @@ const facts = [
       <img src={`${BASE}film/globe.webp`} width="1200" height="1500" alt="" loading="lazy" />
     </section>
 
-    <dl class="pp-wrap ym-facts">
-      {
-        facts.map((f) => (
-          <div>
-            <dt data-i18n={f.key} data-ar={f.ar}>
-              {f.en}
-            </dt>
-            <dd data-ar={f.v.ar}>{f.v.en}</dd>
-          </div>
-        ))
-      }
-    </dl>
+    <Crafts slug={slug} class="pp-wrap" />
 
     <WorkEnd slug={slug} />
   </article>

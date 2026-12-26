@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import Layout from '~/layouts/PageLayout.astro';
+import Crafts from '~/components/work/Crafts.astro';
 import { projects } from '~/data/projects';
 import { projectsAr } from '~/data/projects-ar';
 import { caseStudies } from '~/data/case-studies';
@@ -22,12 +23,6 @@ const metadata = {
   description: project.description,
   openGraph: { images: [{ url: film.poster }] },
 };
-const facts = [
-  { key: 'work.role', en: 'Role', v: { en: project.role, ar: ar.role } },
-  { key: 'work.year', en: 'Year', v: { en: project.year, ar: project.year } },
-  { ar: 'المدة', en: 'Length', v: { en: '44 seconds', ar: '44 ثانية' } },
-  { ar: 'طريقة العمل', en: 'Made with', v: { en: '2D animation, drawn in code', ar: 'تحريك ثنائي الأبعاد بالكود' } },
-];
 ---
 
 <Layout metadata={metadata}>
@@ -60,18 +55,7 @@ const facts = [
           </button>
         </div>
 
-        <dl class="rd-facts">
-          {
-            facts.map((f) => (
-              <div>
-                <dt data-i18n={f.key} data-ar={f.ar}>
-                  {f.en}
-                </dt>
-                <dd data-ar={f.v.ar}>{f.v.en}</dd>
-              </div>
-            ))
-          }
-        </dl>
+        <Crafts slug="radd" />
 
         <div class="rd-thread">
           {

@@ -189,19 +189,14 @@ html.lang-ar .rd-film {
 .rd-film.is-on button {
   display: none;
 }
-.rd-facts {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  margin-top: 2.25rem;
-}
-.rd-facts dt {
-  font-size: 0.875rem;
-  color: #6b5f82;
-}
-.rd-facts dd {
-  font-weight: 500;
-  line-height: 1.4;
+.rd .cr {
+  --cr-ink: var(--ink);
+  --cr-on: #f0a200;
+  --cr-soft: #64587c;
+  --cr-line: rgb(26 15 46 / 0.16);
+  --cr-tile: var(--ink);
+  --cr-tile-ink: var(--saf);
+  margin-top: 3.5rem;
 }
 .rd-thread {
   display: grid;
@@ -682,7 +677,6 @@ html.lang-ar .rd-end nav a {
 }
 
 @media (max-width: 48rem) {
-  .rd-facts,
   .rd-colours {
     grid-template-columns: 1fr 1fr;
   }

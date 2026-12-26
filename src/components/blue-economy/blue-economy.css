@@ -111,6 +111,15 @@ html:not(.lang-ar) .be-title {
   border-radius: var(--pp-round);
   background: #000;
 }
+.be .cr {
+  --cr-ink: var(--navy);
+  --cr-on: var(--vest);
+  --cr-soft: #56607f;
+  --cr-line: rgb(31 45 99 / 0.17);
+  --cr-tile: var(--navy);
+  --cr-tile-ink: var(--sea);
+  padding-block: 60px 84px;
+}
 
 /* ---------- Mehdi's sheet */
 .be-sheet {

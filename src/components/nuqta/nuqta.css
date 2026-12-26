@@ -16,6 +16,14 @@
 .nq h2 {
   max-width: 13em;
 }
+.nq .cr {
+  --cr-ink: #f4f2ed;
+  --cr-on: var(--dot);
+  --cr-soft: #a7a59f;
+  --cr-line: rgb(244 242 237 / 0.17);
+  --cr-tile: #15191a;
+  --cr-tile-ink: var(--dot);
+}
 .nq .day {
   color: #2b2723;
 }

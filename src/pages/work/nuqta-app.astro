@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import Layout from '~/layouts/PageLayout.astro';
+import Crafts from '~/components/work/Crafts.astro';
 import { projects } from '~/data/projects';
 import { projectsAr } from '~/data/projects-ar';
 import { caseStudies } from '~/data/case-studies';
@@ -23,16 +24,6 @@ const metadata = {
   openGraph: { images: [{ url: film.poster }] },
 };
 const bars = wave.map((v, i) => `M${i * 4 + 2} ${50 - v * 0.46}V${50 + v * 0.46}`).join('');
-const facts = [
-  { key: 'work.role', en: 'Role', v: { en: project.role, ar: ar.role } },
-  { key: 'work.year', en: 'Year', v: { en: project.year, ar: project.year } },
-  {
-    ar: 'المدة',
-    en: 'Length',
-    v: { en: '30 seconds, one take', ar: '30 ثانية في لقطة واحدة' },
-  },
-  { ar: 'الأدوات', en: 'Made with', v: { en: 'Blender, Cycles, Python', ar: 'Blender وCycles وPython' } },
-];
 ---
 
 <Layout metadata={metadata}>
@@ -85,37 +76,21 @@ const facts = [
         </button>
       </div>
 
-      <div class="mt-20 grid grid-cols-1 gap-12 md:mt-32 md:grid-cols-12 md:gap-6">
-        <div class="md:col-span-8">
-          <h2 class="t-h1">
-            <span data-ar="الاسم نقطة، والبطلة نقطة">The name means dot, so a dot plays it</span>{'\u2060'}<i
-              class="stop"
-              data-stop></i>
-          </h2>
-          <p
-            class="t-lead mt-8"
-            data-ar="نقطة تطبيق مالي خيالي ابتكرته لهذا الفيلم. و«ردّ فلوس عمر» من الجمل التي تبقى في الرأس أسبوعًا كاملًا. هنا تملّ نقطتها من الانتظار، فتقفز من آخر السطر، وتصير زر الإرسال في هاتف ليلى، وتوصل المبلغ إلى عمر، ثم تعود وتنهي الموضوع."
-          >
-            nuqta is a fictional money app, invented for this film. “Pay Omar back.” is the kind of sentence that sits
-            in your head for a week. Here its full stop gets tired of waiting. It drops off the end, becomes the send
-            button on Layla’s phone, carries the money to Omar, then comes back and closes the subject.
-          </p>
-        </div>
-        <dl class="grid grid-cols-2 content-start gap-x-6 gap-y-6 md:col-span-3 md:col-start-10 md:grid-cols-1">
-          {
-            facts.map((f) => (
-              <div>
-                <dt class="t-meta" data-i18n={f.key} data-ar={f.ar}>
-                  {f.en}
-                </dt>
-                <dd class="t-small mt-1 text-[var(--c-heading)]" data-ar={f.v.ar}>
-                  {f.v.en}
-                </dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
+      <Crafts slug="nuqta-app" class="mt-20 md:mt-32">
+        <h2 class="t-h1">
+          <span data-ar="الاسم نقطة، والبطلة نقطة">The name means dot, so a dot plays it</span>{'\u2060'}<i
+            class="stop"
+            data-stop></i>
+        </h2>
+        <p
+          class="t-lead mt-8"
+          data-ar="نقطة تطبيق مالي خيالي ابتكرته لهذا الفيلم. و«ردّ فلوس عمر» من الجمل التي تبقى في الرأس أسبوعًا كاملًا. هنا تملّ نقطتها من الانتظار، فتقفز من آخر السطر، وتصير زر الإرسال في هاتف ليلى، وتوصل المبلغ إلى عمر، ثم تعود وتنهي الموضوع."
+        >
+          nuqta is a fictional money app, invented for this film. “Pay Omar back.” is the kind of sentence that sits in
+          your head for a week. Here its full stop gets tired of waiting. It drops off the end, becomes the send button
+          on Layla’s phone, carries the money to Omar, then comes back and closes the subject.
+        </p>
+      </Crafts>
     </section>
 
     <section class="nq-stone day">

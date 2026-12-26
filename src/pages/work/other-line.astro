@@ -2,6 +2,7 @@
 export const prerender = true;
 
 import Layout from '~/layouts/PageLayout.astro';
+import Crafts from '~/components/work/Crafts.astro';
 import { projects } from '~/data/projects';
 import { projectsAr } from '~/data/projects-ar';
 import { caseStudies } from '~/data/case-studies';
@@ -21,16 +22,6 @@ const metadata = {
   description: project.description,
   openGraph: { images: [{ url: film.poster }] },
 };
-const facts = [
-  { key: 'work.role', en: 'Role', v: { en: project.role, ar: ar.role } },
-  { ar: 'النوع', en: 'Kind', v: { en: 'Explainer, personal project', ar: 'فيلم شرح، مشروع شخصي' } },
-  { ar: 'الأدوات', en: 'Made with', v: { en: 'After Effects', ar: 'After Effects' } },
-  {
-    ar: 'الصوت',
-    en: 'Sound',
-    v: { en: 'Original score, ElevenLabs voice', ar: 'لحن أصلي، وتعليق من ElevenLabs' },
-  },
-];
 
 // The two pictures of the score. 150 units are one second.
 const S = 150;
@@ -95,19 +86,9 @@ const exits = [
     </section>
 
     <section class="ol-intro wrap">
-      <p data-ar={text.intro.ar}>{text.intro.en}</p>
-      <dl>
-        {
-          facts.map((f) => (
-            <div>
-              <dt data-i18n={f.key} data-ar={f.ar}>
-                {f.en}
-              </dt>
-              <dd data-ar={f.v.ar}>{f.v.en}</dd>
-            </div>
-          ))
-        }
-      </dl>
+      <Crafts slug="other-line">
+        <p data-ar={text.intro.ar}>{text.intro.en}</p>
+      </Crafts>
     </section>
 
     <section class="ol-pick">

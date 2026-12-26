@@ -122,11 +122,14 @@ html:has(.ck) .pp-bar::after {
   border-radius: var(--pp-round);
   background: #000;
 }
-.ck .lw-about dl > div {
-  border-color: rgb(255 255 255 / 0.18);
-}
-.ck .lw-about dt {
-  color: #a9b1b4;
+.ck .cr {
+  --cr-ink: #eceeee;
+  --cr-on: var(--orange);
+  --cr-soft: #b4bcbf;
+  --cr-line: rgb(255 255 255 / 0.18);
+  --cr-tile: var(--orange);
+  --cr-tile-ink: #1c2327;
+  padding-block: 64px 84px;
 }
 
 /* the mark */

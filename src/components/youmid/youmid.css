@@ -211,24 +211,20 @@ html:has(.ym) .pp-bar::after {
 .ym-shots img:first-child {
   grid-column: 1 / -1;
 }
-.ym-facts {
-  display: grid;
-  gap: 12px;
-  margin-block: 48px 0;
-}
-.ym-facts > div {
-  display: grid;
-  grid-template-columns: 110px 1fr;
-  gap: 16px;
-  max-width: 34em;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgb(70 48 20 / 0.2);
-}
-.ym-facts dt {
-  color: #6a6153;
+.ym .cr {
+  --cr-ink: #1f5f5b;
+  --cr-on: #e0243a;
+  --cr-soft: #6a6153;
+  --cr-line: rgb(70 48 20 / 0.2);
+  --cr-tile: #2a6f6b;
+  --cr-tile-ink: #fff;
+  padding-block: 72px 24px;
 }
 
 @media (max-width: 767.98px) {
+  .ym .cr {
+    padding-block: 44px 8px;
+  }
   .ym-title {
     padding-block: 20px 26px;
   }

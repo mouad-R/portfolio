@@ -113,14 +113,14 @@ html:has(.mk) .pp-bar::after {
 .mk-films figcaption {
   margin-top: 10px;
 }
-.mk .lw-about {
-  padding-block: 56px 130px;
-}
-.mk .lw-about dl > div {
-  border-color: rgb(59 29 16 / 0.18);
-}
-.mk .lw-about dt {
-  color: #8a5a3a;
+.mk .cr {
+  --cr-ink: var(--choco);
+  --cr-on: #d98f1f;
+  --cr-soft: #79503a;
+  --cr-line: rgb(59 29 16 / 0.18);
+  --cr-tile: var(--choco);
+  --cr-tile-ink: #f3bd5e;
+  padding-block: 64px 120px;
 }
 
 /* the edge he jumps over */
@@ -329,8 +329,8 @@ html:has(.mk) .pp-bar::after {
   .mk-films {
     grid-template-columns: 1fr;
   }
-  .mk .lw-about {
-    padding-block: 36px 90px;
+  .mk .cr {
+    padding-block: 40px 84px;
   }
   .mk-leap {
     height: 190px;

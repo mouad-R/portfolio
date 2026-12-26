@@ -153,32 +153,15 @@ html.lang-ar .ol-film h1 {
   display: none;
 }
 .ol-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 2rem clamp(2rem, 6vw, 6rem);
   padding-block: 2.25rem clamp(3.5rem, 5vw, 5rem);
 }
-.ol-intro > p {
-  max-width: 34rem;
-  font-size: 1.1875rem;
-  color: #ffe9d8;
-}
-.ol-intro dl {
-  display: grid;
-  grid-template-columns: repeat(4, auto);
-  gap: 1rem clamp(1.25rem, 2.6vw, 2.75rem);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
-.ol-intro dt {
-  font-size: 0.875rem;
-  color: #f0c3c4;
-}
-@media (max-width: 72rem) {
-  .ol-intro dl {
-    grid-template-columns: repeat(2, auto);
-  }
+.ol .cr {
+  --cr-ink: var(--cream);
+  --cr-on: var(--rasp);
+  --cr-soft: #f0c3c4;
+  --cr-line: rgb(255 238 218 / 0.2);
+  --cr-tile: var(--cream);
+  --cr-tile-ink: var(--floor);
 }
 
 /* ───── Pick a line ───── */
@@ -662,15 +645,7 @@ html.lang-ar .ol .to strong {
 /* ───── Phones ───── */
 @media (max-width: 48rem) {
   .ol-intro {
-    grid-template-columns: 1fr;
     padding-top: 0.5rem;
-  }
-  .ol-intro > p {
-    font-size: 1.0625rem;
-  }
-  .ol-intro dl {
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem 1.5rem;
   }
   .ol-pick {
     --deck: 5rem;

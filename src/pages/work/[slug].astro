@@ -2,9 +2,11 @@
 export const prerender = true;
 
 import Layout from '~/layouts/PageLayout.astro';
+import Crafts from '~/components/work/Crafts.astro';
 import { projects, type Project } from '~/data/projects';
 import { projectsAr } from '~/data/projects-ar';
 import { caseStudies } from '~/data/case-studies';
+import { crafts } from '~/data/crafts';
 import { getEmbedUrl } from '~/utils/media';
 
 export function getStaticPaths() {
@@ -48,33 +50,6 @@ const spacerClass = { sm: 'h-6 sm:h-8', md: 'h-12 sm:h-16', lg: 'h-20 sm:h-28', 
     <header class="wrap pt-32 md:pt-44">
       <a href="/work" class="link-u t-small muted" data-i18n="work.backToAll">All work</a>
       <h1 class="t-hero mt-8" data-ar={ar.title}>{project.title}</h1>
-
-      <dl class="rule mt-12 grid grid-cols-2 gap-x-6 gap-y-6 pt-6 md:grid-cols-4">
-        {
-          cs && (
-            <div>
-              <dt class="t-meta" data-i18n="work.client">
-                Client
-              </dt>
-              <dd class="t-small mt-1 text-[var(--c-heading)]" data-ar={cs.client.ar}>
-                {cs.client.en}
-              </dd>
-            </div>
-          )
-        }
-        <div>
-          <dt class="t-meta" data-i18n="work.role">Role</dt>
-          <dd class="t-small mt-1 text-[var(--c-heading)]" data-ar={ar.role}>{project.role}</dd>
-        </div>
-        <div>
-          <dt class="t-meta" data-i18n="work.year">Year</dt>
-          <dd class="t-small mt-1 text-[var(--c-heading)]">{project.year}</dd>
-        </div>
-        <div class:list={[cs ? '' : 'col-span-2']}>
-          <dt class="t-meta" data-i18n="work.specs">Scope and tools</dt>
-          <dd class="t-small mt-1 text-[var(--c-heading)]" data-ar={ar.specs}>{project.specs}</dd>
-        </div>
-      </dl>
     </header>
 
     {
@@ -92,19 +67,29 @@ const spacerClass = { sm: 'h-6 sm:h-8', md: 'h-12 sm:h-16', lg: 'h-20 sm:h-28', 
       )
     }
 
-    <section class="wrap mt-16 grid grid-cols-1 gap-8 md:mt-24 md:grid-cols-12 md:gap-6">
-      <div class="md:col-span-4">
-        {
-          cs?.concept && (
-            <p class="t-small muted max-w-[22rem]" data-i18n="work.conceptNote">
-              Concept project. A self-initiated film for a fictional brand, made to show how I would approach a brief
-              like this.
-            </p>
-          )
-        }
-      </div>
-      <p class="t-lead md:col-span-8" data-ar={ar.description}>{project.description}</p>
-    </section>
+    {
+      crafts[project.slug] ? (
+        <section class="wrap mt-12 md:mt-16">
+          <Crafts slug={project.slug} class="rule pt-10 md:pt-12" />
+        </section>
+      ) : (
+        <section class="wrap mt-16 grid grid-cols-1 gap-8 md:mt-24 md:grid-cols-12 md:gap-6">
+          <div class="t-small muted max-w-[22rem] space-y-2 md:col-span-4">
+            <p data-ar={ar.role}>{project.role}</p>
+            <p data-ar={ar.specs}>{project.specs}</p>
+            {cs?.concept && (
+              <p data-i18n="work.conceptNote">
+                Concept project. A self-initiated film for a fictional brand, made to show how I would approach a brief
+                like this.
+              </p>
+            )}
+          </div>
+          <p class="t-lead md:col-span-8" data-ar={ar.description}>
+            {project.description}
+          </p>
+        </section>
+      )
+    }
 
     {
       cs && (
