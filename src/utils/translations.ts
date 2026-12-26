@@ -8,7 +8,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     'home.event': 'Open an event',
     'home.explain': 'Explain an idea or service',
     'home.featured': 'Featured work',
-    'home.h1': 'I make films that launch your product, from first sketch to last shot.',
+    'home.h1': 'I make every video, photo and design in your campaign feel like one.',
     'home.how': 'How we work together',
     'home.identity': 'Identity and company profile',
     'home.launch': 'Launch a product or app',
@@ -24,7 +24,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     'home.works': 'Work',
     'home.every': 'All',
     'home.other': 'Something else',
-    'home.next': 'Your next film starts as a drawing.',
+    'home.next': 'Your next project starts as a drawing.',
     'home.next.d': 'Send me the idea as it is, even if it is one line.',
     'home.about': 'I turn ideas into images that move.',
     'home.offer': 'What I do',
@@ -42,7 +42,8 @@ export const translations: Record<Lang, Record<string, string>> = {
     'home.direct': 'Or directly',
     'home.sent': 'I have your message, I will answer you soon.',
     'home.remote': 'Working remotely',
-    'home.lead': 'Motion, film and color for 11 years. From Algiers, and remotely.',
+    'home.lead': 'From the first sketch to the last ad: directing, shooting, editing, motion and design.',
+    'home.years': '11 years of work, from Algiers and remotely.',
     'home.write': 'Write to me',
     'home.contact': 'Contact',
     'home.reel': 'Watch the reel',
@@ -62,16 +63,14 @@ export const translations: Record<Lang, Record<string, string>> = {
     'home.now': 'now',
     'home.reply': 'Done, here is the new version',
     'home.bio':
-      'I am Mouad Rouini, a motion designer and filmmaker in Algiers. I take a project from the idea and the shoot to the edit, the color and the motion.',
+      'I am Mouad Rouini, a director, motion designer and graphic designer in Algiers. I take a project from the idea and the shoot to the edit, the color, the motion and the design.',
 
     'footer.location': 'Algiers, Algeria',
-    'footer.tagline': 'Motion designer and filmmaker in Algiers, working with clients worldwide.',
+    'footer.tagline': 'Director, motion and graphic designer in Algiers, working with clients worldwide.',
     'work.conceptNote':
       'Concept project. A self-initiated film for a fictional brand, made to show how I would approach a brief like this.',
     'work.client': 'Client',
     'hero.playReel': 'Play the reel',
-    'hero.lead':
-      'Motion designer and filmmaker with 11 years of experience. I make launch films, motion graphics and brand visuals, from the first idea to the final color grade.',
     'hero.name': 'Mouad Rouini',
     'brand.name': 'Mouad Rouini',
     // Nav
@@ -171,7 +170,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     // About Page
     'about.title': 'I turn ideas into images that move.',
     'about.bio1':
-      "I'm Mouad Rouini, a motion designer and filmmaker based in Algiers, Algeria, with 11 years of experience in visual production.",
+      "I'm Mouad Rouini, a director, motion designer and graphic designer based in Algiers, Algeria, with 11 years of experience in visual production.",
     'about.bio2':
       'I handle projects end to end, from the concept and the shoot to editing, color grading, motion graphics, 3D and design, so the result stays consistent from the first frame to the last.',
     'about.bio3':
@@ -242,7 +241,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     'home.event': 'افتتاح فعالية',
     'home.explain': 'شرح فكرة أو خدمة',
     'home.featured': 'أعمال مميزة',
-    'home.h1': 'أصنع أفلامًا تطلق منتجك، من أول رسم إلى آخر لقطة.',
+    'home.h1': 'أصنع لحملتك كل فيديو وصورة وتصميم، بروح واحدة.',
     'home.how': 'كيف نعمل معًا',
     'home.identity': 'هوية وملف تعريفي',
     'home.launch': 'إطلاق منتج أو تطبيق',
@@ -258,7 +257,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     'home.works': 'الأعمال',
     'home.every': 'الكل',
     'home.other': 'شيء آخر',
-    'home.next': 'فيلمك القادم يبدأ برسمة.',
+    'home.next': 'مشروعك القادم يبدأ برسمة.',
     'home.next.d': 'أرسل لي الفكرة كما هي، ولو كانت سطرًا واحدًا.',
     'home.about': 'أحوّل الأفكار إلى صور تتحرك.',
     'home.offer': 'ماذا أقدّم',
@@ -276,7 +275,8 @@ export const translations: Record<Lang, Record<string, string>> = {
     'home.direct': 'أو مباشرة',
     'home.sent': 'وصلتني رسالتك، سأرد عليك قريبًا.',
     'home.remote': 'أعمل عن بُعد',
-    'home.lead': 'موشن وتصوير وتلوين منذ 11 سنة. من الجزائر، وعن بُعد.',
+    'home.lead': 'من أول رسم إلى آخر إعلان: إخراج وتصوير ومونتاج وموشن وتصميم.',
+    'home.years': '11 سنة من العمل، من الجزائر وعن بُعد.',
     'home.write': 'راسلني',
     'home.contact': 'تواصل',
     'home.reel': 'شاهد الشاوريل',
@@ -296,16 +296,14 @@ export const translations: Record<Lang, Record<string, string>> = {
     'home.now': 'الآن',
     'home.reply': 'تم، هذه النسخة الجديدة',
     'home.bio':
-      'أنا معاذ رويني، مصمم موشن وصانع أفلام من الجزائر العاصمة. أتولى المشروع من الفكرة والتصوير إلى المونتاج والتلوين والموشن.',
+      'أنا معاذ رويني، مخرج ومصمم موشن وجرافيك من الجزائر العاصمة. أتولى المشروع من الفكرة والتصوير إلى المونتاج والتلوين والموشن والتصميم.',
 
     'footer.location': 'الجزائر العاصمة، الجزائر',
-    'footer.tagline': 'مصمم موشن وصانع أفلام من الجزائر العاصمة، أعمل مع عملاء من كل مكان.',
+    'footer.tagline': 'مخرج ومصمم موشن وجرافيك من الجزائر العاصمة، أعمل مع عملاء من كل مكان.',
     'work.conceptNote':
       'مشروع مفاهيمي. فيلم أنجزته بمبادرة مني لعلامة تجارية خيالية، لأُظهر كيف أتعامل مع طلب من هذا النوع.',
     'work.client': 'العميل',
     'hero.playReel': 'شاهد الشوريل',
-    'hero.lead':
-      'مصمم موشن وصانع أفلام بخبرة 11 سنة. أصنع أفلام الإطلاق والموشن جرافيك والهويات البصرية، من الفكرة الأولى حتى التلوين النهائي.',
     'hero.name': 'معاذ رويني',
     'brand.name': 'معاذ رويني',
     // Nav
@@ -403,7 +401,7 @@ export const translations: Record<Lang, Record<string, string>> = {
 
     // About Page
     'about.title': 'أحوّل الأفكار إلى صور تتحرك.',
-    'about.bio1': 'أنا معاذ رويني، مصمم موشن وصانع أفلام من الجزائر العاصمة، أعمل في الإنتاج البصري منذ 11 سنة.',
+    'about.bio1': 'أنا معاذ رويني، مخرج ومصمم موشن وجرافيك من الجزائر العاصمة، أعمل في الإنتاج البصري منذ 11 سنة.',
     'about.bio2':
       'أتولى المشاريع من البداية إلى النهاية: من الفكرة والتصوير إلى المونتاج والتلوين والموشن جرافيك والتصميم ثلاثي الأبعاد والجرافيك، ليخرج العمل متناسقاً من أول لقطة إلى آخرها.',
     'about.bio3':

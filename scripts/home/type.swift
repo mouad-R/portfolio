@@ -6,7 +6,7 @@ import Foundation
 let regular = "thmanyahserifdisplay-Regular", medium = "thmanyahserifdisplay-Medium", bold = "thmanyahserifdisplay-Bold"
 let items: [(String, String, [String], [String])] = [
   ("brand", medium, ["معاذ رويني"], ["Mouad Rouini"]),
-  ("h1", medium, ["أصنع أفلامًا تطلق منتجك،", "من أول رسم إلى آخر لقطة."], ["I make films that launch", "your product, from first", "sketch to last shot."]),
+  ("h1", medium, ["أصنع لحملتك كل فيديو", "وصورة وتصميم، بروح واحدة."], ["I make every video, photo", "and design in your", "campaign feel like one."]),
   ("want", medium, ["ماذا تريد أن تصنع؟"], ["What do you want to make?"]),
   ("featured", medium, ["أعمال مميزة"], ["Featured work"]),
   ("how", medium, ["كيف نعمل معًا"], ["How we work together"]),
@@ -25,7 +25,7 @@ let items: [(String, String, [String], [String])] = [
   ("works", medium, ["الأعمال"], ["Work"]),
   ("every", medium, ["الكل"], ["All"]),
   ("other", medium, ["شيء آخر"], ["Something else"]),
-  ("next", medium, ["فيلمك القادم يبدأ برسمة."], ["Your next film starts", "as a drawing."]),
+  ("next", medium, ["مشروعك القادم يبدأ برسمة."], ["Your next project starts", "as a drawing."]),
   ("about", medium, ["أحوّل الأفكار", "إلى صور تتحرك."], ["I turn ideas into", "images that move."]),
   ("offer", medium, ["ماذا أقدّم"], ["What I do"]),
   ("motion", bold, ["موشن جرافيك"], ["Motion graphics"]),

@@ -13,9 +13,9 @@ import { translations } from '~/utils/translations';
 const t = translations.en;
 
 const metadata = {
-  title: 'Mouad Rouini · Motion designer and filmmaker',
+  title: 'Mouad Rouini · Director, motion and graphic designer',
   description:
-    'Motion designer and filmmaker based in Algiers with 11 years of experience in launch films, motion graphics, color grading, 3D and brand design.',
+    'Director, motion and graphic designer in Algiers with 11 years of experience in video, motion graphics, color grading, 3D and brand design.',
 };
 
 const first = kinds[0].works[0];
@@ -43,7 +43,7 @@ const shot = (i: number, n: number) => ({
             '@type': 'Person',
             name: 'Mouad Rouini',
             url: 'https://mouadrouini.space',
-            jobTitle: 'Motion designer and filmmaker',
+            jobTitle: 'Director, motion and graphic designer',
             description: metadata.description,
             address: { '@type': 'PostalAddress', addressLocality: 'Algiers', addressCountry: 'DZ' },
             sameAs: socialLinks.map((s) => s.href),
@@ -60,7 +60,10 @@ const shot = (i: number, n: number) => ({
     <section class="pp-hero">
       <div class="pp-hero-text pp-wrap">
         <h1><Outline id="h1" /></h1>
-        <p data-i18n="home.lead">{t['home.lead']}</p>
+        <p>
+          <span data-i18n="home.lead">{t['home.lead']}</span>{' '}
+          <span class="pp-years" data-i18n="home.years">{t['home.years']}</span>
+        </p>
         <a href="/contact" class="pp-btn" data-i18n="home.write">{t['home.write']}</a>
       </div>
 

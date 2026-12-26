@@ -246,6 +246,10 @@ html:not(.lang-ar) .ol-ar {
   margin: 12px 0 22px;
   color: var(--c-muted);
 }
+/* the second sentence stays in one piece */
+.pp-years {
+  display: inline-block;
+}
 .pp-world {
   position: absolute;
   z-index: 0;
@@ -384,7 +388,7 @@ html:not(.lang-ar) .pp-play {
     height: calc(534 * var(--u) - 92px);
   }
   .pp-hero-text {
-    padding-top: calc(126 * var(--u) - 92px);
+    padding-top: calc(103 * var(--u) - 92px);
   }
   .pp-hero-text > * {
     max-width: calc(478 * var(--u));
@@ -393,13 +397,13 @@ html:not(.lang-ar) .pp-play {
     font-size: max(14px, 16 * var(--u));
   }
   html:not(.lang-ar) .pp-hero-text {
-    padding-top: calc(104 * var(--u) - 92px);
+    padding-top: calc(95 * var(--u) - 92px);
   }
   html:not(.lang-ar) .pp-hero h1 {
-    font-size: calc(35 * var(--u));
+    font-size: calc(34 * var(--u));
   }
   html:not(.lang-ar) .pp-hero-text p {
-    margin: 8px 0 18px;
+    margin: 6px 0 16px;
   }
 }
 
@@ -850,10 +854,10 @@ html:not(.lang-ar) .pp-night {
     padding-top: 18px;
   }
   .pp-hero h1 {
-    font-size: min(38px, (100vw - 40px) / 9.7);
+    font-size: min(36px, (100vw - 40px) / 10.75);
   }
   html:not(.lang-ar) .pp-hero h1 {
-    font-size: min(36px, (100vw - 40px) / 12.2);
+    font-size: min(36px, (100vw - 40px) / 12.8);
   }
   .is-wide {
     display: none;
