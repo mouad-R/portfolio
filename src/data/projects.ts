@@ -96,6 +96,22 @@ export const projects: Project[] = [
     media: [],
   },
   {
+    slug: 'qatra',
+    title: 'Qatra',
+    category: '3D film about a drop of water, personal project',
+    categoryKey: '3d',
+    year: '2026',
+    role: 'Concept, design, 3D animation and sound',
+    specs: 'Blender, Python, vertical format',
+    description:
+      'A 22 second vertical film about desalinated water in Saudi Arabia. One blue drop leaves the Gulf salty, crosses a membrane and a desert pipeline, and lands fresh in a glass in Riyadh.',
+    featured: true,
+    thumbnail: '/projects/qatra/thumb.webp',
+    videoPreview: '/projects/qatra/preview.mp4',
+    mediaGap: 'md',
+    media: [],
+  },
+  {
     slug: 'nuqta-app',
     title: 'nuqta',
     category: 'App launch film, concept',

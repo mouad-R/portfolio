@@ -1,0 +1,479 @@
+/* Qatra: the calm sky and pale ground of the film's own world, its blue, and one deep band for the flight. */
+html:has(.qt) {
+  --ground: #ebe8f3;
+}
+.qt {
+  --navy: #16224a;
+  --deep: #0b1636;
+  --blue: #1160e6;
+  --ivory: #f7f2e8;
+}
+.qt,
+html[data-theme='paper']:has(.qt),
+html[data-theme='paper']:has(.qt) body,
+html:has(.qt) .pp-bar::before {
+  background: var(--ground);
+}
+html:has(.qt) .pp-bar::after {
+  display: none;
+}
+.qt [hidden] {
+  display: none;
+}
+.qt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 50px;
+  padding-inline: 24px;
+  border-radius: 25px;
+  background: #fff;
+  color: var(--navy);
+  box-shadow: 0 10px 26px rgb(12 34 92 / 0.32);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.qt-btn:hover {
+  background: var(--blue);
+  color: #fff;
+}
+.qt-btn svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+/* ---------- the film, standing in its world. --h is the height of the picture, --u one metre in it;
+   the screen of the render sits at 12 % from the top and is 66.734 % high. */
+.qt-hero {
+  --h: max(min(117.5svh, 80vw), 47.7vw);
+  --u: calc(var(--h) / 9.3);
+  position: relative;
+  height: var(--h);
+  margin-top: -92px;
+  overflow: clip;
+}
+/* the word of the title stands in the wide picture, once in each language */
+.qt-world {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--h) * 2.1);
+  height: var(--h);
+  background: linear-gradient(#89abe9, #c4d5f2 26%, #eee7dd 48%, var(--ground) 66%);
+  transform: translateX(-50%);
+}
+.qt-world::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/projects/qatra/world-en.webp') 50% 0 / 100% 100%;
+}
+.lang-ar .qt-world::before {
+  background-image: url('/projects/qatra/world-ar.webp');
+}
+.qt-world::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 9%;
+  background: linear-gradient(transparent, var(--ground));
+}
+.qt-screen {
+  --tall: calc(var(--h) * 0.66734 + 2px);
+  position: absolute;
+  top: calc(var(--h) * 0.12002 - 1px);
+  left: 50%;
+  width: calc(var(--tall) * 9 / 16);
+  height: var(--tall);
+  border-radius: calc(var(--tall) * 0.0405);
+  overflow: hidden;
+  background: #9db4de;
+  transform: translateX(-50%);
+}
+.qt-screen video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.qt-film {
+  opacity: 0;
+}
+.is-film .qt-film {
+  opacity: 1;
+}
+.qt-play {
+  position: absolute;
+  bottom: 4.5%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.is-film .qt-play {
+  display: none;
+}
+.qt-title {
+  position: absolute;
+  top: calc(var(--h) * 0.405);
+  inset-inline-start: calc(50% - var(--u) * 5.58);
+  width: calc(var(--u) * 3.35);
+  color: var(--navy);
+}
+/* the word itself stands in the picture */
+.qt-title h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.qt-title p {
+  font-size: clamp(16px, var(--u) * 0.185, 19px);
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+.qt-title .qt-kind {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+/* ---------- the flight */
+.pp.qt > .qt-trip {
+  position: relative;
+  margin-top: 40px;
+  padding-block: 72px;
+  background: var(--deep);
+  color: var(--ivory);
+  overflow: clip;
+}
+/* the light of the place the drop is in */
+.qt-glow {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  opacity: 0.9;
+  filter: blur(48px) saturate(1.25);
+}
+.qt-trip::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(11 22 54 / 0.18), rgb(11 22 54 / 0.76) 44%, rgb(11 22 54 / 0.62));
+}
+.lang-ar .qt-trip::before {
+  background: linear-gradient(-90deg, rgb(11 22 54 / 0.18), rgb(11 22 54 / 0.76) 44%, rgb(11 22 54 / 0.62));
+}
+.qt-in {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template: 'frame head' auto 'frame line' 1fr / auto minmax(0, 560px);
+  justify-content: center;
+  gap: 26px clamp(56px, 9vw, 150px);
+}
+.qt-head {
+  grid-area: head;
+}
+.pp.qt .qt-head h2 {
+  margin-bottom: 8px;
+  color: #fff;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.qt-head p {
+  max-width: 34em;
+  color: #c5cfe6;
+  font-size: 17px;
+}
+.qt-frame {
+  --tall: clamp(500px, 100svh - 190px, 740px);
+  grid-area: frame;
+  position: relative;
+  align-self: center;
+  width: calc(var(--tall) * 9 / 16);
+  height: var(--tall);
+  margin-block: 14px 30px;
+  margin-inline-start: 14px;
+  border-radius: calc(var(--tall) * 0.0405);
+  background: var(--deep);
+  box-shadow:
+    0 0 0 3px var(--blue),
+    0 0 0 14px var(--ivory),
+    0 34px 70px 10px rgb(2 8 28 / 0.5);
+}
+.qt-frame img,
+.qt-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.qt-gate {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  aspect-ratio: 1;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--blue),
+    0 0 24px 4px rgb(255 255 255 / 0.55);
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s;
+}
+.qt-gate::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+.is-open .qt-gate {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-open .qt-gate::after {
+    animation: qt-ring 1.9s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  }
+}
+@keyframes qt-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+.qt-go {
+  position: absolute;
+  bottom: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.qt-btn.qt-go svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lang-ar .qt-go svg {
+  transform: scaleX(-1);
+}
+.qt-frame:not([data-go='gate']) .is-gate,
+.qt-frame:not([data-go='on']) .is-on,
+.qt-frame:not([data-go='round']) .is-round {
+  display: none;
+}
+
+/* the fall of the drop, from place to place */
+.qt-line {
+  grid-area: line;
+  align-self: center;
+  position: relative;
+  max-width: 560px;
+}
+.qt-line::before {
+  content: '';
+  position: absolute;
+  top: 23px;
+  bottom: 44px;
+  inset-inline-start: 14px;
+  width: 2px;
+  background: rgb(150 178 238 / 0.45);
+}
+.qt-drop {
+  position: absolute;
+  z-index: 1;
+  top: -21px;
+  inset-inline-start: 3px;
+  width: 24px;
+  height: 34px;
+  fill: #3a86ff;
+  filter: drop-shadow(0 3px 8px rgb(20 90 255 / 0.7));
+  pointer-events: none;
+}
+.qt-drop .shine {
+  fill: none;
+  stroke: #d5e6ff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.qt-line li {
+  position: relative;
+}
+.qt-line li::before {
+  content: '';
+  position: absolute;
+  top: 18px;
+  inset-inline-start: 10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #a9bfee;
+}
+.qt-line .has-gate::before {
+  top: 15px;
+  inset-inline-start: 7px;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #a9bfee;
+  background: var(--deep);
+}
+.qt-line button {
+  display: block;
+  width: 100%;
+  padding: 7px 16px 8px;
+  padding-inline-start: 50px;
+  border-radius: 12px;
+  color: #c5cfe6;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.qt-line button:hover {
+  background: rgb(150 178 238 / 0.12);
+}
+.qt-line strong {
+  display: block;
+  color: #e4ebfb;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+.qt-line span {
+  display: block;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.qt-line [aria-current] {
+  background: rgb(150 178 238 / 0.16);
+  color: #fff;
+}
+.qt-line [aria-current] strong {
+  color: #fff;
+}
+
+.qt .cr {
+  --cr-ink: var(--navy);
+  --cr-on: var(--blue);
+  --cr-soft: #4b5676;
+  --cr-line: #c3c4da;
+  --cr-tile: #fff;
+  --cr-tile-ink: var(--navy);
+  margin-top: 84px;
+  color: var(--navy);
+}
+.qt .lw-next small {
+  color: #4b5676;
+}
+
+@media (max-width: 1099.98px) {
+  .qt-hero {
+    --h: max(min(117.5svh, 190vw), 47.7vw);
+    height: auto;
+    padding-top: calc(var(--h) * 0.955);
+  }
+  /* no room for the word beside the film: the same place without it */
+  .qt-world.qt-world::before {
+    background-image: url('/projects/qatra/world-plain.webp');
+  }
+  .lang-ar .qt-world::before {
+    transform: scaleX(-1);
+  }
+  .qt-title {
+    position: relative;
+    top: auto;
+    inset: auto;
+    width: min(560px, 100% - 2 * clamp(20px, 5vw, 72px));
+    margin-inline: auto;
+    text-align: center;
+  }
+  .qt-title h1 {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    font-size: 44px;
+  }
+  .qt-title p {
+    font-size: 17px;
+  }
+  .qt-in {
+    column-gap: 48px;
+  }
+}
+@media (max-width: 767.98px) {
+  .qt-hero {
+    margin-top: -76px;
+  }
+  .pp.qt > .qt-trip {
+    padding-block: 48px;
+  }
+  .qt-trip::before,
+  .lang-ar .qt-trip::before {
+    background: linear-gradient(rgb(11 22 54 / 0.5), rgb(11 22 54 / 0.9) 62%);
+  }
+  .qt-in {
+    grid-template: 'head' auto 'frame' auto 'line' auto / minmax(0, 1fr);
+    gap: 34px;
+  }
+  .pp.qt .qt-head h2 {
+    font-size: 27px;
+  }
+  .qt-frame {
+    --tall: min(116vw, 100svh - 170px);
+    justify-self: center;
+    margin: 10px 0 26px;
+    box-shadow:
+      0 0 0 2px var(--blue),
+      0 0 0 10px var(--ivory),
+      0 24px 50px 6px rgb(2 8 28 / 0.5);
+  }
+  .qt-line {
+    width: 100%;
+    max-width: none;
+    margin-top: 6px;
+  }
+  .qt-line button {
+    padding-block: 8px;
+    padding-inline: 44px 8px;
+  }
+  .qt-line span {
+    font-size: 15px;
+  }
+  .qt .cr {
+    margin-top: 56px;
+  }
+}
+/* a tall screen takes the narrow cut of it */
+@media (max-width: 767.98px) and (max-aspect-ratio: 4/5) {
+  .qt-world {
+    width: calc(var(--h) * 0.74);
+  }
+  .qt-world.qt-world::before {
+    background-image: url('/projects/qatra/world-tall.webp');
+  }
+}

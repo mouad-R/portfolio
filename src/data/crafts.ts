@@ -380,6 +380,41 @@ export const crafts: Record<string, Crafts> = {
     ],
   },
 
+  qatra: {
+    lead: b(
+      'A vertical film about desalinated water in Saudi Arabia, made for the phone: 22 seconds, nine places and a camera that never stops flying.',
+      'فيلم طولي للهاتف عن الماء المحلّى في السعودية: 22 ثانية، وتسعة أماكن، وكاميرا لا تتوقف عن الطيران.'
+    ),
+    note: b('Personal project. Voice-over by ElevenLabs.', 'مشروع شخصي، والتعليق الصوتي من ElevenLabs.'),
+    tools: ['blender', 'python'],
+    parts: [
+      {
+        icon: 'idea',
+        name: b('Concept', 'الفكرة'),
+        text: b('An ordinary glass of water, and the long road behind it.', 'كأس ماء عادي، وخلفه طريق طويل.'),
+      },
+      {
+        icon: 'cube',
+        name: b('3D animation', 'التحريك ثلاثي الأبعاد'),
+        text: b('1,344 frames, rendered in Cycles at 60 a second.', '1344 كادرًا بمحرك Cycles، بسرعة 60 في الثانية.'),
+      },
+      {
+        icon: 'plane',
+        name: b('Camera', 'حركة الكاميرا'),
+        text: b('It flies like a drone, from one gate to the next.', 'تطير كالدرون، من بوابة إلى التي تليها.'),
+      },
+      {
+        icon: 'design',
+        name: b('Lettering', 'الكلمات'),
+        text: b('Each word is an object that stands in the scene.', 'كل كلمة مجسّم يقف داخل المشهد.'),
+      },
+      {
+        icon: 'sound',
+        name: b('Sound', 'الصوت'),
+        text: b('Every drop is heard the moment it lands.', 'كل قطرة تُسمع لحظة سقوطها.'),
+      },
+    ],
+  },
   'nuqta-app': {
     tools: ['blender', 'python'],
     parts: [

@@ -11,6 +11,14 @@ export interface ProjectAr {
 }
 
 export const projectsAr: Record<string, ProjectAr> = {
+  qatra: {
+    title: 'قطرة',
+    category: 'فيلم ثلاثي الأبعاد عن رحلة الماء، مشروع شخصي',
+    role: 'الفكرة والتصميم والتحريك ثلاثي الأبعاد والصوت',
+    specs: 'Blender، Python، مقاس طولي',
+    description:
+      'فيلم طولي من 22 ثانية عن الماء المحلّى في السعودية. قطرة زرقاء تخرج من الخليج مالحة، وتعبر غشاء التحلية وأنبوب الصحراء، حتى تستقر عذبة في كأس بالرياض.',
+  },
   'nuqta-app': {
     title: 'نقطة',
     category: 'فيلم إطلاق تطبيق، مشروع مفاهيمي',

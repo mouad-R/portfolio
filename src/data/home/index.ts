@@ -7,7 +7,7 @@ type KindId = 'launch' | 'brandad' | 'explain' | 'event' | 'shoot' | 'identity';
 const kindList: { id: KindId; works: string[] }[] = [
   { id: 'launch', works: ['omraty', 'radd', 'nuqta-app'] },
   { id: 'brandad', works: ['milkoss', 'clinkora'] },
-  { id: 'explain', works: ['other-line', 'blue-economy'] },
+  { id: 'explain', works: ['qatra', 'other-line', 'blue-economy'] },
   { id: 'event', works: [] },
   { id: 'shoot', works: ['saad', 'ph-talk', 'omraty'] },
   { id: 'identity', works: ['smart-land', 'youmid'] },
@@ -15,6 +15,7 @@ const kindList: { id: KindId; works: string[] }[] = [
 const featuredList = ['nuqta-app', 'saad', 'smart-land'];
 // The works page: these first, in this order; any other project follows by itself. The first one is the widest.
 const workList = [
+  'qatra',
   'other-line',
   'omraty',
   'nuqta-app',

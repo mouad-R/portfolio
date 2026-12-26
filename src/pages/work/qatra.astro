@@ -1,0 +1,131 @@
+---
+export const prerender = true;
+// Qatra: the film stands as a screen in its own world, then the visitor flies through its gates with the drop.
+import '~/assets/styles/paper.css';
+import '~/assets/styles/light-work.css';
+import '~/components/qatra/qatra.css';
+import Layout from '~/layouts/PageLayout.astro';
+import Crafts from '~/components/work/Crafts.astro';
+import PaperHeader from '~/components/home/PaperHeader.astro';
+import PaperFooter from '~/components/home/PaperFooter.astro';
+import WorkEnd from '~/components/work/WorkEnd.astro';
+import { length, stops } from '~/components/qatra/content';
+import { projects, type Project } from '~/data/projects';
+import { projectsAr } from '~/data/projects-ar';
+
+const slug = 'qatra';
+const project = projects.find((p) => p.slug === slug) as Project;
+const ar = projectsAr[slug];
+const dir = `/projects/${slug}`;
+
+const metadata = {
+  title: `${project.title} · Mouad Rouini`,
+  description: project.description,
+  openGraph: { images: [{ url: project.thumbnail }] },
+};
+---
+
+<Layout metadata={metadata} theme="paper">
+  <PaperHeader slot="header" />
+  <article class="pp lw qt" data-qatra>
+    <header class="qt-hero">
+      <div class="qt-world" aria-hidden="true"></div>
+      <div class="qt-screen">
+        <video
+          class="qt-loop"
+          src={`${dir}/take.mp4`}
+          poster={`${dir}/poster.webp`}
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"
+          tabindex="-1"></video>
+        <video class="qt-film" src={`${dir}/film.mp4`} playsinline preload="none" aria-label="Qatra, the film" hidden>
+          <track kind="subtitles" srclang="en" label="English" src={`${dir}/en.vtt`} />
+          <track kind="subtitles" srclang="ar" label="العربية" src={`${dir}/ar.vtt`} />
+        </video>
+        <button type="button" class="qt-btn qt-play">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4.8v10.4L11 6z"></path></svg>
+          <span data-ar="شاهد بالصوت">Play with sound</span>
+        </button>
+      </div>
+      <div class="qt-title">
+        <h1 data-ar={ar.title}>{project.title}</h1>
+        <p class="qt-kind" data-ar={ar.category}>{project.category}</p>
+        <p
+          data-ar="22 ثانية بمقاس الهاتف: قطرة زرقاء تخرج من الخليج مالحة، وتقطع أكثر من 400 كيلومتر، حتى تستقر عذبة في كأس بالرياض."
+        >
+          22 seconds, made for the phone: a blue drop leaves the Gulf salty, travels more than 400 kilometres, and lands
+          fresh in a glass in Riyadh.
+        </p>
+      </div>
+    </header>
+
+    <section
+      class="qt-trip"
+      data-stops={JSON.stringify(stops.map(({ at, gate }) => ({ at, gate })))}
+      data-length={length}
+    >
+      <canvas class="qt-glow" width="12" height="16" aria-hidden="true"></canvas>
+      <div class="pp-wrap qt-in">
+        <div class="qt-head">
+          <h2 data-ar="أربع بوابات في لقطة واحدة">Four gates in a single take</h2>
+          <p data-ar="من كل بوابة يظهر المكان التالي. اضغطها لتعبر مع القطرة.">
+            The next place already shows through each gate. Tap it and fly through with the drop.
+          </p>
+        </div>
+        <div class="qt-frame">
+          <img src={`${dir}/stop.webp`} width="540" height="960" alt="" loading="lazy" />
+          <video src={`${dir}/take.mp4`} muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <button type="button" class="qt-gate" aria-label="Fly through the gate" data-ar-label="اعبر البوابة"></button>
+          <button type="button" class="qt-btn qt-go">
+            <span class="is-gate" data-ar="اعبر البوابة">Fly through</span>
+            <span class="is-on" data-ar="تابع الرحلة">Fly on</span>
+            <span class="is-round" data-ar="من البداية">From the start</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </button>
+        </div>
+        <div class="qt-line">
+          <svg class="qt-drop" viewBox="0 0 24 34" aria-hidden="true">
+            <path d="M12 1C13 9 22 14 22 22.5a10 10 0 0 1-20 0C2 14 11 9 12 1z"></path>
+            <path class="shine" d="M6.4 21.5a5.8 5.8 0 0 0 3.6 6"></path>
+          </svg>
+          <ol>
+            {
+              stops.map((s) => (
+                <li class:list={[s.gate && 'has-gate']}>
+                  <button type="button">
+                    <strong data-ar={s.name.ar}>{s.name.en}</strong>
+                    <span data-ar={s.say.ar}>{s.say.en}</span>
+                  </button>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <Crafts slug={slug} class="pp-wrap" />
+
+    <WorkEnd slug={slug} />
+  </article>
+  <PaperFooter slot="footer" />
+</Layout>
+
+<script>
+  import { start } from '~/scripts/work/qatra';
+
+  let stop: (() => void) | null = null;
+  const boot = () => {
+    stop?.();
+    const root = document.querySelector<HTMLElement>('[data-qatra]');
+    stop = root ? start(root) : null;
+  };
+  document.addEventListener('astro:page-load', boot);
+  document.addEventListener('astro:before-swap', () => {
+    stop?.();
+    stop = null;
+  });
+</script>
