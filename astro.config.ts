@@ -61,7 +61,8 @@ export default defineConfig({
   // consumed through the `--font-inter` CSS variable in CustomStyles.astro.
 
   integrations: [
-    sitemap(),
+    // The admin page is for the owner only; it is also marked noindex.
+    sitemap({ filter: (page) => new URL(page).pathname.split('/')[1] !== 'admin' }),
     mdx(),
     icon({
       // Local SVG icons (used as <Icon name="file-name" />) live next to the other assets.

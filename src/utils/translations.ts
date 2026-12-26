@@ -81,7 +81,6 @@ export const translations: Record<Lang, Record<string, string>> = {
 
     // Hero
     'hero.badge': 'Available for new projects',
-    'hero.headline': 'Senior Motion Designer & Visual Director.',
     'hero.watchShowreel': 'Play the reel',
     'hero.reelBadge': 'Featured Film',
     'hero.statement':
@@ -170,7 +169,6 @@ export const translations: Record<Lang, Record<string, string>> = {
     'contact.opt.timeline.3': 'Flexible',
 
     // About Page
-    'about.badge': 'Motion designer and filmmaker',
     'about.title': 'I turn ideas into images that move.',
     'about.bio1':
       "I'm Mouad Rouini, a motion designer and filmmaker based in Algiers, Algeria, with 11 years of experience in visual production.",
@@ -317,7 +315,6 @@ export const translations: Record<Lang, Record<string, string>> = {
 
     // Hero
     'hero.badge': 'متاح لمشاريع جديدة',
-    'hero.headline': 'مصمم موشن ومخرج بصري.',
     'hero.watchShowreel': 'شاهد الشوريل',
     'hero.reelBadge': 'فيلم مختار',
     'hero.statement':
@@ -405,7 +402,6 @@ export const translations: Record<Lang, Record<string, string>> = {
     'contact.opt.timeline.3': 'مرن',
 
     // About Page
-    'about.badge': 'مصمم موشن ومخرج بصري',
     'about.title': 'أحوّل الأفكار إلى صور تتحرك.',
     'about.bio1': 'أنا معاذ رويني، مصمم موشن وصانع أفلام من الجزائر العاصمة، أعمل في الإنتاج البصري منذ 11 سنة.',
     'about.bio2':

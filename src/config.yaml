@@ -9,7 +9,7 @@ site:
 # Default SEO metadata
 metadata:
   title:
-    default: Mouad Rouini — Senior Motion Designer & Visual Director
+    default: Mouad Rouini · Motion designer and filmmaker
     template: '%s' # every page title already carries the name
   description: 'Motion designer and filmmaker based in Algiers with 11 years of experience in motion graphics, commercial films, color grading, 3D and brand design.'
   robots:
