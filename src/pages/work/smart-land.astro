@@ -8,7 +8,6 @@ import Layout from '~/layouts/PageLayout.astro';
 import PaperHeader from '~/components/home/PaperHeader.astro';
 import PaperFooter from '~/components/home/PaperFooter.astro';
 import WorkEnd from '~/components/work/WorkEnd.astro';
-import tiles from '~/components/smart-land/tiles.json';
 import { projects, type Project } from '~/data/projects';
 import { projectsAr } from '~/data/projects-ar';
 
@@ -22,9 +21,11 @@ const metadata = {
   openGraph: { images: [{ url: project.thumbnail }] },
 };
 
-// An Arabic book: page 1 is the front of the first leaf, and leaves turn from left to right.
-const page = (n: number) => `${BASE}book/${String(n).padStart(2, '0')}.webp`;
-const leaves = Array.from({ length: 10 }, (_, i) => ({ front: page(i * 2 + 1), back: page(i * 2 + 2) }));
+// An Arabic book: the cover opens to the right, so the strip of spreads runs from right to left.
+const spreads = Array.from({ length: 11 }, (_, i) => ({
+  en: i === 0 ? 'Cover' : i === 10 ? 'Back cover' : `Pages ${i * 2} and ${i * 2 + 1}`,
+  ar: i === 0 ? 'الغلاف' : i === 10 ? 'الغلاف الخلفي' : `الصفحتان ${i * 2} و${i * 2 + 1}`,
+}));
 const walls = [
   {
     id: 'furniture',
@@ -47,40 +48,64 @@ const walls = [
       <p class="sl-lead" data-ar={ar.description}>{project.description}</p>
     </header>
 
-    <section class="sl-profile" aria-labelledby="sl-book">
-      <svg class="sl-mark" viewBox="0 0 1000 1101" aria-hidden="true">
-        {tiles.map((t) => <path d={t.d} class={`is-${t.tone}`} data-x={t.x} data-y={t.y} />)}
-      </svg>
-      <div class="pp-wrap">
-        <h2 id="sl-book" data-ar="الملف التعريفي">Company profile</h2>
-        <div class="sl-book" data-book data-at="0" dir="ltr" style="--shift:25%">
-          {
-            leaves.map((l, i) => (
-              <div class="sl-leaf" style={`z-index:${20 - i}`} data-leaf>
-                <img class="is-front" src={l.front} alt="" loading={i < 2 ? 'eager' : 'lazy'} />
-                <img class="is-back" src={l.back} alt="" loading={i < 2 ? 'eager' : 'lazy'} />
-              </div>
-            ))
-          }
-          <button type="button" class="sl-side is-next" data-turn="1" tabindex="-1" aria-hidden="true"></button>
-          <button type="button" class="sl-side is-prev" data-turn="-1" tabindex="-1" aria-hidden="true"></button>
+    <video
+      class="sl-film"
+      poster={`${BASE}film/profile.webp`}
+      width="1920"
+      height="1080"
+      muted
+      loop
+      playsinline
+      preload="none"
+      aria-label="The company profile, filmed up close"
+    >
+      <source src={`${BASE}film/profile-s.mp4`} type="video/mp4" media="(max-width: 767px)" />
+      <source src={`${BASE}film/profile.mp4`} type="video/mp4" />
+    </video>
+
+    <section
+      class="sl-profile"
+      aria-labelledby="sl-book"
+      data-book
+      data-pages={`${BASE}book`}
+      data-light={`${BASE}light`}
+    >
+      <canvas class="sl-live"></canvas>
+      <h2 id="sl-book" class="pp-wrap" data-ar="الملف التعريفي">Company profile</h2>
+      <div class="sl-table" dir="ltr">
+        <div class="sl-flat">
+          <img src={`${BASE}book/01.webp`} width="1100" height="1156" alt="" />
+          <img src={`${BASE}book/02.webp`} width="1100" height="1156" alt="" hidden />
         </div>
-        <div class="sl-turn">
-          <button type="button" data-turn="-1">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
-            <span data-ar="السابق">Back</span>
-          </button>
-          <output data-pages dir="ltr">1 / 20</output>
-          <button type="button" data-turn="1">
-            <span data-ar="اقلب الصفحة">Turn the page</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
-          </button>
-        </div>
+        <button type="button" class="sl-arrow is-next" data-turn="1" aria-label="Next page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"></path></svg>
+        </button>
+        <button type="button" class="sl-arrow is-prev" data-turn="-1" aria-label="Previous page" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"></path></svg>
+        </button>
       </div>
+      <div class="sl-strip" dir="rtl">
+        {
+          spreads.map((p, i) => (
+            <button type="button" style={`--n:${i}`} data-n={i} aria-current={i === 0 ? 'true' : undefined}>
+              <span class="sl-name" data-ar={p.ar}>
+                {p.en}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="pp-wrap sl-shots" aria-label="The profile in print">
+      <img src={`${BASE}film/stand.webp`} width="2000" height="1250" alt="" loading="lazy" />
+      <img src={`${BASE}film/stack.webp`} width="1200" height="1500" alt="" loading="lazy" />
+      <img src={`${BASE}film/spread.webp`} width="1200" height="1500" alt="" loading="lazy" />
     </section>
 
     <section class="pp-wrap sl-walls" aria-labelledby="sl-wall">
       <h2 id="sl-wall" data-ar="الجداريات">Wall graphics</h2>
+      <img class="sl-room" src={`${BASE}film/room.webp`} width="2000" height="1125" alt="" loading="lazy" />
       {
         walls.map((w) => (
           <figure data-wall>
@@ -118,32 +143,36 @@ const walls = [
     </section>
 
     <section class="sl-cards" aria-labelledby="sl-card">
-      <div class="pp-wrap">
-        <h2 id="sl-card" data-ar="بطاقات العمل">Business cards</h2>
-        <button type="button" class="sl-card">
-          <span class="sl-shadow"></span>
+      <video
+        class="sl-film"
+        src={`${BASE}film/card.mp4`}
+        poster={`${BASE}film/card.webp`}
+        width="1600"
+        height="900"
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-label="The pressed mark on the card, up close"></video>
+      <div class="sl-deck">
+        <h2 id="sl-card" class="pp-wrap" data-ar="بطاقات العمل">Business cards</h2>
+        <button type="button" class="sl-card" data-art={`${BASE}print`} data-light={`${BASE}light`}>
           <span class="sl-turner">
-            <img
-              src={`${BASE}print/card-front.webp`}
-              width="1000"
-              height="600"
-              alt=""
-              loading="lazy"
-              draggable="false"
-            />
+            <img src={`${BASE}print/card-a.webp`} width="2048" height="1138" alt="" loading="lazy" draggable="false" />
             <img
               class="is-back"
-              src={`${BASE}print/card-back.webp`}
-              width="1000"
-              height="600"
+              src={`${BASE}print/card-b.webp`}
+              width="2048"
+              height="1138"
               alt=""
               loading="lazy"
               draggable="false"
             />
           </span>
+          <canvas></canvas>
         </button>
-        <p data-ar="اسحب البطاقة أو اضغط عليها لتقلبها.">Drag the card, or press it, to turn it over.</p>
       </div>
+      <img class="sl-pile" src={`${BASE}film/pile.webp`} width="2000" height="1125" alt="" loading="lazy" />
     </section>
 
     <WorkEnd slug={SLUG} />

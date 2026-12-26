@@ -181,8 +181,8 @@ export const projects: Project[] = [
     description:
       'Print work for Smart Land Group, a developer and operator of industrial cities: a 20 page company profile, two wall graphics and the business cards.',
     featured: true,
-    thumbnail: '/projects/smart-land/s9 copy.webp',
-    videoPreview: '/projects/smart-land/2_3.webm',
+    thumbnail: '/projects/smart-land/film/stand.webp',
+    videoPreview: '/projects/smart-land/film/preview.mp4',
     mediaGap: 'none',
     media: [],
   },
