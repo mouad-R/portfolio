@@ -80,6 +80,22 @@ export const projects: Project[] = [
     media: [],
   },
   {
+    slug: 'ph-talk',
+    title: 'PH Talk',
+    category: 'Health podcast, from the set to the grade',
+    categoryKey: 'cinematography',
+    year: '2024',
+    role: 'Set design, lighting, filming, editing, colour',
+    specs: 'Premiere Pro, After Effects',
+    description:
+      'PH Talk is a health podcast by Laboratoires Frater-Razes with ASEPA. I took care of everything the camera sees: the set, the lighting and the filming, then the edit and the colour.',
+    featured: true,
+    thumbnail: '/projects/ph-talk/thumb.webp',
+    videoPreview: '/projects/ph-talk/preview.mp4',
+    mediaGap: 'md',
+    media: [],
+  },
+  {
     slug: 'nuqta-app',
     title: 'nuqta',
     category: 'App launch film, concept',

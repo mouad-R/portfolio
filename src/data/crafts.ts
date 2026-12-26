@@ -74,6 +74,10 @@ export const icons = {
     move: 'blink',
     d: '<rect x="5" y="14" width="27" height="21" rx="4"/><path d="M32 21.5l10.5-5.5v17L32 27.5"/><circle class="on dot" cx="12.5" cy="21" r="2.4"/>',
   },
+  set: {
+    move: 'nod',
+    d: '<path d="M7 40V25a4 4 0 0 1 8 0v6h14v-6a4 4 0 0 1 8 0v15M11 21v-5a7 7 0 0 1 7-7h8a7 7 0 0 1 7 7v5M7 40h30M11 40v3M33 40v3"/><path class="on" d="M42 43V20M42 20c-3-1-4-4-3-8 3 1 5 4 3 8z"/>',
+  },
   light: {
     move: 'blink',
     d: '<path d="M17 6h14l5 15H12z"/><path class="on" d="M13 28L8 41M24 28v14M35 28l5 13"/>',
@@ -151,6 +155,42 @@ export const crafts: Record<string, Crafts> = {
         icon: 'social',
         name: b('Social design', 'تصميم السوشيال ميديا'),
         text: b('Key visuals and posts for the launch campaign.', 'منشورات حملة الإطلاق وصورها الرئيسية.'),
+      },
+    ],
+  },
+
+  // Mouad's role, as he gave it on 2026-12-26: set, filming, editing, lighting and colour.
+  'ph-talk': {
+    lead: b(
+      'PH Talk is a health podcast by Laboratoires Frater-Razes with ASEPA. I took care of everything the camera sees: the set, the lighting and the filming, then the edit and the colour.',
+      'PH Talk بودكاست صحي لمختبرات فراتر رازس مع ASEPA. توليتُ كل ما تراه الكاميرا: الديكور والإضاءة والتصوير، ثم المونتاج والتلوين.'
+    ),
+    tools: ['pr', 'ae'],
+    parts: [
+      {
+        icon: 'set',
+        name: b('Set design', 'الديكور'),
+        text: b('Green velvet and dried flowers against a black wall.', 'مخمل أخضر وزهور مجففة أمام جدار أسود.'),
+      },
+      {
+        icon: 'light',
+        name: b('Lighting', 'الإضاءة'),
+        text: b('Warm on the faces, with a cool edge behind them.', 'ضوء دافئ على الوجوه، وحافة باردة من خلفها.'),
+      },
+      {
+        icon: 'shoot',
+        name: b('Filming', 'التصوير'),
+        text: b('Three angles: the guest, the host and the whole set.', 'ثلاث زوايا: الضيف والمحاور والمشهد العام.'),
+      },
+      {
+        icon: 'edit',
+        name: b('Editing', 'المونتاج'),
+        text: b('Full episodes, then vertical cuts for the phone.', 'حلقات كاملة، ثم مقاطع طولية للهاتف.'),
+      },
+      {
+        icon: 'colour',
+        name: b('Colour', 'التلوين'),
+        text: b('Deep blacks, natural skin and a rich green.', 'أسود عميق، وبشرة طبيعية، وأخضر غني.'),
       },
     ],
   },

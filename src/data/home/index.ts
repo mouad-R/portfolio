@@ -9,7 +9,7 @@ const kindList: { id: KindId; works: string[] }[] = [
   { id: 'brandad', works: ['milkoss', 'clinkora'] },
   { id: 'explain', works: ['other-line', 'blue-economy'] },
   { id: 'event', works: [] },
-  { id: 'shoot', works: ['saad', 'omraty'] },
+  { id: 'shoot', works: ['saad', 'ph-talk', 'omraty'] },
   { id: 'identity', works: ['smart-land', 'youmid'] },
 ];
 const featuredList = ['nuqta-app', 'saad', 'smart-land'];
@@ -18,6 +18,7 @@ const workList = [
   'other-line',
   'omraty',
   'nuqta-app',
+  'ph-talk',
   'milkoss',
   'radd',
   'blue-economy',

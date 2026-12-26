@@ -1,0 +1,226 @@
+---
+export const prerender = true;
+// PH Talk: the empty studio lights up and the guests are in their seats, the edit seen from its three angles,
+// ten covers under one lamp, then the same talk stacked for the phone.
+import '~/components/ph-talk/ph-talk.css';
+import Layout from '~/layouts/PageLayout.astro';
+import Crafts from '~/components/work/Crafts.astro';
+import { cams, cut, guests, length, lights, voice } from '~/components/ph-talk/content';
+import { projects, type Project } from '~/data/projects';
+import { projectsAr } from '~/data/projects-ar';
+import { translations } from '~/utils/translations';
+
+const slug = 'ph-talk';
+const index = projects.findIndex((p) => p.slug === slug);
+const project = projects[index] as Project;
+const next = projects[(index + 1) % projects.length];
+const ar = projectsAr[slug];
+const t = translations.en;
+const dir = `/projects/${slug}`;
+const changes = cut.filter(([, cam], i) => cam && cut[i - 1][1]).length;
+
+const metadata = {
+  title: `${project.title} · Mouad Rouini`,
+  description: project.description,
+  openGraph: { images: [{ url: project.thumbnail }] },
+};
+const shorts = [
+  { id: 1, seam: 62.29, time: '1:19', en: 'Obesity', ar: 'السمنة' },
+  { id: 2, seam: 68.07, time: '1:11', en: 'Blue November', ar: 'نوفمبر الأزرق' },
+];
+---
+
+<Layout metadata={metadata}>
+  <article class="ph" data-ph>
+    <header class="ph-hero">
+      <div class="ph-stage" data-empty={`${dir}/empty.webp`} data-live={`${dir}/live.mp4`}>
+        <img src={`${dir}/empty.webp`} width="1920" height="1080" alt="" fetchpriority="high" />
+        <canvas aria-hidden="true"></canvas>
+        <video class="ph-film" src={`${dir}/film.mp4`} playsinline preload="none" aria-label={project.title} hidden
+        ></video>
+      </div>
+      <div class="wrap ph-desk">
+        <div class="ph-title">
+          <h1 data-ar={ar.title}>{project.title}</h1>
+          <p data-ar={ar.category}>{project.category}</p>
+        </div>
+        <div class="ph-lights" role="group" aria-label="Studio lights" data-ar-label="إضاءة الاستوديو">
+          {
+            lights.map((l) => (
+              <button type="button" aria-pressed="true" data-light={l.id}>
+                <i aria-hidden="true" />
+                <span data-ar={l.name.ar}>{l.name.en}</span>
+              </button>
+            ))
+          }
+        </div>
+        <button type="button" class="ph-btn ph-play">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4.8v10.4L11 6z"></path></svg>
+          <span data-ar="شاهد الحلقة">Watch the episode</span>
+          <small>9:03</small>
+        </button>
+      </div>
+    </header>
+
+    <Crafts slug={slug} class="wrap" />
+
+    <section class="wrap ph-room" data-cut={JSON.stringify(cut)} data-length={length} data-voice={voice}>
+      <div class="ph-head">
+        <h2 data-ar="ثلاث زوايا، حديث واحد">Three angles, one talk</h2>
+        <p
+          data-ar={`${changes} انتقالًا بين الزوايا في حلقة من تسع دقائق. الشاشة المضيئة هي ما يراه المشاهد في تلك اللحظة.`}
+        >
+          {changes} changes of angle in a nine minute episode. The lit screen is what the viewer sees at that moment.
+        </p>
+      </div>
+      <div class="ph-cams">
+        {
+          cams.map((c) => (
+            <figure data-cam={c.id}>
+              <div>
+                <img src={`${dir}/cam-${c.id}.webp`} width="768" height="432" alt="" loading="lazy" />
+                <canvas width="768" height="432" aria-hidden="true" />
+              </div>
+              <figcaption data-ar={c.name.ar}>{c.name.en}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <div class="ph-bar">
+        <button type="button" class="ph-btn ph-sound" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"></path>
+            <path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"></path>
+            <path class="off" d="M16 9.5l5 5M21 9.5l-5 5"></path>
+          </svg>
+          <span data-ar="شغّل الصوت">Turn the sound on</span>
+          <span data-ar="أوقف الصوت">Turn the sound off</span>
+        </button>
+        <span class="ph-time" aria-hidden="true">0:20</span>
+      </div>
+      <div
+        class="ph-map"
+        role="slider"
+        tabindex="0"
+        aria-label="Place in the episode"
+        data-ar-label="الموضع في الحلقة"
+        aria-valuemin="0"
+        aria-valuemax={Math.round(length)}
+        aria-valuenow="20"
+      >
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <video class="ph-cut" src={`${dir}/cut.mp4`} muted playsinline preload="none" aria-hidden="true" tabindex="-1"
+      ></video>
+    </section>
+
+    <section class="wrap ph-guests">
+      <div class="ph-head">
+        <h2 data-ar="عشرة مواضيع في ضوء واحد">Ten topics in one light</h2>
+        <p data-ar="يتغيّر الضيف ويبقى المزاج نفسه: خلفية داكنة، وضوء دافئ على الوجه، وحافة باردة تفصله عن الجدار.">
+          The guest changes and the mood stays: a dark background, warm light on the face, and a cool edge that lifts it
+          off the wall.
+        </p>
+      </div>
+      <div class="ph-wall">
+        {
+          guests.map((g) => (
+            <button
+              type="button"
+              class:list={[!g.x && 'is-wide']}
+              style={g.x ? `--x:${g.x}%` : undefined}
+              data-full={`${dir}/guests/${g.id}.webp`}
+            >
+              <span class="ph-pic">
+                <img src={`${dir}/guests/${g.id}.webp`} width="1600" height="900" alt="" loading="lazy" />
+                <img src={`${dir}/guests/${g.id}.webp`} width="1600" height="900" alt="" loading="lazy" />
+              </span>
+              <span class="ph-name" data-ar={g.name.ar}>
+                {g.name.en}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="wrap ph-tall">
+      <div class="ph-head">
+        <h2 data-ar="الحديث نفسه على شاشة الهاتف">The same talk on a phone</h2>
+        <p data-ar="في المقاطع الطولية تجتمع زاويتان في شاشة واحدة: وجه الضيفة في الأعلى، والجلسة كاملة تحته.">
+          The vertical cuts hold two angles on one screen: the guest’s face on top, the whole conversation below.
+        </p>
+      </div>
+      <div class="ph-row">
+        {
+          shorts.map((s) => (
+            <figure class="ph-short" style={`--seam:${s.seam}%`}>
+              <div class="ph-screen">
+                <span style={`background-image:url(${dir}/short-${s.id}.webp)`} aria-hidden="true" />
+                <span style={`background-image:url(${dir}/short-${s.id}.webp)`} aria-hidden="true" />
+                <video src={`${dir}/short-${s.id}.mp4`} playsinline preload="none" aria-label={s.en} hidden />
+                <button type="button" class="ph-btn">
+                  <svg viewBox="0 0 12 12" aria-hidden="true">
+                    <path d="M2.4.8v10.4L11 6z" />
+                  </svg>
+                  <span data-ar="شاهد المقطع">Watch</span>
+                  <small>{s.time}</small>
+                </button>
+              </div>
+              <figcaption data-ar={s.ar}>{s.en}</figcaption>
+            </figure>
+          ))
+        }
+        <figure class="ph-post">
+          <img src={`${dir}/post.webp`} width="1200" height="1250" alt="PH Talk on Spotify and Deezer" loading="lazy" />
+          <figcaption data-ar="إعلان البودكاست على Spotify وDeezer">
+            The podcast arrives on Spotify and Deezer
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <nav class="wrap ph-end" aria-label="Next project">
+      <a href={`/work/${next.slug}`} class="ph-next">
+        <img src={next.thumbnail} alt="" loading="lazy" />
+        <span>
+          <small data-i18n="work.nextProject">{t['work.nextProject']}</small>
+          <strong data-ar={projectsAr[next.slug]?.title}>{next.title}</strong>
+        </span>
+      </a>
+      <span class="ph-links">
+        <a href="/work" class="link-u" data-i18n="work.backToAll">{t['work.backToAll']}</a>
+        <a href="/contact" class="ph-btn" data-i18n="home.write">{t['home.write']}</a>
+      </span>
+    </nav>
+
+    <dialog class="ph-look" aria-label="Cover" data-ar-label="غلاف الحلقة">
+      <img alt="" />
+      <button type="button" data-go="-1" aria-label="Previous cover" data-ar-label="الغلاف السابق">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      </button>
+      <button type="button" data-go="1" aria-label="Next cover" data-ar-label="الغلاف التالي">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+      </button>
+      <button type="button" data-shut aria-label="Close" data-ar-label="إغلاق">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </dialog>
+  </article>
+</Layout>
+
+<script>
+  import { start } from '~/scripts/work/ph-talk';
+
+  let stop: (() => void) | null = null;
+  const boot = () => {
+    stop?.();
+    const root = document.querySelector<HTMLElement>('[data-ph]');
+    stop = root ? start(root) : null;
+  };
+  document.addEventListener('astro:page-load', boot);
+  document.addEventListener('astro:before-swap', () => {
+    stop?.();
+    stop = null;
+  });
+</script>
