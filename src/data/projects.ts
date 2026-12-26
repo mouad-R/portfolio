@@ -64,6 +64,22 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'omraty',
+    title: 'Omraty VIP',
+    category: 'Promo film, explainer series and launch campaign',
+    categoryKey: 'motion',
+    year: '2026',
+    role: 'Filming, editing, motion graphics, wardrobe replacement, social design',
+    specs: 'After Effects, Premiere Pro, Photoshop, Illustrator, Blender',
+    description:
+      'Omraty VIP is a Saudi platform that brings the services of an Umrah trip together in one place. I produced its launch content: a promo film, six episodes that explain the platform step by step, and the designs of the campaign.',
+    featured: true,
+    thumbnail: '/projects/omraty/thumb.webp',
+    videoPreview: '/projects/omraty/preview.mp4',
+    mediaGap: 'md',
+    media: [],
+  },
+  {
     slug: 'nuqta-app',
     title: 'nuqta',
     category: 'App launch film, concept',

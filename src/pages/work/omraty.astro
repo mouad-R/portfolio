@@ -1,0 +1,230 @@
+---
+export const prerender = true;
+// Omraty VIP: the promo film, the six episodes with the walking man of the film as their guide,
+// the presenter before and after his change of clothes, then the launch posts.
+import '~/assets/styles/paper.css';
+import '~/assets/styles/light-work.css';
+import '~/components/omraty/omraty.css';
+import Layout from '~/layouts/PageLayout.astro';
+import Crafts from '~/components/work/Crafts.astro';
+import PaperHeader from '~/components/home/PaperHeader.astro';
+import PaperFooter from '~/components/home/PaperFooter.astro';
+import WorkEnd from '~/components/work/WorkEnd.astro';
+import { projects, type Project } from '~/data/projects';
+import { projectsAr } from '~/data/projects-ar';
+
+const slug = 'omraty';
+const project = projects.find((p) => p.slug === slug) as Project;
+const ar = projectsAr[slug];
+const dir = `/projects/${slug}`;
+
+const metadata = {
+  title: `${project.title} · Mouad Rouini`,
+  description: project.description,
+  openGraph: { images: [{ url: project.thumbnail }] },
+};
+const episodes = [
+  { en: 'Introduction', ar: 'التعريف', time: '1:15' },
+  { en: 'The platform', ar: 'المنصة', time: '1:15' },
+  { en: 'Hotels', ar: 'الفنادق', time: '1:37' },
+  { en: 'Transport', ar: 'النقل', time: '1:42' },
+  { en: 'Visa', ar: 'التأشيرة', time: '1:39' },
+  { en: 'Guides', ar: 'المرشدون', time: '1:21' },
+];
+const posts = [
+  { id: 'phone', en: 'The Haram in a phone', ar: 'الحرم في الهاتف' },
+  { id: 'kiswa', en: 'The Kiswa', ar: 'الكسوة' },
+  { id: 'soon', en: 'Coming soon', ar: 'قريبًا' },
+  { id: 'night', en: 'The Haram at night', ar: 'الحرم ليلًا' },
+  { id: 'ticket', en: 'The ticket', ar: 'التذكرة' },
+  { id: 'key', en: 'The key', ar: 'المفتاح' },
+  { id: 'case', en: 'The suitcase', ar: 'الحقيبة' },
+  { id: 'door', en: 'The door hanger', ar: 'علّاقة الباب' },
+  { id: 'folio', en: 'The travel folder', ar: 'ملف الرحلة' },
+];
+const sets = [posts.slice(0, 4), posts.slice(4)];
+---
+
+<Layout metadata={metadata} theme="paper">
+  <PaperHeader slot="header" />
+  <article class="pp lw om">
+    <header class="om-hero">
+      <div class="pp-wrap om-title">
+        <h1 data-ar={ar.title}>{project.title}</h1>
+        <p data-ar={ar.category}>{project.category}</p>
+      </div>
+      <div class="pp-wrap">
+        <div class="om-film">
+          <video
+            class="om-loop"
+            src={`${dir}/loop.mp4`}
+            poster={`${dir}/poster.webp`}
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-hidden="true"
+            tabindex="-1"></video>
+          <video class="om-full" src={`${dir}/film.mp4`} playsinline preload="none" aria-label={project.title} hidden
+          ></video>
+          <button type="button" class="om-play">
+            <span class="om-pill">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4.8v10.4L11 6z"></path></svg>
+              <span data-ar="شاهد الفيلم">Watch the film</span>
+              <small>2:20</small>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <Crafts slug={slug} class="pp-wrap" />
+
+    <section class="om-eps">
+      <div class="pp-wrap om-head">
+        <h2 data-ar="السلسلة التعريفية">The explainer series</h2>
+        <p data-ar="ست حلقات قصيرة، من التعريف بالمنصة إلى حجز المرشد.">
+          Six short episodes, from a first look at the platform to booking a guide.
+        </p>
+      </div>
+      <div class="pp-wrap">
+        <div class="om-road">
+          {
+            episodes.map((e, i) => (
+              <div class="om-ep" data-at={i}>
+                <div class="om-screen">
+                  <img src={`${dir}/ep/${i + 1}.webp`} width="720" height="1280" alt="" loading="lazy" />
+                  <video data-src={`${dir}/ep/${i + 1}.mp4`} playsinline preload="none" aria-label={e.en} />
+                  <button
+                    type="button"
+                    aria-label={`Episode ${i + 1}: ${e.en}`}
+                    data-ar-label={`الحلقة ${i + 1}: ${e.ar}`}
+                  >
+                    <span class="om-pill">
+                      <svg viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="M2.4.8v10.4L11 6z" />
+                      </svg>
+                      <span data-ar="شاهد الحلقة">Watch the episode</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            ))
+          }
+          {
+            episodes.map((e, i) => (
+              <div class="om-name" data-at={i} aria-hidden="true">
+                <b>{i + 1}</b>
+                <span data-ar={e.ar}>{e.en}</span>
+                <small>{e.time}</small>
+              </div>
+            ))
+          }
+          <span class="om-ground" aria-hidden="true"><i></i></span>
+          <span class="om-man" aria-hidden="true"><i style={`background-image:url(${dir}/cut/walk.webp)`}></i></span>
+        </div>
+        <div class="om-steps">
+          {
+            episodes.map((e, i) => (
+              <button type="button" aria-label={`Episode ${i + 1}: ${e.en}`} data-ar-label={`الحلقة ${i + 1}: ${e.ar}`}>
+                <b>{i + 1}</b>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="om-wear">
+      <div class="pp-wrap om-wear-in">
+        <div class="om-say">
+          <h2 data-ar="لباس جديد في مرحلة ما بعد الإنتاج">A new wardrobe in post-production</h2>
+          <p
+            data-ar="صُوِّر المقدّم بقميص وجينز أمام خلفية رمادية. وفي مرحلة ما بعد الإنتاج استُبدل اللباس بثوب وسترة، والخلفية بمشربية، مع الحفاظ على الأداء والحركة نفسيهما. اسحب الخط للمقارنة."
+          >
+            The presenter was filmed in a shirt and jeans against a grey backdrop. In post-production the outfit became
+            a thobe and a vest, and the backdrop a mashrabiya, with the same performance and the same gestures. Drag the
+            line to compare.
+          </p>
+          <div class="om-takes">
+            {[1, 2, 3].map((n) => <img src={`${dir}/take-${n}.webp`} width="360" height="640" alt="" loading="lazy" />)}
+          </div>
+          <small data-ar="لقطات خام من يوم التصوير">Raw frames from the shoot</small>
+        </div>
+        <div
+          class="om-split"
+          role="slider"
+          tabindex="0"
+          aria-label="Before and after the change of clothes"
+          data-ar-label="قبل تغيير اللباس وبعده"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="50"
+        >
+          <canvas width="720" height="960"></canvas>
+          <video src={`${dir}/pair.mp4`} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="om-side is-was"><b data-ar="قبل">Before</b></span>
+          <span class="om-side is-now"><b data-ar="بعد">After</b></span>
+          <span class="om-grip" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"></path></svg>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="pp-wrap om-posts">
+      {
+        sets.map((set, s) => (
+          <div class:list={['om-set', s === 1 && 'is-turned']}>
+            {set.map((p, i) => (
+              <button
+                type="button"
+                class:list={['om-post', i === 0 && 'is-big']}
+                data-full={`${dir}/posts/${p.id}.webp`}
+                aria-label={`${p.en}, full size`}
+                data-ar-label={`${p.ar}، بالحجم الكامل`}
+              >
+                <img
+                  src={`${dir}/posts/${p.id}${i === 0 ? '' : '-s'}.webp`}
+                  width="640"
+                  height="800"
+                  alt=""
+                  loading="lazy"
+                />
+              </button>
+            ))}
+            {s === 0 && (
+              <div class="om-note">
+                <h2 data-ar="حملة الإطلاق">The launch campaign</h2>
+                <p data-ar="تسعة تصاميم مختارة، تتحول فيها خدمات المنصة إلى تذكرة ومفتاح وحقيبة سفر.">
+                  Nine selected designs, where the services of the platform become a ticket, a key and a suitcase.
+                </p>
+              </div>
+            )}
+          </div>
+        ))
+      }
+    </section>
+
+    <dialog class="om-look" aria-label="Post" data-ar-label="منشور">
+      <img alt="" />
+      <button type="button" data-go="-1" aria-label="Previous post" data-ar-label="المنشور السابق">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      </button>
+      <button type="button" data-go="1" aria-label="Next post" data-ar-label="المنشور التالي">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+      </button>
+      <button type="button" data-shut aria-label="Close" data-ar-label="إغلاق">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </dialog>
+
+    <WorkEnd slug={slug} />
+  </article>
+  <PaperFooter slot="footer" />
+</Layout>
+
+<script>
+  import { initOmraty } from '~/scripts/work/omraty';
+  initOmraty();
+</script>

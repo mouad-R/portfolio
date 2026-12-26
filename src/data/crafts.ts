@@ -119,6 +119,42 @@ export interface Crafts {
 const b = (en: string, ar: string): Bi => ({ en, ar });
 
 export const crafts: Record<string, Crafts> = {
+  omraty: {
+    lead: b(
+      'Omraty VIP is a Saudi platform that brings the services of an Umrah trip together in one place. I produced its launch content: a promo film, six episodes that explain the platform step by step, and the campaign designs.',
+      'عمرتي VIP منصة سعودية تجمع خدمات رحلة العمرة في مكان واحد. توليتُ إنتاج محتواها البصري للإطلاق: فيلم ترويجي، وست حلقات تشرح المنصة خطوة بخطوة، وتصاميم الحملة.'
+    ),
+    note: b('Logo and platform: Omraty VIP', 'الشعار والمنصة: عمرتي VIP'),
+    tools: ['ae', 'pr', 'ps', 'ai', 'blender'],
+    parts: [
+      {
+        icon: 'shoot',
+        name: b('Filming', 'التصوير'),
+        text: b('Six episodes led by a presenter.', 'ست حلقات بمقدّم أمام الكاميرا.'),
+      },
+      {
+        icon: 'edit',
+        name: b('Editing', 'المونتاج'),
+        text: b('11 minutes of finished content.', '11 دقيقة من المحتوى النهائي.'),
+      },
+      {
+        icon: 'motion',
+        name: b('Motion graphics', 'الموشن غرافيك'),
+        text: b('Interfaces, cards and steps that move with the voice.', 'واجهات وبطاقات وخطوات تتحرك مع الشرح.'),
+      },
+      {
+        icon: 'wear',
+        name: b('Wardrobe replacement', 'تغيير اللباس'),
+        text: b('A thobe and a vest in place of a shirt and jeans.', 'ثوب وسترة بدل القميص والجينز.'),
+      },
+      {
+        icon: 'social',
+        name: b('Social design', 'تصميم السوشيال ميديا'),
+        text: b('Key visuals and posts for the launch campaign.', 'منشورات حملة الإطلاق وصورها الرئيسية.'),
+      },
+    ],
+  },
+
   saad: {
     lead: b(
       'A commercial film for Essaad, a medical diagnostic centre. I handled the whole production, from directing and filming to the final cut.',

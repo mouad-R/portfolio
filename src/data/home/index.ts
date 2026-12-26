@@ -5,17 +5,18 @@ import { projectsAr } from '~/data/projects-ar';
 
 type KindId = 'launch' | 'brandad' | 'explain' | 'event' | 'shoot' | 'identity';
 const kindList: { id: KindId; works: string[] }[] = [
-  { id: 'launch', works: ['radd', 'nuqta-app'] },
+  { id: 'launch', works: ['omraty', 'radd', 'nuqta-app'] },
   { id: 'brandad', works: ['milkoss', 'clinkora'] },
   { id: 'explain', works: ['other-line', 'blue-economy'] },
   { id: 'event', works: [] },
-  { id: 'shoot', works: ['saad'] },
+  { id: 'shoot', works: ['saad', 'omraty'] },
   { id: 'identity', works: ['smart-land', 'youmid'] },
 ];
 const featuredList = ['nuqta-app', 'saad', 'smart-land'];
 // The works page: these first, in this order; any other project follows by itself. The first one is the widest.
 const workList = [
   'other-line',
+  'omraty',
   'nuqta-app',
   'milkoss',
   'radd',

@@ -11,7 +11,17 @@ import { getEmbedUrl } from '~/utils/media';
 
 export function getStaticPaths() {
   // Projects with a page of their own are not built here
-  const ownPage = ['nuqta-app', 'other-line', 'radd', 'smart-land', 'blue-economy', 'milkoss', 'clinkora', 'youmid'];
+  const ownPage = [
+    'omraty',
+    'nuqta-app',
+    'other-line',
+    'radd',
+    'smart-land',
+    'blue-economy',
+    'milkoss',
+    'clinkora',
+    'youmid',
+  ];
   return projects
     .map((project, index) => ({
       params: { slug: project.slug },
