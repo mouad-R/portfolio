@@ -81,12 +81,31 @@ function riseTiger(btn: HTMLButtonElement) {
       fill: 'forwards',
     }).finished;
 
+  let busy = true;
   let raf = 0;
   const loop = () => {
     paint?.();
     raf = video.ended || video.paused ? 0 : requestAnimationFrame(loop);
   };
-  video.addEventListener('ended', () => paint?.());
+  // the clip ends where it began, so after a rest he simply starts again
+  let seen = true;
+  let rest = 0;
+  const again = () => {
+    clearTimeout(rest);
+    rest = window.setTimeout(() => {
+      if (busy || !seen || canvas.hidden || !video.ended) return;
+      video.play().catch(() => {});
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, 3600);
+  };
+  new IntersectionObserver(([e]) => {
+    seen = e.isIntersecting;
+    if (seen && video.ended) again();
+  }).observe(btn);
+  video.addEventListener('ended', () => {
+    paint?.();
+    again();
+  });
 
   const ready = new Promise<boolean>((ok) => {
     if (!paint) return ok(false);
@@ -96,7 +115,6 @@ function riseTiger(btn: HTMLButtonElement) {
     setTimeout(() => ok(video.readyState >= 3), 2500);
   });
 
-  let busy = true;
   const up = async (live: boolean) => {
     if (live) {
       if (video.currentTime > 0) {
@@ -129,11 +147,11 @@ function riseTiger(btn: HTMLButtonElement) {
   });
 }
 
-/** The chocolate line: slow swells, pushed up a little where the pointer passes. */
+/** The line of milk: slow swells, pushed up a little where the pointer passes. */
 function wave() {
   const svg = $<SVGSVGElement>('.mk-wave');
   if (!svg || calm()) return;
-  const [gold, choco] = svg.querySelectorAll('path');
+  const [gold, milk] = svg.querySelectorAll('path');
   let px = -400;
   let lift = 0;
   let goal = 0;
@@ -166,7 +184,7 @@ function wave() {
     goal *= 0.985;
     const t = ms / 1000;
     gold.setAttribute('d', line(t - 0.22, -13));
-    choco.setAttribute('d', line(t, 0));
+    milk.setAttribute('d', line(t, 0));
     requestAnimationFrame(step);
   };
   new IntersectionObserver(([e]) => {
@@ -207,11 +225,10 @@ function leap() {
 function pack() {
   const stage = $<HTMLElement>('.mk-stage');
   if (!stage) return;
-  const box = $<HTMLElement>('.mk-box', stage)!;
-  const sides = [...stage.querySelectorAll<HTMLElement>('.mk-face:not(.is-top)')];
+  const room = $<HTMLElement>('.mk-room', stage)!;
+  let live: Awaited<ReturnType<typeof import('./pack3d').createPack>> = null;
   const beans = [...stage.querySelectorAll<HTMLElement>('.mk-bean')];
   const keys = [...document.querySelectorAll<HTMLButtonElement>('.mk-faces button')];
-  const normal: Record<string, number> = { front: 0, right: 90, back: 180, left: 270 };
   const REST = -28;
   let turn = calm() ? REST : -208;
   let goal = turn;
@@ -220,13 +237,7 @@ function pack() {
   let speed = 0.055;
 
   const draw = () => {
-    box.style.setProperty('--turn', `${turn.toFixed(2)}deg`);
-    for (const s of sides) {
-      const n = normal[/is-(\w+)/.exec(s.className)![1]];
-      // the light stands a little to the left of the visitor
-      const c = Math.cos(((n + turn + 24) * Math.PI) / 180);
-      s.style.setProperty('--dim', (0.62 * (1 - Math.max(0, c)) ** 1.3).toFixed(3));
-    }
+    live?.set(turn);
     const W = stage.clientWidth;
     const H = stage.clientHeight;
     const rx = Math.min(W * 0.46, H * 0.55);
@@ -255,6 +266,19 @@ function pack() {
   };
   draw();
   addEventListener('resize', draw);
+  const soon = new IntersectionObserver(
+    async ([e]) => {
+      if (!e.isIntersecting) return;
+      soon.disconnect();
+      const { createPack } = await import('./pack3d');
+      live = await createPack($<HTMLCanvasElement>('canvas', room)!, room.dataset.dir!).catch(() => null);
+      if (!live) return;
+      draw();
+      room.classList.add('is-live');
+    },
+    { rootMargin: '700px' }
+  );
+  soon.observe(stage);
 
   // first look: it comes round from its Arabic side
   if (!calm()) {

@@ -1,4 +1,4 @@
-/* Milkoss Choco: milk cream, chocolate and the thin gold line of the pack itself. */
+/* Milkoss Choco: the warm dark of the two films, milk for reading, and the thin gold line of the pack. */
 html:has(.mk) {
   --milk: #fbf3e4;
   --choco: #3b1d10;
@@ -19,19 +19,30 @@ html:has(.mk) .pp-bar::after {
 .mk-choco {
   fill: var(--choco);
 }
+.mk-milk {
+  fill: var(--milk);
+}
 
 /* the tiger in the chocolate */
 .mk-hero {
   position: relative;
   height: clamp(560px, calc(100svh - 92px), 820px);
+  background:
+    radial-gradient(46% 62% at 66% 50%, rgb(224 142 52 / 0.72), rgb(168 88 28 / 0.42) 45%, transparent 78%),
+    linear-gradient(#2c1309, #3d1c0d);
   overflow: hidden;
+}
+.lang-ar .mk-hero {
+  background:
+    radial-gradient(46% 62% at 34% 50%, rgb(224 142 52 / 0.72), rgb(168 88 28 / 0.42) 45%, transparent 78%),
+    linear-gradient(#2c1309, #3d1c0d);
 }
 .mk-title {
   position: relative;
   padding-top: clamp(40px, 13vh, 130px);
 }
 .mk h1 {
-  color: var(--choco);
+  color: var(--milk);
   font-size: clamp(46px, 7.4vw, 108px);
   font-weight: 800;
   line-height: 1.12;
@@ -39,7 +50,7 @@ html:has(.mk) .pp-bar::after {
 }
 .mk-title p {
   margin-top: 10px;
-  color: #7a4a2c;
+  color: #f0cf9f;
   font-size: 19px;
 }
 .mk-tiger {
@@ -51,7 +62,7 @@ html:has(.mk) .pp-bar::after {
   cursor: pointer;
 }
 .mk-tiger:focus-visible {
-  outline: 2px solid var(--choco);
+  outline: 2px solid var(--milk);
   outline-offset: -10px;
 }
 .mk-lift {
@@ -80,11 +91,11 @@ html:has(.mk) .pp-bar::after {
   pointer-events: none;
 }
 
-/* the films */
+/* the films, read on milk */
 .mk-dark {
   padding-top: 26px;
-  background: var(--choco);
-  color: var(--milk);
+  background: var(--milk);
+  color: var(--choco);
 }
 .mk-films {
   display: grid;
@@ -106,16 +117,17 @@ html:has(.mk) .pp-bar::after {
   padding-block: 56px 130px;
 }
 .mk .lw-about dl > div {
-  border-color: rgb(251 243 228 / 0.2);
+  border-color: rgb(59 29 16 / 0.18);
 }
 .mk .lw-about dt {
-  color: #cfae90;
+  color: #8a5a3a;
 }
 
 /* the edge he jumps over */
 .mk-leap {
   position: relative;
   height: 250px;
+  background: #2f150a;
 }
 .mk-leap svg {
   display: block;
@@ -134,7 +146,32 @@ html:has(.mk) .pp-bar::after {
   transform: translate3d(calc(50vw - 50%), -30%, 0);
 }
 
-/* the pack */
+/* the pack, in the gold light of the first film */
+.mk-glow {
+  position: relative;
+  background:
+    radial-gradient(
+      44% 56% at 66% 46%,
+      #e2a04a 0,
+      rgb(202 128 48 / 0.82) 34%,
+      rgb(122 64 22 / 0.5) 64%,
+      transparent 88%
+    ),
+    linear-gradient(#2f150a, #38190b);
+  color: var(--milk);
+  overflow: clip;
+}
+.lang-ar .mk-glow {
+  background:
+    radial-gradient(
+      44% 56% at 34% 46%,
+      #e2a04a 0,
+      rgb(202 128 48 / 0.82) 34%,
+      rgb(122 64 22 / 0.5) 64%,
+      transparent 88%
+    ),
+    linear-gradient(#2f150a, #38190b);
+}
 .mk-pack {
   display: grid;
   grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
@@ -144,7 +181,7 @@ html:has(.mk) .pp-bar::after {
 }
 .mk-say p {
   margin-top: 12px;
-  color: #6b4a37;
+  color: #f0d9b8;
   line-height: 1.8;
 }
 .mk-faces {
@@ -156,9 +193,9 @@ html:has(.mk) .pp-bar::after {
 .mk-faces button {
   min-height: 44px;
   padding: 8px 16px;
-  border: 1px solid #d9c3a6;
+  border: 1px solid rgb(251 243 228 / 0.34);
   border-radius: var(--pp-round);
-  color: var(--choco);
+  color: var(--milk);
   cursor: pointer;
   transition:
     background-color 0.3s,
@@ -166,12 +203,12 @@ html:has(.mk) .pp-bar::after {
     border-color 0.3s;
 }
 .mk-faces button:hover {
-  border-color: var(--choco);
+  border-color: var(--milk);
 }
 .mk-faces button[aria-pressed='true'] {
-  border-color: var(--choco);
-  background: var(--choco);
-  color: var(--milk);
+  border-color: var(--milk);
+  background: var(--milk);
+  color: var(--choco);
 }
 .mk-stage {
   position: relative;
@@ -185,7 +222,7 @@ html:has(.mk) .pp-bar::after {
   cursor: grabbing;
 }
 .mk-stage:focus-visible {
-  outline: 2px solid var(--choco);
+  outline: 2px solid var(--milk);
   border-radius: var(--pp-round);
 }
 .mk-splash {
@@ -205,79 +242,26 @@ html:has(.mk) .pp-bar::after {
   position: absolute;
   z-index: 2;
   left: 50%;
-  bottom: 76px;
-  width: 0;
-  height: 0;
-  perspective: 1700px;
-  perspective-origin: 0 -420px;
+  bottom: 24px;
+  width: 640px;
+  height: 700px;
+  margin-left: -320px;
 }
-.mk-box {
-  --w: 262px;
-  --h: 546px;
-  --d: 207px;
-  position: absolute;
-  bottom: 0;
-  width: 0;
-  height: 0;
-  transform-style: preserve-3d;
-  transform: rotateX(-5deg) rotateY(var(--turn, -28deg));
-}
-.mk-face {
-  position: absolute;
-  bottom: 0;
-  left: calc(var(--fw) / -2);
-  width: var(--fw);
-  height: var(--h);
-  overflow: hidden;
-  background: #3a1d12;
-  backface-visibility: hidden;
-}
-.mk-face img {
-  width: 100%;
-  height: 100%;
-}
-.mk-face i {
+.mk-room > * {
   position: absolute;
   inset: 0;
-  background: #1d0a04;
-  opacity: var(--dim, 0);
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
-.is-front.mk-face,
-.is-back.mk-face {
-  --fw: var(--w);
+.mk-room canvas {
+  opacity: 0;
 }
-.is-left.mk-face,
-.is-right.mk-face {
-  --fw: var(--d);
+.mk-room.is-live canvas {
+  opacity: 1;
 }
-.is-front.mk-face {
-  transform: translateZ(calc(var(--d) / 2));
-}
-.is-back.mk-face {
-  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
-}
-.is-right.mk-face {
-  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
-}
-.is-left.mk-face {
-  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
-}
-.is-top.mk-face {
-  --fw: var(--w);
-  bottom: auto;
-  top: calc(var(--h) * -1 - var(--d) / 2);
-  height: var(--d);
-  background:
-    linear-gradient(
-      90deg,
-      transparent 0 8%,
-      rgb(0 0 0 / 0.25) 8.4%,
-      transparent 9.4% 90.6%,
-      rgb(0 0 0 / 0.25) 91.6%,
-      transparent 92%
-    ),
-    linear-gradient(#5b3322 0 46%, #2a120a 46.5% 48.5%, #74452f 49% 52%, #4b2718 52.5%);
-  transform: rotateX(90deg);
+.mk-room.is-live img {
+  visibility: hidden;
 }
 .mk-bean {
   position: absolute;
@@ -304,6 +288,24 @@ html:has(.mk) .pp-bar::after {
   }
 }
 @media (max-width: 760px) {
+  .mk-hero,
+  .lang-ar .mk-hero {
+    background:
+      radial-gradient(86% 38% at 46% 74%, rgb(224 142 52 / 0.72), rgb(168 88 28 / 0.42) 45%, transparent 82%),
+      linear-gradient(#2c1309, #3d1c0d);
+  }
+  .mk-glow,
+  .lang-ar .mk-glow {
+    background:
+      radial-gradient(
+        92% 34% at 50% 66%,
+        #e2a04a 0,
+        rgb(202 128 48 / 0.82) 34%,
+        rgb(122 64 22 / 0.5) 64%,
+        transparent 92%
+      ),
+      linear-gradient(#2f150a, #38190b);
+  }
   .mk-hero {
     height: clamp(520px, calc(100svh - 92px), 640px);
   }
@@ -350,12 +352,10 @@ html:has(.mk) .pp-bar::after {
     width: 520px;
   }
   .mk-room {
-    bottom: 50px;
-  }
-  .mk-box {
-    --w: 178px;
-    --h: 371px;
-    --d: 141px;
+    bottom: 14px;
+    width: 440px;
+    height: 480px;
+    margin-left: -220px;
   }
   .mk-bean {
     width: 50px;

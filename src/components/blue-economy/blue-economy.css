@@ -561,25 +561,24 @@ html:not(.lang-ar) .be-title {
 .be-habit.is-open {
   flex-grow: 6.4;
 }
+/* the picture always covers its frame, however wide the frame grows */
 .be-habit img {
   position: absolute;
-  top: 0;
-  left: 50%;
-  width: auto;
+  inset: 0;
+  width: 100%;
   max-width: none;
   height: 100%;
-  translate: -50% 0;
+  object-fit: cover;
   transition: filter 1.4s ease;
 }
 .be-habit.is-tidy img {
-  translate: -46% 0;
+  object-position: 45% 50%;
 }
-.be-habit.is-clean:not(.is-open) img,
 .be-habit.is-clean img {
-  translate: -38% 0;
+  object-position: 35% 50%;
 }
 .be-habit.is-light img {
-  translate: -44% 0;
+  object-position: 43% 50%;
   filter: brightness(1.15);
 }
 .be-habit.is-light:not(.is-open) img {
@@ -782,14 +781,6 @@ html:not(.lang-ar) .be-title {
   }
   .be-habit.is-open {
     flex-grow: 3.6;
-  }
-  .be-habit img {
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    translate: none !important;
   }
   .be-habit > span {
     bottom: 12px;

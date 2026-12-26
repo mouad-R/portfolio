@@ -57,7 +57,7 @@ const loose = ['pod', 'bean-1', 'bean-2', 'bean-3', 'bean-4', 'bean-5', 'bean-6'
       </button>
       <svg class="mk-wave" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
         <path class="mk-gold" d="M0 74C240 10 420 24 720 92S1220 150 1440 60V300H0z"></path>
-        <path class="mk-choco" d="M0 88C240 24 420 38 720 106S1220 164 1440 74V300H0z"></path>
+        <path class="mk-milk" d="M0 88C240 24 420 38 720 106S1220 164 1440 74V300H0z"></path>
       </svg>
     </header>
 
@@ -99,72 +99,65 @@ const loose = ['pod', 'bean-1', 'bean-2', 'bean-3', 'bean-4', 'bean-5', 'bean-6'
     <div class="mk-leap" aria-hidden="true">
       <svg viewBox="0 0 1440 170" preserveAspectRatio="none">
         <path class="mk-gold" d="M0 0H1440V66C1240 150 1010 158 720 96S250 30 0 118z"></path>
-        <path class="mk-choco" d="M0 0H1440V52C1240 136 1010 144 720 82S250 16 0 104z"></path>
+        <path class="mk-milk" d="M0 0H1440V52C1240 136 1010 144 720 82S250 16 0 104z"></path>
       </svg>
       <img src={`${cut}/leap.webp`} width="1000" height="885" alt="" loading="lazy" />
     </div>
 
-    <div class="pp-wrap mk-pack">
-      <div class="mk-say">
-        <h2 data-ar="العلبة من كل جهة">The pack, all the way round</h2>
-        <p data-ar="علبة الفيلمين بوجهها الفرنسي ووجهها العربي. اسحبها لتدور.">
-          The pack from both films, with its French front and its Arabic one. Drag it to turn it.
-        </p>
-        <div class="mk-faces" role="group" aria-label="Sides of the pack">
+    <div class="mk-glow">
+      <div class="pp-wrap mk-pack">
+        <div class="mk-say">
+          <h2 data-ar="العلبة من كل جهة">The pack, all the way round</h2>
+          <p data-ar="علبة الفيلمين بوجهها الفرنسي ووجهها العربي. اسحبها لتدور.">
+            The pack from both films, with its French front and its Arabic one. Drag it to turn it.
+          </p>
+          <div class="mk-faces" role="group" aria-label="Sides of the pack">
+            {
+              faces.map((f, i) => (
+                <button type="button" data-at={f.at} aria-pressed={i === 0 ? 'true' : 'false'} data-ar={f.ar}>
+                  {f.en}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+        <div
+          class="mk-stage"
+          role="slider"
+          tabindex="0"
+          aria-label="Turn the pack"
+          aria-valuemin="0"
+          aria-valuemax="359"
+          aria-valuenow="0"
+        >
+          <img
+            class="mk-splash"
+            src={`${cut}/splash.webp`}
+            width="1600"
+            height="900"
+            alt=""
+            loading="lazy"
+            draggable="false"
+          />
+          <div class="mk-room" data-dir={cut}>
+            <img src={`${cut}/pack.webp`} width="960" height="1050" alt="" loading="lazy" draggable="false" />
+            <canvas></canvas>
+          </div>
+          <img
+            class="mk-splash is-front"
+            src={`${cut}/splash-front.webp`}
+            width="1600"
+            height="900"
+            alt=""
+            loading="lazy"
+            draggable="false"
+          />
           {
-            faces.map((f, i) => (
-              <button type="button" data-at={f.at} aria-pressed={i === 0 ? 'true' : 'false'} data-ar={f.ar}>
-                {f.en}
-              </button>
+            loose.map((n) => (
+              <img class={`mk-bean is-${n}`} src={`${cut}/${n}.webp`} alt="" loading="lazy" draggable="false" />
             ))
           }
         </div>
-      </div>
-      <div
-        class="mk-stage"
-        role="slider"
-        tabindex="0"
-        aria-label="Turn the pack"
-        aria-valuemin="0"
-        aria-valuemax="359"
-        aria-valuenow="0"
-      >
-        <img
-          class="mk-splash"
-          src={`${cut}/splash.webp`}
-          width="1600"
-          height="900"
-          alt=""
-          loading="lazy"
-          draggable="false"
-        />
-        <div class="mk-room">
-          <div class="mk-box">
-            {
-              faces.map((f) => (
-                <span class={`mk-face is-${f.id}`}>
-                  <img src={`${cut}/pack-${f.id}.webp`} alt="" loading="lazy" draggable="false" />
-                  <i />
-                </span>
-              ))
-            }
-            <span class="mk-face is-top"></span>
-          </div>
-        </div>
-        <img
-          class="mk-splash is-front"
-          src={`${cut}/splash-front.webp`}
-          width="1600"
-          height="900"
-          alt=""
-          loading="lazy"
-          draggable="false"
-        />
-        {
-          loose.map((n) => (
-            <img class={`mk-bean is-${n}`} src={`${cut}/${n}.webp`} alt="" loading="lazy" draggable="false" />
-          ))
-        }
       </div>
     </div>
 
